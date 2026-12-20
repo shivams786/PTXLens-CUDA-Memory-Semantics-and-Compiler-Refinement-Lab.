@@ -6,3 +6,9 @@ recursive-include experiments *.yaml *.cu
 recursive-include scripts *.py *.sh
 recursive-include tests *.py *.litmus
 global-exclude *.py[cod]
+recursive-include paper *.tex *.bib README.md *.pdf
+recursive-include research *.json
+recursive-include configs *.json
+include reports/final-technical-audit.md reports/formal-model-audit.md reports/research-novelty-assessment.md
+include reports/gpu-validation.md reports/compiler-validation.md reports/research-evaluation.md
+include reports/artifact-evaluation.md reports/publication-readiness.md reports/limitations.md reports/completion.md

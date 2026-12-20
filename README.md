@@ -1,4 +1,53 @@
-# GPU Memory Model Lab
+# GPU Memory Model Lab 2.0 — GPU Semantic Verification Engine
+
+**Experimental research platform.** Does compiling a CUDA synchronization pattern permit a register tuple that the source model excludes? The research commands check complete, bounded observation sets for separately compiled role bodies. They preserve compiler output, graph witnesses and solver inputs. A second path runs concurrent kernels on a GPU. The two paths have different code generation and evidentiary limits.
+
+Read the [architecture](docs/research/architecture.md), [supported semantics](docs/research/semantics.md), [prior work](docs/research/related-work-matrix.md), [evaluation](reports/research-evaluation.md) and [preliminary manuscript](paper/main.tex). This is an engineering integration of existing methods. No genuine compiler defect or priority claim was established.
+
+## Research quick start
+
+Use Linux or WSL with Python 3.12 and venv support. Run these commands from the project root. The bootstrap installs the pinned solver and analysis tools into a dedicated environment.
+
+```bash
+export GMML_ENV="$HOME/.venvs/gsv"
+bash scripts/bootstrap.sh
+source "$GMML_ENV/bin/activate"
+bash scripts/research.sh replay
+gmml generate-programs --count 1000 --seed 42
+gmml fuzz --strategy semantic-coverage --budget 50 --seed 42
+gmml coverage
+bash scripts/research.sh cpu
+```
+
+The CPU path replays stored evidence and enumerates finite programs. The compiler path requires NVCC 13.3, ptxas and cuobjdump. Set the explicit architecture for a supported target. These examples use SM 86.
+
+```bash
+export PATH="/usr/local/cuda/bin:$PATH"
+gmml differential SB_relaxed
+gmml verify MP_ar --arch 86
+gmml graph SB_relaxed
+gmml mutate MP_ar --inject lose-release
+gmml triage build/research/mutants/MP_ar-lose-release
+gmml reproduce build/research/mutants/MP_ar-lose-release
+bash scripts/research.sh compiler
+gmml minimize build/research/padded
+```
+
+Only run the following on a compatible GPU. Keep stage runs sequential in a given workspace. Use fresh directories to obtain a new sample instead of resuming completed trials.
+
+```bash
+gmml doctor
+gmml campaign run --seed 42
+gmml campaign resume --seed 42
+bash scripts/research.sh gpu
+gmml dashboard
+```
+
+Run `bash scripts/research.sh full` for all three stages. Output is under build/research. Keep this directory private. Use `gmml research report --path research/results.json` for figures from the archived measurements. For configuration and interpretation see [hardware](docs/research/hardware.md), [generation](docs/research/generation.md), [limitations](reports/limitations.md) and [reproduction](reports/artifact-evaluation.md).
+
+In this study 10,000 structurally distinct candidates were generated. Forty catalog programs completed bounded inclusion, eleven were unsupported, and ten synthetic weakenings produced extra tuples. Eight selected generated programs ran on the RTX 2050. Random proposals covered more sampled features than feedback guidance, and adaptive scheduling tied the fixed policy on observed tuple diversity. Sampling and finite state comparisons do not certify the compiler.
+
+## Original lab
 
 Run small concurrent programs on NVIDIA GPUs and compare their register outcomes with scoped memory-order rules. The lab includes 51 litmus programs across eight families, a CUDA C++ backend, an inline PTX backend and an optional Herd7 checker. Each run records the input, compiler command, device inventory, trial histograms, sampled scheduling data and classification explanations.
 
@@ -66,7 +115,7 @@ python -m pytest -q
 make docs
 ```
 
-The host tests run without CUDA. Generated run data and reports are excluded from Git except for four reviewed Markdown audit reports. CMake's gpu preset builds two generated message-passing executables with Ninja and runs CTest. Override native detection with `cmake --preset gpu -DCMAKE_CUDA_ARCHITECTURES=86` when needed. The Python compiler defaults to the first GPU reported by nvidia-smi. Select an explicit target on heterogeneous hosts.
+The host tests run without CUDA. Generated run data and reports are excluded from Git except for reviewed Markdown audit reports. CMake's gpu preset builds two generated message-passing executables with Ninja and runs CTest. Override native detection with `cmake --preset gpu -DCMAKE_CUDA_ARCHITECTURES=86` when needed. The Python compiler defaults to the first GPU reported by nvidia-smi. Select an explicit target on heterogeneous hosts.
 
 See the [requirements audit](docs/acceptance.md) and [development status](DEVELOPMENT_STATUS.md) for the measured campaigns, profiling and remaining limits.
 

@@ -10,3 +10,14 @@ nav:
   - One-word reproducer: racecheck-minimal.md
   - PTX validation: catalog-validation.md
   - Archived pairs check: ptx-validation.md
+  - Research:
+      - Architecture decisions: research/architecture.md
+      - Semantics and mapping: research/semantics.md
+      - Generation: research/generation.md
+      - Hardware: research/hardware.md
+      - Literature: research/literature-review.md
+      - Comparison: research/related-work-matrix.md
+      - Hypotheses: research/novelty-hypotheses.md
+      - Research questions: research/research-questions.md
+      - Protocol: research/research-methodology.md
+  - Interview guide: interview-preparation/index.md

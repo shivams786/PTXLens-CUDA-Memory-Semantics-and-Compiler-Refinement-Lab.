@@ -1,0 +1,130 @@
+{
+  "history": [
+    {
+      "proposal": {
+        "block": 128,
+        "iterations": 50000,
+        "batch": 4096,
+        "delay": 0
+      },
+      "hits": [
+        9353,
+        9265,
+        9182
+      ],
+      "accepted": true,
+      "seconds": 0.03788712,
+      "alerts": []
+    },
+    {
+      "proposal": {
+        "block": 33,
+        "iterations": 50000,
+        "batch": 4096,
+        "delay": 0
+      },
+      "hits": [
+        1640,
+        1592,
+        1639
+      ],
+      "accepted": true,
+      "seconds": 0.028941420000000002,
+      "alerts": []
+    },
+    {
+      "proposal": {
+        "block": 33,
+        "iterations": 50000,
+        "batch": 512,
+        "delay": 0
+      },
+      "hits": [
+        16,
+        16,
+        12
+      ],
+      "accepted": true,
+      "seconds": 0.0598804,
+      "alerts": []
+    },
+    {
+      "proposal": {
+        "block": 33,
+        "iterations": 4096,
+        "batch": 512,
+        "delay": 0
+      },
+      "hits": [
+        1,
+        1,
+        2
+      ],
+      "accepted": true,
+      "seconds": 0.01191843,
+      "alerts": []
+    }
+  ],
+  "status": "repeated",
+  "last_repeated": {
+    "block": 33,
+    "iterations": 4096,
+    "batch": 512,
+    "delay": 0
+  },
+  "spec": {
+    "version": 1,
+    "name": "RMW_red",
+    "description": "RMW red",
+    "memory": {
+      "x": {
+        "type": "int32",
+        "initial": 0,
+        "address_space": "global"
+      }
+    },
+    "threads": [
+      {
+        "id": 0,
+        "operations": [
+          {
+            "op": "red",
+            "address": "x",
+            "register": null,
+            "value": 1,
+            "expected": null,
+            "order": "relaxed",
+            "scope": "device"
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "operations": [
+          {
+            "op": "load",
+            "address": "x",
+            "register": "r0",
+            "value": null,
+            "expected": null,
+            "order": "relaxed",
+            "scope": "device"
+          }
+        ]
+      }
+    ],
+    "outcome_of_interest": {
+      "r0": 1
+    },
+    "experiment": {
+      "iterations": 100000,
+      "placement": "different_warps",
+      "backend": "ptx",
+      "seed": 42
+    }
+  },
+  "backend": "ptx",
+  "target": "1",
+  "seed": 42,
+  "interpretation": "Frequency screen only. Misses do not disprove the observation."
+}

@@ -1,0 +1,25 @@
+\section{Introduction and motivation}
+A GPU program can communicate with a release store to a flag and an acquire load of that flag. A compiler could preserve arithmetic yet lose publication by weakening an instruction. Distinct instruction sequences may also be equally correct. A useful test must name an observable difference and a reason the source forbids it. Even millions of hardware trials may never exercise a successful flag read.
+
+\section{Related work}
+Lustig et al.\ formalized scoped PTX mappings \cite{ptx2019}. The forthcoming author version of \emph{Beyond the Fence} studies mapping failures and revised rules \cite{beyond}. TriCheck connects source, ISA and microarchitecture \cite{tricheck}. Our experiment is narrower and makes no priority claim. GPU litmus generation \cite{gpu2015}, GPUHarbor \cite{gpuharbor} and mutation-based evaluation \cite{mutants} motivate hardware controls. GPUVerify targets kernel verification \cite{gpuverify}. GenMC and Herd provide alternative execution exploration techniques \cite{genmc,herd}. Alive2, Csmith and CLsmith illustrate different validation and differential testing boundaries \cite{alive2,csmith,clsmith}. Delta debugging and fence synthesis predate this integration \cite{ddmin,fensying}.
+
+\section{Problem and supported memory semantics}
+Let $S$ be a typed program and $P$ a module with one compiled entry per role. A valid mapping identifies parameters with locations and output offsets with source registers. Define $\pi$ by reading those outputs in declaration order. The test is
+\[
+\{ \pi(e) : e \in E_{\mathrm{PTX}}(P) \}
+\subseteq
+\{ \mathrm{obs}(e) : e \in E_{\mathrm{CUDA}}(S) \}.
+\]
+Both execution sets are finite abstractions. We model aligned global integers, mutually inclusive scopes, at most four roles, ten source operations, six loads and one distinguishable constant store per location. Unsupported cases include general dependencies, aliases, multi-writer programs and read-modify-write operations. We require all accesses and fences to be sequentially consistent when an access uses this order. Relaxed accesses may surround SC fences.
+
+\section{System and generation}
+A validated YAML schema checks scope, memory spaces, order and register use. A seeded grammar constructs communication rings or chooses addresses independently. Its wider executable language also permits atomics, CAS and local data flow. Canonical hashes minimize encodings over role permutations and normalize names. A proposal budget counts duplicates. For each retained program we simulate a round-robin sequential execution. Labeled local order, reads-from, modification, value dependency and failed-CAS features measure this one execution. Coverage does not count all weak executions.
+
+\section{Compiler analysis and bounded refinement}
+The CUDA emitter supplies independent role kernels with pointer parameters. NVCC emits PTX 9.3. The parser follows parameters, generic conversions, literals, atomics and observation stores. Branches, unmatched statements, unsupported scope or an ambiguous destination prevent a successful check. These kernels are composed as abstract roles. Different kernels in the concurrent device harness may undergo different optimization.
+
+One Boolean per load selects initialization or the unique store. A true Boolean supplies a reads-from edge and a false one gives a from-read edge to the store if present. The solver orders SC events with distinct bounded integer ranks. It computes the closure of program order and synchronization. In the source abstraction, coherence must agree with happens-before and the relevant SC order. The target adds SC fence order to base causality and checks observation followed by base causality against stale reads. We follow the CUDA 13.3 atomics ABI and PTX ISA 9.3 section 8 under the restrictions in the artifact. Each satisfiable assignment yields an output tuple and one graph. Blocking that assignment eventually produces unsatisfiability or a timeout. Only completed enumerations qualify.
+
+\section{Metamorphic checks, reduction and evidence}
+We compare projected states under location and register renaming, role reversal, SC strengthening and inclusive scope widening. Safety checks require a source exclusion. Synthetic transformations modify emitted PTX only in the analysis path. A greedy reducer recompiles smaller programs and reapplies the same transformation. A retained violation must agree on the surviving observations. A separate hardware screen repeats launch changes in three processes. Evidence bundles contain source, PTX, SMT inputs and possible executions. Replay reconstructs constraints, validates graph relations, tests state feasibility and checks exhaustion. This procedure shares model code with the producer. It provides no independent proof certificate.

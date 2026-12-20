@@ -1,0 +1,32 @@
+\section{Experimental methodology}
+We used Ubuntu 24.04 under WSL2, CUDA 13.3.73, driver 610.78, Z3 4.13.4 and one RTX 2050, SM 8.6. The bounded catalog study used NVCC at optimization level 3. Three programs also used levels 0 and 2. Campaign seeds were 42, 43 and 44. We compare equal proposal counts or valid row counts. Runtime budgets were not equalized. Other development activity shared the machine.
+
+\section{Evaluation and baseline comparisons}
+The generator validated and persisted 10,000 distinct structural programs in 18.52 seconds. Operation counts ranged from four to twelve. The solver accepted a smaller language. Of 51 catalog inputs, 40 completed bounded refinement and 11 were unsupported. All nine available compiler matrix checks passed. No result established a real compiler defect.
+
+\input{tables/coverage}
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{figures/coverage.pdf}
+\caption{Mean sampled feature growth over three seeds and individual source solver runtimes. The fixed strategy repeats a deterministic prefix.}
+\end{figure}
+The mutation policy often revisited similar structures. Removing deduplication left final feature totals unchanged in this small run. The independent address policy and the ring policy differ in sampling constraints. This ablation cannot isolate all effects of a general constraint solver. The fifteen metamorphic comparisons added checks but identified no further inconsistency.
+
+\section{Mutation controls and case studies}
+All ten expected weakenings yielded an extra tuple. A textual change detector would also flag all three equivalent edits. One deletion prevented mapping and two transformations were out of scope. An MP example lost its release and admitted the pair $(1,0)$. Reducing a padded version removed a third role and a private location, leaving four of six operations. One example cannot establish general reducer efficiency.
+\begin{figure}[ht]
+\centering\includegraphics[width=.68\linewidth]{figures/mutations.pdf}
+\caption{Synthetic edits only. Unsupported and mapping failures are separate from outcome differences.}
+\end{figure}
+
+\section{Hardware and synchronization alternatives}
+Eight generated programs contributed 800,000 valid CUDA instances with no tuple outside the modeled source set. The adaptive and fixed SB policies each collected 1.8 million observations across three seeds. Each saw three distinct tuples per seed and zero double-initial reads. Time to first target is right-censored. Four MP alternatives excluding the stale tuple passed the bounded check. The relaxed alternative failed the property and was excluded. All 1.2 million benchmark instances returned $(0,0)$, leaving no successful publication in this timing experiment. We cannot recommend a faster publication scheme on these observations.
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{figures/hardware.pdf}
+\caption{Paired exploration. Overlapping curves can conceal equal observations. Throughput includes harness work.}
+\end{figure}
+
+\section{Threats to validity and limitations}
+The two encodings share assumptions. A wrong assumption can mask errors on both sides. Role probes separate frontend effects from whole-kernel optimization, and modeling ends before SASS. The study tests a finite input family on one machine. Test selection favors tractable constant writes. Small seed counts, correlated SIMT trials, shared execution load and adaptive selection preclude population-level statistical conclusions. Coverage and mutation controls were designed together with the checker. A held-out benchmark would be needed to quantify generalization.
+
+\section{Conclusion}
+Bounded observation comparison produced reproducible counterexamples for controlled edits. Neither feedback policy demonstrated an advantage on its primary endpoint. The next informative comparison would independently encode selected mappings and repeat the controls across toolchains and devices.

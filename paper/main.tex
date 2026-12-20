@@ -1,0 +1,20 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,booktabs,url}
+\usepackage[hidelinks]{hyperref}
+\title{Semantic Coverage-Guided Testing and Bounded Refinement Analysis for GPU Atomic Compilation}
+\author{GPU Memory Model Lab contributors}
+\date{Research methodology and preliminary evaluation}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We check whether the register tuples permitted by compiled CUDA role bodies are included in a finite source model. The engine extracts events and observation stores from PTX, enumerates reads-from assignments, retains replayable constraints and uses a separate harness for device experiments. On one RTX 2050 installation, 40 of 51 catalog programs entered the new compiler checker. None exhibited an extra tuple. Ten deliberately weakened translations did. Under a 50-proposal budget, feedback-guided mutation found fewer modeled features than independent sampling. Adaptive hardware trials tied a fixed policy on distinct outcomes. These exploratory results motivate more discriminating tests of discovery power.
+\end{abstract}
+\input{sections/method}
+\input{sections/evaluation}
+\appendix
+\input{artifact-appendix}
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

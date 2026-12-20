@@ -1,0 +1,4122 @@
+{
+  "compiler": {
+    "rows": [
+      {
+        "name": "CO_rr",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.0032698269999968943
+      },
+      {
+        "name": "CO_rw",
+        "status": "unsupported source semantics",
+        "reason": "one distinguishable write per location"
+      },
+      {
+        "name": "CO_thread",
+        "status": "unsupported source semantics",
+        "reason": "only constant stores, independent loads and fences at block/device/system scope"
+      },
+      {
+        "name": "CO_ww",
+        "status": "unsupported source semantics",
+        "reason": "one distinguishable write per location"
+      },
+      {
+        "name": "IRIW_ar",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 16,
+        "target": 16,
+        "seconds": 0.013457978000019466
+      },
+      {
+        "name": "IRIW_fences",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 15,
+        "target": 15,
+        "seconds": 0.024374758000021757
+      },
+      {
+        "name": "IRIW_relaxed",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 16,
+        "target": 16,
+        "seconds": 0.013743105000003197
+      },
+      {
+        "name": "IRIW_seq_cst",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 15,
+        "target": 15,
+        "seconds": 0.1917886210000006
+      },
+      {
+        "name": "LB_ar",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.005761780999989696
+      },
+      {
+        "name": "LB_dependency",
+        "status": "unsupported source semantics",
+        "reason": "only constant stores, independent loads and fences at block/device/system scope"
+      },
+      {
+        "name": "LB_fences",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.010912051999980577
+      },
+      {
+        "name": "LB_relaxed",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 4,
+        "target": 4,
+        "seconds": 0.004973940000013499
+      },
+      {
+        "name": "LB_seq_cst",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.03455849499999886
+      },
+      {
+        "name": "MP_acquire_fence",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.0039377260000037495
+      },
+      {
+        "name": "MP_ar",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.012961363000044912
+      },
+      {
+        "name": "MP_block",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.003470730000003641
+      },
+      {
+        "name": "MP_cross_release",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.005013680000047316
+      },
+      {
+        "name": "MP_different_blocks",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 4,
+        "target": 4,
+        "seconds": 0.0031983109998918735
+      },
+      {
+        "name": "MP_different_warps",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 4,
+        "target": 4,
+        "seconds": 0.004188469999917288
+      },
+      {
+        "name": "MP_fences",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.01788639799997327
+      },
+      {
+        "name": "MP_mixed",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.004652646999943499
+      },
+      {
+        "name": "MP_paired",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.0062803560000475045
+      },
+      {
+        "name": "MP_relaxed",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 4,
+        "target": 4,
+        "seconds": 0.003405149000059282
+      },
+      {
+        "name": "MP_release_fence",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.0030987049999566807
+      },
+      {
+        "name": "MP_same_warp",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 4,
+        "target": 4,
+        "seconds": 0.0029465989999835074
+      },
+      {
+        "name": "MP_seq_cst",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.0280864979999933
+      },
+      {
+        "name": "MP_shared",
+        "status": "unsupported source semantics",
+        "reason": "requires global, <=10 operations and <=6 reads"
+      },
+      {
+        "name": "MP_system",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.004412759000047117
+      },
+      {
+        "name": "RMW_add",
+        "status": "unsupported source semantics",
+        "reason": "only constant stores, independent loads and fences at block/device/system scope"
+      },
+      {
+        "name": "RMW_compare",
+        "status": "unsupported source semantics",
+        "reason": "only constant stores, independent loads and fences at block/device/system scope"
+      },
+      {
+        "name": "RMW_exchange",
+        "status": "unsupported source semantics",
+        "reason": "only constant stores, independent loads and fences at block/device/system scope"
+      },
+      {
+        "name": "RMW_red",
+        "status": "unsupported source semantics",
+        "reason": "PTX-only instruction"
+      },
+      {
+        "name": "RMW_release_sequence",
+        "status": "unsupported source semantics",
+        "reason": "only constant stores, independent loads and fences at block/device/system scope"
+      },
+      {
+        "name": "RWC_ar",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 8,
+        "target": 8,
+        "seconds": 0.014735445999917829
+      },
+      {
+        "name": "RWC_fences",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 7,
+        "target": 7,
+        "seconds": 0.016699923000032868
+      },
+      {
+        "name": "RWC_relaxed",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 8,
+        "target": 8,
+        "seconds": 0.007238365000034719
+      },
+      {
+        "name": "RWC_seq_cst",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 7,
+        "target": 7,
+        "seconds": 0.07016103199998724
+      },
+      {
+        "name": "SB_ar",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 4,
+        "target": 4,
+        "seconds": 0.0031356020000430362
+      },
+      {
+        "name": "SB_different_blocks",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 4,
+        "target": 4,
+        "seconds": 0.0033934759999283415
+      },
+      {
+        "name": "SB_different_warps",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 4,
+        "target": 4,
+        "seconds": 0.003133337000008396
+      },
+      {
+        "name": "SB_fences",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.010321607000037147
+      },
+      {
+        "name": "SB_membar",
+        "status": "unsupported source semantics",
+        "reason": "PTX-only instruction"
+      },
+      {
+        "name": "SB_one_fence",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 4,
+        "target": 4,
+        "seconds": 0.005927649000000201
+      },
+      {
+        "name": "SB_relaxed",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 4,
+        "target": 4,
+        "seconds": 0.0027008999999225125
+      },
+      {
+        "name": "SB_same_warp",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 4,
+        "target": 4,
+        "seconds": 0.0026735879999932877
+      },
+      {
+        "name": "SB_seq_cst",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 3,
+        "target": 3,
+        "seconds": 0.03359073800004353
+      },
+      {
+        "name": "WRC_ar",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 7,
+        "target": 7,
+        "seconds": 0.008062151999979505
+      },
+      {
+        "name": "WRC_fences",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 7,
+        "target": 7,
+        "seconds": 0.024115510999990875
+      },
+      {
+        "name": "WRC_relaxed",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 8,
+        "target": 8,
+        "seconds": 0.009415353000008508
+      },
+      {
+        "name": "WRC_seq_cst",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 7,
+        "target": 7,
+        "seconds": 0.10379620599996997
+      },
+      {
+        "name": "WRC_transitive",
+        "status": "refinement established within the supported bounded model",
+        "reason": null,
+        "source": 7,
+        "target": 7,
+        "seconds": 0.006086665999987417
+      }
+    ],
+    "counts": {
+      "refinement established within the supported bounded model": 40,
+      "unsupported source semantics": 11
+    },
+    "metamorphic": [
+      {
+        "name": "registers",
+        "relationship": "equivalent",
+        "projection": [
+          0,
+          1
+        ],
+        "program": "MP_ar",
+        "status": "pass",
+        "source": true,
+        "target": true
+      },
+      {
+        "name": "locations",
+        "relationship": "equivalent",
+        "projection": [
+          0,
+          1
+        ],
+        "program": "MP_ar",
+        "status": "pass",
+        "source": true,
+        "target": true
+      },
+      {
+        "name": "roles",
+        "relationship": "equivalent",
+        "projection": [
+          0,
+          1
+        ],
+        "program": "MP_ar",
+        "status": "pass",
+        "source": true,
+        "target": true
+      },
+      {
+        "name": "strengthen",
+        "relationship": "subset",
+        "projection": [
+          0,
+          1
+        ],
+        "program": "MP_ar",
+        "status": "pass",
+        "source": true,
+        "target": true
+      },
+      {
+        "name": "widen",
+        "relationship": "safety",
+        "projection": [
+          0,
+          1
+        ],
+        "program": "MP_ar",
+        "status": "pass",
+        "source": true,
+        "target": true
+      },
+      {
+        "name": "registers",
+        "relationship": "equivalent",
+        "projection": [
+          0,
+          1
+        ],
+        "program": "SB_fences",
+        "status": "pass",
+        "source": true,
+        "target": true
+      },
+      {
+        "name": "locations",
+        "relationship": "equivalent",
+        "projection": [
+          0,
+          1
+        ],
+        "program": "SB_fences",
+        "status": "pass",
+        "source": true,
+        "target": true
+      },
+      {
+        "name": "roles",
+        "relationship": "equivalent",
+        "projection": [
+          1,
+          0
+        ],
+        "program": "SB_fences",
+        "status": "pass",
+        "source": true,
+        "target": true
+      },
+      {
+        "name": "strengthen",
+        "relationship": "subset",
+        "projection": [
+          0,
+          1
+        ],
+        "program": "SB_fences",
+        "status": "pass",
+        "source": true,
+        "target": true
+      },
+      {
+        "name": "widen",
+        "relationship": "safety",
+        "projection": [
+          0,
+          1
+        ],
+        "program": "SB_fences",
+        "status": "pass",
+        "source": true,
+        "target": true
+      },
+      {
+        "name": "registers",
+        "relationship": "equivalent",
+        "projection": [
+          0,
+          1,
+          2
+        ],
+        "program": "WRC_ar",
+        "status": "pass",
+        "source": true,
+        "target": true
+      },
+      {
+        "name": "locations",
+        "relationship": "equivalent",
+        "projection": [
+          0,
+          1,
+          2
+        ],
+        "program": "WRC_ar",
+        "status": "pass",
+        "source": true,
+        "target": true
+      },
+      {
+        "name": "roles",
+        "relationship": "equivalent",
+        "projection": [
+          2,
+          0,
+          1
+        ],
+        "program": "WRC_ar",
+        "status": "pass",
+        "source": true,
+        "target": true
+      },
+      {
+        "name": "strengthen",
+        "relationship": "subset",
+        "projection": [
+          0,
+          1,
+          2
+        ],
+        "program": "WRC_ar",
+        "status": "pass",
+        "source": true,
+        "target": true
+      },
+      {
+        "name": "widen",
+        "relationship": "safety",
+        "projection": [
+          0,
+          1,
+          2
+        ],
+        "program": "WRC_ar",
+        "status": "pass",
+        "source": true,
+        "target": true
+      }
+    ],
+    "matrix": [
+      {
+        "name": "SB_relaxed",
+        "compiler": "nvcc",
+        "opt": 0,
+        "status": "refinement established within the supported bounded model",
+        "ptx": "cd33ca5abc242215ebf68eb3225c04fbc9b45521058a6e232dc59ffec71885cc"
+      },
+      {
+        "name": "SB_relaxed",
+        "compiler": "nvcc",
+        "opt": 2,
+        "status": "refinement established within the supported bounded model",
+        "ptx": "cd33ca5abc242215ebf68eb3225c04fbc9b45521058a6e232dc59ffec71885cc"
+      },
+      {
+        "name": "SB_relaxed",
+        "compiler": "nvcc",
+        "opt": 3,
+        "status": "refinement established within the supported bounded model",
+        "ptx": "cd33ca5abc242215ebf68eb3225c04fbc9b45521058a6e232dc59ffec71885cc"
+      },
+      {
+        "name": "SB_relaxed",
+        "compiler": "clang++",
+        "opt": 3,
+        "status": "compilation failure",
+        "ptx": null
+      },
+      {
+        "name": "MP_ar",
+        "compiler": "nvcc",
+        "opt": 0,
+        "status": "refinement established within the supported bounded model",
+        "ptx": "b796cc67bfb054397f9466cfc0a6c90c722d3a3b3969198c5a4e888bc177c22e"
+      },
+      {
+        "name": "MP_ar",
+        "compiler": "nvcc",
+        "opt": 2,
+        "status": "refinement established within the supported bounded model",
+        "ptx": "b796cc67bfb054397f9466cfc0a6c90c722d3a3b3969198c5a4e888bc177c22e"
+      },
+      {
+        "name": "MP_ar",
+        "compiler": "nvcc",
+        "opt": 3,
+        "status": "refinement established within the supported bounded model",
+        "ptx": "b796cc67bfb054397f9466cfc0a6c90c722d3a3b3969198c5a4e888bc177c22e"
+      },
+      {
+        "name": "MP_ar",
+        "compiler": "clang++",
+        "opt": 3,
+        "status": "compilation failure",
+        "ptx": null
+      },
+      {
+        "name": "IRIW_seq_cst",
+        "compiler": "nvcc",
+        "opt": 0,
+        "status": "refinement established within the supported bounded model",
+        "ptx": "4749897209f159e50cfd4be83e3b028476d0944f9edfdc018a3b8fbe72e9da3f"
+      },
+      {
+        "name": "IRIW_seq_cst",
+        "compiler": "nvcc",
+        "opt": 2,
+        "status": "refinement established within the supported bounded model",
+        "ptx": "4749897209f159e50cfd4be83e3b028476d0944f9edfdc018a3b8fbe72e9da3f"
+      },
+      {
+        "name": "IRIW_seq_cst",
+        "compiler": "nvcc",
+        "opt": 3,
+        "status": "refinement established within the supported bounded model",
+        "ptx": "4749897209f159e50cfd4be83e3b028476d0944f9edfdc018a3b8fbe72e9da3f"
+      },
+      {
+        "name": "IRIW_seq_cst",
+        "compiler": "clang++",
+        "opt": 3,
+        "status": "compilation failure",
+        "ptx": null
+      }
+    ]
+  },
+  "mutations": {
+    "rows": [
+      {
+        "name": "MP_ar",
+        "mutation": "lose-acquire",
+        "synthetic": true,
+        "expected": "violation",
+        "actual": "violation",
+        "seconds": 0.009198773000093752,
+        "extra": [
+          "1,0"
+        ],
+        "baseline_changed_text": true
+      },
+      {
+        "name": "MP_ar",
+        "mutation": "lose-release",
+        "synthetic": true,
+        "expected": "violation",
+        "actual": "violation",
+        "seconds": 0.012760140000068532,
+        "extra": [
+          "1,0"
+        ],
+        "baseline_changed_text": true
+      },
+      {
+        "name": "MP_ar",
+        "mutation": "erase-store",
+        "synthetic": true,
+        "expected": "mapping",
+        "actual": "mapping",
+        "seconds": 0.0006455940000478222,
+        "extra": [],
+        "baseline_changed_text": true
+      },
+      {
+        "name": "MP_ar",
+        "mutation": "stronger-scope",
+        "synthetic": true,
+        "expected": "equivalent",
+        "actual": "equivalent",
+        "seconds": 0.011741850000021259,
+        "extra": [],
+        "baseline_changed_text": true
+      },
+      {
+        "name": "MP_ar",
+        "mutation": "bad-barrier",
+        "synthetic": true,
+        "expected": "unsupported",
+        "actual": "unsupported",
+        "seconds": 0.00046175300008144404,
+        "extra": [],
+        "baseline_changed_text": true
+      },
+      {
+        "name": "MP_cross_release",
+        "mutation": "narrow",
+        "synthetic": true,
+        "expected": "unsupported",
+        "actual": "unsupported",
+        "seconds": 0.0005310709999548635,
+        "extra": [],
+        "baseline_changed_text": true
+      },
+      {
+        "name": "MP_cross_release",
+        "mutation": "lose-acquire",
+        "synthetic": true,
+        "expected": "violation",
+        "actual": "violation",
+        "seconds": 0.008321144999968055,
+        "extra": [
+          "1,0"
+        ],
+        "baseline_changed_text": true
+      },
+      {
+        "name": "MP_cross_release",
+        "mutation": "lose-release",
+        "synthetic": true,
+        "expected": "violation",
+        "actual": "violation",
+        "seconds": 0.011634275999995225,
+        "extra": [
+          "1,0"
+        ],
+        "baseline_changed_text": true
+      },
+      {
+        "name": "SB_fences",
+        "mutation": "drop-sc",
+        "synthetic": true,
+        "expected": "violation",
+        "actual": "violation",
+        "seconds": 0.015016409999930147,
+        "extra": [
+          "0,0"
+        ],
+        "baseline_changed_text": true
+      },
+      {
+        "name": "IRIW_fences",
+        "mutation": "drop-sc",
+        "synthetic": true,
+        "expected": "violation",
+        "actual": "violation",
+        "seconds": 0.04419335599993701,
+        "extra": [
+          "1,0,1,0"
+        ],
+        "baseline_changed_text": true
+      },
+      {
+        "name": "WRC_ar",
+        "mutation": "lose-release",
+        "synthetic": true,
+        "expected": "violation",
+        "actual": "violation",
+        "seconds": 0.017760975999976836,
+        "extra": [
+          "1,1,0"
+        ],
+        "baseline_changed_text": true
+      },
+      {
+        "name": "WRC_ar",
+        "mutation": "lose-acquire",
+        "synthetic": true,
+        "expected": "violation",
+        "actual": "violation",
+        "seconds": 0.024472813999977916,
+        "extra": [
+          "1,1,0"
+        ],
+        "baseline_changed_text": true
+      },
+      {
+        "name": "SB_ar",
+        "mutation": "lose-release",
+        "synthetic": true,
+        "expected": "equivalent",
+        "actual": "equivalent",
+        "seconds": 0.008101766999971005,
+        "extra": [],
+        "baseline_changed_text": true
+      },
+      {
+        "name": "SB_ar",
+        "mutation": "lose-acquire",
+        "synthetic": true,
+        "expected": "equivalent",
+        "actual": "equivalent",
+        "seconds": 0.008083263000003171,
+        "extra": [],
+        "baseline_changed_text": true
+      },
+      {
+        "name": "LB_ar",
+        "mutation": "lose-release",
+        "synthetic": true,
+        "expected": "violation",
+        "actual": "violation",
+        "seconds": 0.012044421000041439,
+        "extra": [
+          "1,1"
+        ],
+        "baseline_changed_text": true
+      },
+      {
+        "name": "LB_ar",
+        "mutation": "lose-acquire",
+        "synthetic": true,
+        "expected": "violation",
+        "actual": "violation",
+        "seconds": 0.010973908999972082,
+        "extra": [
+          "1,1"
+        ],
+        "baseline_changed_text": true
+      }
+    ],
+    "counts": {
+      "violation": 10,
+      "mapping": 1,
+      "equivalent": 3,
+      "unsupported": 2
+    },
+    "mismatches": []
+  },
+  "reduction": {
+    "original": {
+      "version": 1,
+      "name": "MP_padded",
+      "description": "MP ar",
+      "memory": {
+        "x": {
+          "type": "int32",
+          "initial": 0,
+          "address_space": "global"
+        },
+        "y": {
+          "type": "int32",
+          "initial": 0,
+          "address_space": "global"
+        },
+        "z": {
+          "type": "int32",
+          "initial": 0,
+          "address_space": "global"
+        }
+      },
+      "threads": [
+        {
+          "id": 0,
+          "operations": [
+            {
+              "op": "store",
+              "address": "x",
+              "register": null,
+              "value": 1,
+              "expected": null,
+              "order": "release",
+              "scope": "device"
+            },
+            {
+              "op": "store",
+              "address": "y",
+              "register": null,
+              "value": 1,
+              "expected": null,
+              "order": "release",
+              "scope": "device"
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "operations": [
+            {
+              "op": "load",
+              "address": "y",
+              "register": "r0",
+              "value": null,
+              "expected": null,
+              "order": "acquire",
+              "scope": "device"
+            },
+            {
+              "op": "load",
+              "address": "x",
+              "register": "r1",
+              "value": null,
+              "expected": null,
+              "order": "acquire",
+              "scope": "device"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "operations": [
+            {
+              "op": "store",
+              "address": "z",
+              "register": null,
+              "value": 1,
+              "expected": null,
+              "order": "relaxed",
+              "scope": "device"
+            },
+            {
+              "op": "load",
+              "address": "z",
+              "register": "unused",
+              "value": null,
+              "expected": null,
+              "order": "relaxed",
+              "scope": "device"
+            }
+          ]
+        }
+      ],
+      "outcome_of_interest": {
+        "r0": 1,
+        "r1": 0,
+        "unused": 1
+      },
+      "experiment": {
+        "iterations": 100000,
+        "placement": "same_block",
+        "backend": "cuda",
+        "seed": 42
+      }
+    },
+    "final": {
+      "version": 1,
+      "name": "MP_padded",
+      "description": "MP ar",
+      "memory": {
+        "x": {
+          "type": "int32",
+          "initial": 0,
+          "address_space": "global"
+        },
+        "y": {
+          "type": "int32",
+          "initial": 0,
+          "address_space": "global"
+        }
+      },
+      "threads": [
+        {
+          "id": 0,
+          "operations": [
+            {
+              "op": "store",
+              "address": "x",
+              "register": null,
+              "value": 1,
+              "expected": null,
+              "order": "release",
+              "scope": "device"
+            },
+            {
+              "op": "store",
+              "address": "y",
+              "register": null,
+              "value": 1,
+              "expected": null,
+              "order": "release",
+              "scope": "device"
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "operations": [
+            {
+              "op": "load",
+              "address": "y",
+              "register": "r0",
+              "value": null,
+              "expected": null,
+              "order": "acquire",
+              "scope": "device"
+            },
+            {
+              "op": "load",
+              "address": "x",
+              "register": "r1",
+              "value": null,
+              "expected": null,
+              "order": "acquire",
+              "scope": "device"
+            }
+          ]
+        }
+      ],
+      "outcome_of_interest": {
+        "r0": 1,
+        "r1": 0
+      },
+      "experiment": {
+        "iterations": 100000,
+        "placement": "same_block",
+        "backend": "cuda",
+        "seed": 42
+      }
+    },
+    "before": 6,
+    "after": 4,
+    "ratio_removed": 0.33333333333333337,
+    "seconds": 1.3285514820000799,
+    "attempts": [
+      {
+        "change": "role 0 whole",
+        "candidate": {
+          "version": 1,
+          "name": "MP_padded",
+          "description": "MP ar",
+          "memory": {
+            "x": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "y": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "z": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            }
+          },
+          "threads": [
+            {
+              "id": 0,
+              "operations": [
+                {
+                  "op": "load",
+                  "address": "y",
+                  "register": "r0",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                },
+                {
+                  "op": "load",
+                  "address": "x",
+                  "register": "r1",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "z",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "relaxed",
+                  "scope": "device"
+                },
+                {
+                  "op": "load",
+                  "address": "z",
+                  "register": "unused",
+                  "value": null,
+                  "expected": null,
+                  "order": "relaxed",
+                  "scope": "device"
+                }
+              ]
+            }
+          ],
+          "outcome_of_interest": {
+            "r0": 1,
+            "r1": 0,
+            "unused": 1
+          },
+          "experiment": {
+            "iterations": 100000,
+            "placement": "same_block",
+            "backend": "cuda",
+            "seed": 42
+          }
+        },
+        "status": "mutation not applicable",
+        "accepted": false
+      },
+      {
+        "change": "role 0 operation 0",
+        "candidate": {
+          "version": 1,
+          "name": "MP_padded",
+          "description": "MP ar",
+          "memory": {
+            "x": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "y": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "z": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            }
+          },
+          "threads": [
+            {
+              "id": 0,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "y",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "operations": [
+                {
+                  "op": "load",
+                  "address": "y",
+                  "register": "r0",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                },
+                {
+                  "op": "load",
+                  "address": "x",
+                  "register": "r1",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "z",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "relaxed",
+                  "scope": "device"
+                },
+                {
+                  "op": "load",
+                  "address": "z",
+                  "register": "unused",
+                  "value": null,
+                  "expected": null,
+                  "order": "relaxed",
+                  "scope": "device"
+                }
+              ]
+            }
+          ],
+          "outcome_of_interest": {
+            "r0": 1,
+            "r1": 0,
+            "unused": 1
+          },
+          "experiment": {
+            "iterations": 100000,
+            "placement": "same_block",
+            "backend": "cuda",
+            "seed": 42
+          }
+        },
+        "status": "refinement established within the supported bounded model",
+        "accepted": false
+      },
+      {
+        "change": "role 0 operation 1",
+        "candidate": {
+          "version": 1,
+          "name": "MP_padded",
+          "description": "MP ar",
+          "memory": {
+            "x": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "y": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "z": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            }
+          },
+          "threads": [
+            {
+              "id": 0,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "x",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "operations": [
+                {
+                  "op": "load",
+                  "address": "y",
+                  "register": "r0",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                },
+                {
+                  "op": "load",
+                  "address": "x",
+                  "register": "r1",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "z",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "relaxed",
+                  "scope": "device"
+                },
+                {
+                  "op": "load",
+                  "address": "z",
+                  "register": "unused",
+                  "value": null,
+                  "expected": null,
+                  "order": "relaxed",
+                  "scope": "device"
+                }
+              ]
+            }
+          ],
+          "outcome_of_interest": {
+            "r0": 1,
+            "r1": 0,
+            "unused": 1
+          },
+          "experiment": {
+            "iterations": 100000,
+            "placement": "same_block",
+            "backend": "cuda",
+            "seed": 42
+          }
+        },
+        "status": "refinement established within the supported bounded model",
+        "accepted": false
+      },
+      {
+        "change": "role 1 whole",
+        "candidate": {
+          "version": 1,
+          "name": "MP_padded",
+          "description": "MP ar",
+          "memory": {
+            "x": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "y": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "z": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            }
+          },
+          "threads": [
+            {
+              "id": 0,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "x",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                },
+                {
+                  "op": "store",
+                  "address": "y",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "z",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "relaxed",
+                  "scope": "device"
+                },
+                {
+                  "op": "load",
+                  "address": "z",
+                  "register": "unused",
+                  "value": null,
+                  "expected": null,
+                  "order": "relaxed",
+                  "scope": "device"
+                }
+              ]
+            }
+          ],
+          "outcome_of_interest": {
+            "unused": 1
+          },
+          "experiment": {
+            "iterations": 100000,
+            "placement": "same_block",
+            "backend": "cuda",
+            "seed": 42
+          }
+        },
+        "status": "refinement established within the supported bounded model",
+        "accepted": false
+      },
+      {
+        "change": "role 1 operation 0",
+        "candidate": {
+          "version": 1,
+          "name": "MP_padded",
+          "description": "MP ar",
+          "memory": {
+            "x": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "y": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "z": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            }
+          },
+          "threads": [
+            {
+              "id": 0,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "x",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                },
+                {
+                  "op": "store",
+                  "address": "y",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "operations": [
+                {
+                  "op": "load",
+                  "address": "x",
+                  "register": "r1",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "z",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "relaxed",
+                  "scope": "device"
+                },
+                {
+                  "op": "load",
+                  "address": "z",
+                  "register": "unused",
+                  "value": null,
+                  "expected": null,
+                  "order": "relaxed",
+                  "scope": "device"
+                }
+              ]
+            }
+          ],
+          "outcome_of_interest": {
+            "r1": 0,
+            "unused": 1
+          },
+          "experiment": {
+            "iterations": 100000,
+            "placement": "same_block",
+            "backend": "cuda",
+            "seed": 42
+          }
+        },
+        "status": "refinement established within the supported bounded model",
+        "accepted": false
+      },
+      {
+        "change": "role 1 operation 1",
+        "candidate": {
+          "version": 1,
+          "name": "MP_padded",
+          "description": "MP ar",
+          "memory": {
+            "x": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "y": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "z": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            }
+          },
+          "threads": [
+            {
+              "id": 0,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "x",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                },
+                {
+                  "op": "store",
+                  "address": "y",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "operations": [
+                {
+                  "op": "load",
+                  "address": "y",
+                  "register": "r0",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                }
+              ]
+            },
+            {
+              "id": 2,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "z",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "relaxed",
+                  "scope": "device"
+                },
+                {
+                  "op": "load",
+                  "address": "z",
+                  "register": "unused",
+                  "value": null,
+                  "expected": null,
+                  "order": "relaxed",
+                  "scope": "device"
+                }
+              ]
+            }
+          ],
+          "outcome_of_interest": {
+            "r0": 1,
+            "unused": 1
+          },
+          "experiment": {
+            "iterations": 100000,
+            "placement": "same_block",
+            "backend": "cuda",
+            "seed": 42
+          }
+        },
+        "status": "refinement established within the supported bounded model",
+        "accepted": false
+      },
+      {
+        "change": "role 2 whole",
+        "candidate": {
+          "version": 1,
+          "name": "MP_padded",
+          "description": "MP ar",
+          "memory": {
+            "x": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "y": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            }
+          },
+          "threads": [
+            {
+              "id": 0,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "x",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                },
+                {
+                  "op": "store",
+                  "address": "y",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "operations": [
+                {
+                  "op": "load",
+                  "address": "y",
+                  "register": "r0",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                },
+                {
+                  "op": "load",
+                  "address": "x",
+                  "register": "r1",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                }
+              ]
+            }
+          ],
+          "outcome_of_interest": {
+            "r0": 1,
+            "r1": 0
+          },
+          "experiment": {
+            "iterations": 100000,
+            "placement": "same_block",
+            "backend": "cuda",
+            "seed": 42
+          }
+        },
+        "status": "candidate refinement violation",
+        "accepted": true
+      },
+      {
+        "change": "role 0 whole",
+        "candidate": {
+          "version": 1,
+          "name": "MP_padded",
+          "description": "MP ar",
+          "memory": {
+            "x": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "y": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            }
+          },
+          "threads": [
+            {
+              "id": 0,
+              "operations": [
+                {
+                  "op": "load",
+                  "address": "y",
+                  "register": "r0",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                },
+                {
+                  "op": "load",
+                  "address": "x",
+                  "register": "r1",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                }
+              ]
+            }
+          ],
+          "outcome_of_interest": {
+            "r0": 1,
+            "r1": 0
+          },
+          "experiment": {
+            "iterations": 100000,
+            "placement": "same_block",
+            "backend": "cuda",
+            "seed": 42
+          }
+        },
+        "status": "mutation not applicable",
+        "accepted": false
+      },
+      {
+        "change": "role 0 operation 0",
+        "candidate": {
+          "version": 1,
+          "name": "MP_padded",
+          "description": "MP ar",
+          "memory": {
+            "x": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "y": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            }
+          },
+          "threads": [
+            {
+              "id": 0,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "y",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "operations": [
+                {
+                  "op": "load",
+                  "address": "y",
+                  "register": "r0",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                },
+                {
+                  "op": "load",
+                  "address": "x",
+                  "register": "r1",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                }
+              ]
+            }
+          ],
+          "outcome_of_interest": {
+            "r0": 1,
+            "r1": 0
+          },
+          "experiment": {
+            "iterations": 100000,
+            "placement": "same_block",
+            "backend": "cuda",
+            "seed": 42
+          }
+        },
+        "status": "refinement established within the supported bounded model",
+        "accepted": false
+      },
+      {
+        "change": "role 0 operation 1",
+        "candidate": {
+          "version": 1,
+          "name": "MP_padded",
+          "description": "MP ar",
+          "memory": {
+            "x": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "y": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            }
+          },
+          "threads": [
+            {
+              "id": 0,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "x",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "operations": [
+                {
+                  "op": "load",
+                  "address": "y",
+                  "register": "r0",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                },
+                {
+                  "op": "load",
+                  "address": "x",
+                  "register": "r1",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                }
+              ]
+            }
+          ],
+          "outcome_of_interest": {
+            "r0": 1,
+            "r1": 0
+          },
+          "experiment": {
+            "iterations": 100000,
+            "placement": "same_block",
+            "backend": "cuda",
+            "seed": 42
+          }
+        },
+        "status": "refinement established within the supported bounded model",
+        "accepted": false
+      },
+      {
+        "change": "role 1 operation 0",
+        "candidate": {
+          "version": 1,
+          "name": "MP_padded",
+          "description": "MP ar",
+          "memory": {
+            "x": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "y": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            }
+          },
+          "threads": [
+            {
+              "id": 0,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "x",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                },
+                {
+                  "op": "store",
+                  "address": "y",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "operations": [
+                {
+                  "op": "load",
+                  "address": "x",
+                  "register": "r1",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                }
+              ]
+            }
+          ],
+          "outcome_of_interest": {
+            "r1": 0
+          },
+          "experiment": {
+            "iterations": 100000,
+            "placement": "same_block",
+            "backend": "cuda",
+            "seed": 42
+          }
+        },
+        "status": "refinement established within the supported bounded model",
+        "accepted": false
+      },
+      {
+        "change": "role 1 operation 1",
+        "candidate": {
+          "version": 1,
+          "name": "MP_padded",
+          "description": "MP ar",
+          "memory": {
+            "x": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            },
+            "y": {
+              "type": "int32",
+              "initial": 0,
+              "address_space": "global"
+            }
+          },
+          "threads": [
+            {
+              "id": 0,
+              "operations": [
+                {
+                  "op": "store",
+                  "address": "x",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                },
+                {
+                  "op": "store",
+                  "address": "y",
+                  "register": null,
+                  "value": 1,
+                  "expected": null,
+                  "order": "release",
+                  "scope": "device"
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "operations": [
+                {
+                  "op": "load",
+                  "address": "y",
+                  "register": "r0",
+                  "value": null,
+                  "expected": null,
+                  "order": "acquire",
+                  "scope": "device"
+                }
+              ]
+            }
+          ],
+          "outcome_of_interest": {
+            "r0": 1
+          },
+          "experiment": {
+            "iterations": 100000,
+            "placement": "same_block",
+            "backend": "cuda",
+            "seed": 42
+          }
+        },
+        "status": "refinement established within the supported bounded model",
+        "accepted": false
+      }
+    ],
+    "budget": 20
+  },
+  "gpu": [
+    {
+      "seed": 42,
+      "summary": {
+        "fixed": {
+          "valid": 600000,
+          "counts": {
+            "0,1": 330630,
+            "1,0": 184725,
+            "1,1": 84645
+          },
+          "hits": 0,
+          "distinct": 3,
+          "growth": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "seconds": 0.14084069999999999,
+          "throughput": 4260132.191901915,
+          "trial_sd": 0.0,
+          "first_hit_seconds": null,
+          "trial_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "adaptive": {
+          "valid": 600000,
+          "counts": {
+            "0,1": 294533,
+            "1,0": 205923,
+            "1,1": 99544
+          },
+          "hits": 0,
+          "distinct": 3,
+          "growth": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "seconds": 0.1743544,
+          "throughput": 3441266.7532336437,
+          "trial_sd": 0.0,
+          "first_hit_seconds": null,
+          "trial_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "summary": {
+        "fixed": {
+          "valid": 600000,
+          "counts": {
+            "0,1": 297537,
+            "1,0": 211751,
+            "1,1": 90712
+          },
+          "hits": 0,
+          "distinct": 3,
+          "growth": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "seconds": 0.19559500000000002,
+          "throughput": 3067563.076765766,
+          "trial_sd": 0.0,
+          "first_hit_seconds": null,
+          "trial_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "adaptive": {
+          "valid": 600000,
+          "counts": {
+            "0,1": 294046,
+            "1,0": 206326,
+            "1,1": 99628
+          },
+          "hits": 0,
+          "distinct": 3,
+          "growth": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "seconds": 0.15672629999999999,
+          "throughput": 3828330.025018137,
+          "trial_sd": 0.0,
+          "first_hit_seconds": null,
+          "trial_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    {
+      "seed": 44,
+      "summary": {
+        "fixed": {
+          "valid": 600000,
+          "counts": {
+            "0,1": 280275,
+            "1,0": 259959,
+            "1,1": 59766
+          },
+          "hits": 0,
+          "distinct": 3,
+          "growth": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "seconds": 0.09789380000000002,
+          "throughput": 6129090.912805509,
+          "trial_sd": 0.0,
+          "first_hit_seconds": null,
+          "trial_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "adaptive": {
+          "valid": 600000,
+          "counts": {
+            "0,1": 367851,
+            "1,0": 162157,
+            "1,1": 69992
+          },
+          "hits": 0,
+          "distinct": 3,
+          "growth": [
+            3,
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "seconds": 0.1575573,
+          "throughput": 3808138.3725159033,
+          "trial_sd": 0.0,
+          "first_hit_seconds": null,
+          "trial_rates": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  ],
+  "optimization": [
+    {
+      "name": "MP_ar",
+      "property": "exclude 1,0",
+      "source_safe": true,
+      "ordered_ops": 4,
+      "status": "refinement established within the supported bounded model",
+      "throughput": 7436061.029240079,
+      "seconds": [
+        0.00803537,
+        0.00766877,
+        0.0246398
+      ],
+      "counts": {
+        "0,0": 300000
+      },
+      "pareto": false
+    },
+    {
+      "name": "MP_paired",
+      "property": "exclude 1,0",
+      "source_safe": true,
+      "ordered_ops": 2,
+      "status": "refinement established within the supported bounded model",
+      "throughput": 11687331.166761855,
+      "seconds": [
+        0.0077504,
+        0.00897687,
+        0.00894155
+      ],
+      "counts": {
+        "0,0": 300000
+      },
+      "pareto": true
+    },
+    {
+      "name": "MP_mixed",
+      "property": "exclude 1,0",
+      "source_safe": true,
+      "ordered_ops": 2,
+      "status": "refinement established within the supported bounded model",
+      "throughput": 10989948.95901372,
+      "seconds": [
+        0.00977552,
+        0.00911592,
+        0.00840623
+      ],
+      "counts": {
+        "0,0": 300000
+      },
+      "pareto": false
+    },
+    {
+      "name": "MP_relaxed",
+      "property": "exclude 1,0",
+      "source_safe": false,
+      "ordered_ops": 0
+    },
+    {
+      "name": "MP_block",
+      "property": "exclude 1,0",
+      "source_safe": true,
+      "ordered_ops": 4,
+      "status": "refinement established within the supported bounded model",
+      "throughput": 12412050.280388216,
+      "seconds": [
+        0.0074634,
+        0.00783337,
+        0.00887329
+      ],
+      "counts": {
+        "0,0": 300000
+      },
+      "pareto": true
+    }
+  ],
+  "cpu": {
+    "generation": {
+      "validated": 10000,
+      "seed": 42,
+      "seconds": 18.518052813000054,
+      "per_second": 540.0135803144375,
+      "levels": {
+        "9": 1257,
+        "7": 1234,
+        "6": 1264,
+        "8": 1472,
+        "5": 1689,
+        "10": 1217,
+        "11": 807,
+        "4": 882,
+        "12": 178
+      }
+    },
+    "comparisons": [
+      {
+        "strategy": "fixed",
+        "budget": 50,
+        "seed": 42,
+        "deduplicate": true,
+        "unique": 43,
+        "duplicates": 7,
+        "coverage": 68,
+        "syntax": 21,
+        "growth": [
+          3,
+          6,
+          9,
+          11,
+          14,
+          16,
+          16,
+          19,
+          21,
+          22,
+          23,
+          23,
+          25,
+          28,
+          29,
+          34,
+          34,
+          34,
+          34,
+          35,
+          39,
+          41,
+          41,
+          41,
+          41,
+          42,
+          42,
+          47,
+          51,
+          55,
+          59,
+          61,
+          63,
+          64,
+          64,
+          65,
+          66,
+          66,
+          66,
+          66,
+          66,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68
+        ],
+        "mutations": 0,
+        "seconds": 1.141156699000021
+      },
+      {
+        "strategy": "random",
+        "budget": 50,
+        "seed": 42,
+        "deduplicate": true,
+        "unique": 50,
+        "duplicates": 0,
+        "coverage": 589,
+        "syntax": 68,
+        "growth": [
+          19,
+          32,
+          51,
+          65,
+          83,
+          101,
+          110,
+          121,
+          138,
+          157,
+          170,
+          178,
+          189,
+          211,
+          221,
+          234,
+          249,
+          258,
+          272,
+          280,
+          293,
+          305,
+          319,
+          324,
+          334,
+          347,
+          359,
+          370,
+          391,
+          409,
+          427,
+          435,
+          450,
+          458,
+          468,
+          475,
+          477,
+          487,
+          497,
+          501,
+          513,
+          526,
+          536,
+          544,
+          553,
+          556,
+          563,
+          570,
+          575,
+          589
+        ],
+        "mutations": 0,
+        "seconds": 0.02674105200003396
+      },
+      {
+        "strategy": "grammar",
+        "budget": 50,
+        "seed": 42,
+        "deduplicate": true,
+        "unique": 50,
+        "duplicates": 0,
+        "coverage": 547,
+        "syntax": 69,
+        "growth": [
+          16,
+          27,
+          36,
+          49,
+          59,
+          72,
+          85,
+          97,
+          113,
+          127,
+          143,
+          149,
+          164,
+          171,
+          188,
+          202,
+          213,
+          224,
+          236,
+          246,
+          260,
+          269,
+          280,
+          299,
+          306,
+          323,
+          327,
+          334,
+          346,
+          355,
+          368,
+          384,
+          393,
+          398,
+          409,
+          427,
+          433,
+          447,
+          453,
+          458,
+          463,
+          475,
+          481,
+          490,
+          499,
+          505,
+          512,
+          529,
+          537,
+          547
+        ],
+        "mutations": 0,
+        "seconds": 0.027589554999963184
+      },
+      {
+        "strategy": "semantic-coverage",
+        "budget": 50,
+        "seed": 42,
+        "deduplicate": true,
+        "unique": 47,
+        "duplicates": 3,
+        "coverage": 359,
+        "syntax": 64,
+        "growth": [
+          16,
+          19,
+          36,
+          38,
+          46,
+          57,
+          63,
+          65,
+          71,
+          75,
+          78,
+          81,
+          88,
+          98,
+          115,
+          117,
+          124,
+          127,
+          140,
+          140,
+          155,
+          168,
+          176,
+          186,
+          190,
+          201,
+          212,
+          212,
+          215,
+          224,
+          235,
+          235,
+          242,
+          264,
+          276,
+          289,
+          291,
+          291,
+          294,
+          304,
+          307,
+          313,
+          327,
+          339,
+          343,
+          343,
+          346,
+          355,
+          358,
+          359
+        ],
+        "mutations": 21,
+        "seconds": 0.021789652999927966
+      },
+      {
+        "strategy": "fixed",
+        "budget": 50,
+        "seed": 43,
+        "deduplicate": true,
+        "unique": 43,
+        "duplicates": 7,
+        "coverage": 68,
+        "syntax": 21,
+        "growth": [
+          3,
+          6,
+          9,
+          11,
+          14,
+          16,
+          16,
+          19,
+          21,
+          22,
+          23,
+          23,
+          25,
+          28,
+          29,
+          34,
+          34,
+          34,
+          34,
+          35,
+          39,
+          41,
+          41,
+          41,
+          41,
+          42,
+          42,
+          47,
+          51,
+          55,
+          59,
+          61,
+          63,
+          64,
+          64,
+          65,
+          66,
+          66,
+          66,
+          66,
+          66,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68
+        ],
+        "mutations": 0,
+        "seconds": 0.005947820999949727
+      },
+      {
+        "strategy": "random",
+        "budget": 50,
+        "seed": 43,
+        "deduplicate": true,
+        "unique": 50,
+        "duplicates": 0,
+        "coverage": 561,
+        "syntax": 69,
+        "growth": [
+          9,
+          21,
+          42,
+          53,
+          66,
+          79,
+          94,
+          99,
+          113,
+          131,
+          150,
+          157,
+          164,
+          170,
+          181,
+          191,
+          203,
+          209,
+          217,
+          229,
+          247,
+          256,
+          271,
+          282,
+          293,
+          301,
+          309,
+          317,
+          333,
+          349,
+          363,
+          382,
+          394,
+          409,
+          423,
+          434,
+          445,
+          454,
+          466,
+          469,
+          480,
+          484,
+          493,
+          498,
+          513,
+          522,
+          529,
+          543,
+          550,
+          561
+        ],
+        "mutations": 0,
+        "seconds": 0.02165624500003105
+      },
+      {
+        "strategy": "grammar",
+        "budget": 50,
+        "seed": 43,
+        "deduplicate": true,
+        "unique": 50,
+        "duplicates": 0,
+        "coverage": 537,
+        "syntax": 69,
+        "growth": [
+          10,
+          26,
+          39,
+          58,
+          76,
+          94,
+          107,
+          117,
+          127,
+          133,
+          147,
+          156,
+          171,
+          175,
+          190,
+          194,
+          211,
+          216,
+          223,
+          234,
+          247,
+          252,
+          268,
+          284,
+          294,
+          298,
+          318,
+          321,
+          331,
+          343,
+          350,
+          366,
+          374,
+          378,
+          395,
+          402,
+          414,
+          427,
+          441,
+          453,
+          462,
+          473,
+          480,
+          485,
+          494,
+          503,
+          519,
+          524,
+          531,
+          537
+        ],
+        "mutations": 0,
+        "seconds": 0.016521726999940256
+      },
+      {
+        "strategy": "semantic-coverage",
+        "budget": 50,
+        "seed": 43,
+        "deduplicate": true,
+        "unique": 45,
+        "duplicates": 5,
+        "coverage": 332,
+        "syntax": 53,
+        "growth": [
+          10,
+          12,
+          22,
+          25,
+          27,
+          31,
+          53,
+          58,
+          68,
+          72,
+          73,
+          75,
+          80,
+          101,
+          101,
+          117,
+          128,
+          128,
+          130,
+          131,
+          149,
+          151,
+          153,
+          168,
+          169,
+          173,
+          174,
+          177,
+          182,
+          191,
+          201,
+          205,
+          205,
+          211,
+          226,
+          230,
+          244,
+          257,
+          258,
+          274,
+          287,
+          297,
+          301,
+          301,
+          309,
+          315,
+          317,
+          323,
+          323,
+          332
+        ],
+        "mutations": 28,
+        "seconds": 0.011132450999980392
+      },
+      {
+        "strategy": "fixed",
+        "budget": 50,
+        "seed": 44,
+        "deduplicate": true,
+        "unique": 43,
+        "duplicates": 7,
+        "coverage": 68,
+        "syntax": 21,
+        "growth": [
+          3,
+          6,
+          9,
+          11,
+          14,
+          16,
+          16,
+          19,
+          21,
+          22,
+          23,
+          23,
+          25,
+          28,
+          29,
+          34,
+          34,
+          34,
+          34,
+          35,
+          39,
+          41,
+          41,
+          41,
+          41,
+          42,
+          42,
+          47,
+          51,
+          55,
+          59,
+          61,
+          63,
+          64,
+          64,
+          65,
+          66,
+          66,
+          66,
+          66,
+          66,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68,
+          68
+        ],
+        "mutations": 0,
+        "seconds": 0.0024245999999266132
+      },
+      {
+        "strategy": "random",
+        "budget": 50,
+        "seed": 44,
+        "deduplicate": true,
+        "unique": 50,
+        "duplicates": 0,
+        "coverage": 533,
+        "syntax": 62,
+        "growth": [
+          18,
+          31,
+          50,
+          65,
+          76,
+          85,
+          101,
+          117,
+          132,
+          145,
+          150,
+          156,
+          165,
+          171,
+          178,
+          189,
+          204,
+          217,
+          230,
+          243,
+          262,
+          282,
+          289,
+          300,
+          308,
+          316,
+          323,
+          335,
+          346,
+          356,
+          363,
+          376,
+          380,
+          387,
+          395,
+          401,
+          410,
+          428,
+          438,
+          445,
+          447,
+          457,
+          462,
+          477,
+          487,
+          501,
+          505,
+          507,
+          524,
+          533
+        ],
+        "mutations": 0,
+        "seconds": 0.021184950000019853
+      },
+      {
+        "strategy": "grammar",
+        "budget": 50,
+        "seed": 44,
+        "deduplicate": true,
+        "unique": 50,
+        "duplicates": 0,
+        "coverage": 564,
+        "syntax": 69,
+        "growth": [
+          12,
+          24,
+          37,
+          52,
+          61,
+          75,
+          87,
+          101,
+          113,
+          129,
+          143,
+          146,
+          157,
+          172,
+          188,
+          204,
+          211,
+          226,
+          240,
+          257,
+          270,
+          284,
+          294,
+          300,
+          307,
+          313,
+          319,
+          325,
+          344,
+          354,
+          369,
+          381,
+          397,
+          412,
+          424,
+          427,
+          432,
+          448,
+          463,
+          474,
+          487,
+          495,
+          501,
+          515,
+          524,
+          534,
+          541,
+          551,
+          561,
+          564
+        ],
+        "mutations": 0,
+        "seconds": 0.028476492999971015
+      },
+      {
+        "strategy": "semantic-coverage",
+        "budget": 50,
+        "seed": 44,
+        "deduplicate": true,
+        "unique": 48,
+        "duplicates": 2,
+        "coverage": 322,
+        "syntax": 57,
+        "growth": [
+          12,
+          19,
+          26,
+          42,
+          54,
+          55,
+          57,
+          59,
+          66,
+          72,
+          85,
+          100,
+          116,
+          119,
+          134,
+          137,
+          155,
+          158,
+          159,
+          160,
+          165,
+          168,
+          174,
+          179,
+          182,
+          184,
+          185,
+          206,
+          218,
+          233,
+          242,
+          245,
+          246,
+          247,
+          258,
+          259,
+          266,
+          278,
+          293,
+          300,
+          304,
+          309,
+          311,
+          313,
+          313,
+          313,
+          316,
+          318,
+          321,
+          322
+        ],
+        "mutations": 24,
+        "seconds": 0.019982992999985072
+      }
+    ],
+    "solver": [
+      {
+        "name": "CO_rr",
+        "events": 3,
+        "states": 3,
+        "seconds": [
+          0.014680975000032959,
+          0.0035689199999069388,
+          0.0036593999999467997
+        ],
+        "median": 0.0036593999999467997
+      },
+      {
+        "name": "MP_ar",
+        "events": 4,
+        "states": 3,
+        "seconds": [
+          0.005159795999929884,
+          0.0037526080000134243,
+          0.006258436000052825
+        ],
+        "median": 0.005159795999929884
+      },
+      {
+        "name": "SB_fences",
+        "events": 6,
+        "states": 3,
+        "seconds": [
+          0.013058058999945388,
+          0.013736161999986507,
+          0.011189787000034812
+        ],
+        "median": 0.013058058999945388
+      },
+      {
+        "name": "WRC_ar",
+        "events": 5,
+        "states": 7,
+        "seconds": [
+          0.007767348000015772,
+          0.007326659000000291,
+          0.008089159000064683
+        ],
+        "median": 0.007767348000015772
+      },
+      {
+        "name": "IRIW_seq_cst",
+        "events": 6,
+        "states": 15,
+        "seconds": [
+          0.029626313999983722,
+          0.02661750499999016,
+          0.02110499399998389
+        ],
+        "median": 0.02661750499999016
+      }
+    ],
+    "no_dedup": [
+      {
+        "strategy": "semantic-coverage",
+        "budget": 50,
+        "seed": 42,
+        "deduplicate": false,
+        "unique": 47,
+        "duplicates": 3,
+        "coverage": 359,
+        "syntax": 64,
+        "growth": [
+          16,
+          19,
+          36,
+          38,
+          46,
+          57,
+          63,
+          65,
+          71,
+          75,
+          78,
+          81,
+          88,
+          98,
+          115,
+          117,
+          124,
+          127,
+          140,
+          140,
+          155,
+          168,
+          176,
+          186,
+          190,
+          201,
+          212,
+          212,
+          215,
+          224,
+          235,
+          235,
+          242,
+          264,
+          276,
+          289,
+          291,
+          291,
+          294,
+          304,
+          307,
+          313,
+          327,
+          339,
+          343,
+          343,
+          346,
+          355,
+          358,
+          359
+        ],
+        "mutations": 21,
+        "seconds": 0.022924074000002292
+      },
+      {
+        "strategy": "semantic-coverage",
+        "budget": 50,
+        "seed": 43,
+        "deduplicate": false,
+        "unique": 45,
+        "duplicates": 5,
+        "coverage": 332,
+        "syntax": 53,
+        "growth": [
+          10,
+          12,
+          22,
+          25,
+          27,
+          31,
+          53,
+          58,
+          68,
+          72,
+          73,
+          75,
+          80,
+          101,
+          101,
+          117,
+          128,
+          128,
+          130,
+          131,
+          149,
+          151,
+          153,
+          168,
+          169,
+          173,
+          174,
+          177,
+          182,
+          191,
+          201,
+          205,
+          205,
+          211,
+          226,
+          230,
+          244,
+          257,
+          258,
+          274,
+          287,
+          297,
+          301,
+          301,
+          309,
+          315,
+          317,
+          323,
+          323,
+          332
+        ],
+        "mutations": 28,
+        "seconds": 0.021095243999980084
+      },
+      {
+        "strategy": "semantic-coverage",
+        "budget": 50,
+        "seed": 44,
+        "deduplicate": false,
+        "unique": 48,
+        "duplicates": 2,
+        "coverage": 322,
+        "syntax": 57,
+        "growth": [
+          12,
+          19,
+          26,
+          42,
+          54,
+          55,
+          57,
+          59,
+          66,
+          72,
+          85,
+          100,
+          116,
+          119,
+          134,
+          137,
+          155,
+          158,
+          159,
+          160,
+          165,
+          168,
+          174,
+          179,
+          182,
+          184,
+          185,
+          206,
+          218,
+          233,
+          242,
+          245,
+          246,
+          247,
+          258,
+          259,
+          266,
+          278,
+          293,
+          300,
+          304,
+          309,
+          311,
+          313,
+          313,
+          313,
+          316,
+          318,
+          321,
+          322
+        ],
+        "mutations": 24,
+        "seconds": 0.021703664000028766
+      }
+    ]
+  },
+  "generated": [
+    {
+      "name": "G_f65f4f52508b406bfd62d7a5",
+      "status": "refinement established within the supported bounded model",
+      "spec": {
+        "version": 1,
+        "name": "G_f65f4f52508b406bfd62d7a5",
+        "description": "",
+        "memory": {
+          "x": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          },
+          "y": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          }
+        },
+        "threads": [
+          {
+            "id": 0,
+            "operations": [
+              {
+                "op": "load",
+                "address": "x",
+                "register": "r0",
+                "value": null,
+                "expected": null,
+                "order": "seq_cst",
+                "scope": "device"
+              },
+              {
+                "op": "store",
+                "address": "y",
+                "register": null,
+                "value": 2,
+                "expected": null,
+                "order": "seq_cst",
+                "scope": "device"
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "operations": [
+              {
+                "op": "store",
+                "address": "x",
+                "register": null,
+                "value": 2,
+                "expected": null,
+                "order": "seq_cst",
+                "scope": "device"
+              },
+              {
+                "op": "load",
+                "address": "y",
+                "register": "r1",
+                "value": null,
+                "expected": null,
+                "order": "seq_cst",
+                "scope": "device"
+              }
+            ]
+          }
+        ],
+        "outcome_of_interest": {
+          "r0": 0,
+          "r1": 0
+        },
+        "experiment": {
+          "iterations": 100000,
+          "placement": "different_blocks",
+          "backend": "cuda",
+          "seed": 42
+        }
+      },
+      "allowed": [
+        "0,0",
+        "0,2",
+        "2,0",
+        "2,2"
+      ],
+      "valid": 100000,
+      "seconds": 0.029846789999999998,
+      "counts": {
+        "0,0": 35727,
+        "0,2": 17068,
+        "2,0": 45822,
+        "2,2": 1383
+      },
+      "unexpected": [],
+      "invalid": 0
+    },
+    {
+      "name": "G_a83dda209470d71e46cbbeff",
+      "status": "refinement established within the supported bounded model",
+      "spec": {
+        "version": 1,
+        "name": "G_a83dda209470d71e46cbbeff",
+        "description": "",
+        "memory": {
+          "x": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          },
+          "y": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          }
+        },
+        "threads": [
+          {
+            "id": 0,
+            "operations": [
+              {
+                "op": "load",
+                "address": "x",
+                "register": "r0",
+                "value": null,
+                "expected": null,
+                "order": "relaxed",
+                "scope": "block"
+              },
+              {
+                "op": "store",
+                "address": "y",
+                "register": null,
+                "value": 1,
+                "expected": null,
+                "order": "release",
+                "scope": "device"
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "operations": [
+              {
+                "op": "store",
+                "address": "x",
+                "register": null,
+                "value": 2,
+                "expected": null,
+                "order": "relaxed",
+                "scope": "system"
+              },
+              {
+                "op": "load",
+                "address": "y",
+                "register": "r1",
+                "value": null,
+                "expected": null,
+                "order": "relaxed",
+                "scope": "system"
+              }
+            ]
+          }
+        ],
+        "outcome_of_interest": {
+          "r0": 0,
+          "r1": 0
+        },
+        "experiment": {
+          "iterations": 100000,
+          "placement": "same_warp",
+          "backend": "cuda",
+          "seed": 42
+        }
+      },
+      "allowed": [
+        "0,0",
+        "0,1",
+        "2,0",
+        "2,1"
+      ],
+      "valid": 100000,
+      "seconds": 0.013405779999999999,
+      "counts": {
+        "2,0": 100000
+      },
+      "unexpected": [],
+      "invalid": 0
+    },
+    {
+      "name": "G_5a22607d6cdce9567a981e82",
+      "status": "refinement established within the supported bounded model",
+      "spec": {
+        "version": 1,
+        "name": "G_5a22607d6cdce9567a981e82",
+        "description": "",
+        "memory": {
+          "x": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          },
+          "y": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          }
+        },
+        "threads": [
+          {
+            "id": 0,
+            "operations": [
+              {
+                "op": "store",
+                "address": "y",
+                "register": null,
+                "value": 1,
+                "expected": null,
+                "order": "release",
+                "scope": "system"
+              },
+              {
+                "op": "load",
+                "address": "x",
+                "register": "r0",
+                "value": null,
+                "expected": null,
+                "order": "relaxed",
+                "scope": "block"
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "operations": [
+              {
+                "op": "load",
+                "address": "y",
+                "register": "r1",
+                "value": null,
+                "expected": null,
+                "order": "relaxed",
+                "scope": "system"
+              },
+              {
+                "op": "fence",
+                "address": null,
+                "register": null,
+                "value": null,
+                "expected": null,
+                "order": "release",
+                "scope": "block"
+              },
+              {
+                "op": "store",
+                "address": "x",
+                "register": null,
+                "value": 1,
+                "expected": null,
+                "order": "relaxed",
+                "scope": "device"
+              }
+            ]
+          }
+        ],
+        "outcome_of_interest": {
+          "r0": 0,
+          "r1": 0
+        },
+        "experiment": {
+          "iterations": 100000,
+          "placement": "same_warp",
+          "backend": "cuda",
+          "seed": 42
+        }
+      },
+      "allowed": [
+        "0,0",
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "valid": 100000,
+      "seconds": 0.0218844,
+      "counts": {
+        "1,0": 100000
+      },
+      "unexpected": [],
+      "invalid": 0
+    },
+    {
+      "name": "G_50e47762213809fd277dc35e",
+      "status": "refinement established within the supported bounded model",
+      "spec": {
+        "version": 1,
+        "name": "G_50e47762213809fd277dc35e",
+        "description": "",
+        "memory": {
+          "x": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          },
+          "y": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          }
+        },
+        "threads": [
+          {
+            "id": 0,
+            "operations": [
+              {
+                "op": "store",
+                "address": "y",
+                "register": null,
+                "value": 1,
+                "expected": null,
+                "order": "release",
+                "scope": "device"
+              },
+              {
+                "op": "load",
+                "address": "x",
+                "register": "r0",
+                "value": null,
+                "expected": null,
+                "order": "acquire",
+                "scope": "device"
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "operations": [
+              {
+                "op": "store",
+                "address": "x",
+                "register": null,
+                "value": 2,
+                "expected": null,
+                "order": "relaxed",
+                "scope": "device"
+              },
+              {
+                "op": "load",
+                "address": "y",
+                "register": "r1",
+                "value": null,
+                "expected": null,
+                "order": "relaxed",
+                "scope": "device"
+              }
+            ]
+          }
+        ],
+        "outcome_of_interest": {
+          "r0": 0,
+          "r1": 0
+        },
+        "experiment": {
+          "iterations": 100000,
+          "placement": "different_blocks",
+          "backend": "cuda",
+          "seed": 42
+        }
+      },
+      "allowed": [
+        "0,0",
+        "0,1",
+        "2,0",
+        "2,1"
+      ],
+      "valid": 100000,
+      "seconds": 0.0172608,
+      "counts": {
+        "0,1": 2002,
+        "2,0": 97962,
+        "2,1": 36
+      },
+      "unexpected": [],
+      "invalid": 0
+    },
+    {
+      "name": "G_3fa05444657518bd0e617681",
+      "status": "refinement established within the supported bounded model",
+      "spec": {
+        "version": 1,
+        "name": "G_3fa05444657518bd0e617681",
+        "description": "",
+        "memory": {
+          "x": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          },
+          "y": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          }
+        },
+        "threads": [
+          {
+            "id": 0,
+            "operations": [
+              {
+                "op": "fence",
+                "address": null,
+                "register": null,
+                "value": null,
+                "expected": null,
+                "order": "seq_cst",
+                "scope": "system"
+              },
+              {
+                "op": "store",
+                "address": "y",
+                "register": null,
+                "value": 2,
+                "expected": null,
+                "order": "release",
+                "scope": "system"
+              },
+              {
+                "op": "load",
+                "address": "x",
+                "register": "r0",
+                "value": null,
+                "expected": null,
+                "order": "acquire",
+                "scope": "block"
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "operations": [
+              {
+                "op": "store",
+                "address": "x",
+                "register": null,
+                "value": 1,
+                "expected": null,
+                "order": "release",
+                "scope": "system"
+              },
+              {
+                "op": "load",
+                "address": "y",
+                "register": "r1",
+                "value": null,
+                "expected": null,
+                "order": "relaxed",
+                "scope": "device"
+              }
+            ]
+          }
+        ],
+        "outcome_of_interest": {
+          "r0": 0,
+          "r1": 0
+        },
+        "experiment": {
+          "iterations": 100000,
+          "placement": "same_warp",
+          "backend": "cuda",
+          "seed": 42
+        }
+      },
+      "allowed": [
+        "0,0",
+        "0,2",
+        "1,0",
+        "1,2"
+      ],
+      "valid": 100000,
+      "seconds": 0.0235139,
+      "counts": {
+        "1,0": 100000
+      },
+      "unexpected": [],
+      "invalid": 0
+    },
+    {
+      "name": "G_9103fdf416bfebc4a2c62ade",
+      "status": "refinement established within the supported bounded model",
+      "spec": {
+        "version": 1,
+        "name": "G_9103fdf416bfebc4a2c62ade",
+        "description": "",
+        "memory": {
+          "x": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          },
+          "y": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          }
+        },
+        "threads": [
+          {
+            "id": 0,
+            "operations": [
+              {
+                "op": "load",
+                "address": "y",
+                "register": "r0",
+                "value": null,
+                "expected": null,
+                "order": "relaxed",
+                "scope": "device"
+              },
+              {
+                "op": "load",
+                "address": "x",
+                "register": "r1",
+                "value": null,
+                "expected": null,
+                "order": "acquire",
+                "scope": "device"
+              },
+              {
+                "op": "store",
+                "address": "y",
+                "register": null,
+                "value": 2,
+                "expected": null,
+                "order": "release",
+                "scope": "device"
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "operations": [
+              {
+                "op": "load",
+                "address": "y",
+                "register": "r2",
+                "value": null,
+                "expected": null,
+                "order": "acquire",
+                "scope": "device"
+              },
+              {
+                "op": "store",
+                "address": "x",
+                "register": null,
+                "value": 1,
+                "expected": null,
+                "order": "relaxed",
+                "scope": "device"
+              },
+              {
+                "op": "fence",
+                "address": null,
+                "register": null,
+                "value": null,
+                "expected": null,
+                "order": "acq_rel",
+                "scope": "device"
+              }
+            ]
+          }
+        ],
+        "outcome_of_interest": {
+          "r0": 0,
+          "r1": 0,
+          "r2": 0
+        },
+        "experiment": {
+          "iterations": 100000,
+          "placement": "different_blocks",
+          "backend": "cuda",
+          "seed": 42
+        }
+      },
+      "allowed": [
+        "0,0,0",
+        "0,0,2",
+        "0,1,0"
+      ],
+      "valid": 100000,
+      "seconds": 0.01510486,
+      "counts": {
+        "0,0,0": 97639,
+        "0,0,2": 1499,
+        "0,1,0": 862
+      },
+      "unexpected": [],
+      "invalid": 0
+    },
+    {
+      "name": "G_f2c618e9f39b807fe5ec0624",
+      "status": "refinement established within the supported bounded model",
+      "spec": {
+        "version": 1,
+        "name": "G_f2c618e9f39b807fe5ec0624",
+        "description": "",
+        "memory": {
+          "x": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          },
+          "y": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          }
+        },
+        "threads": [
+          {
+            "id": 0,
+            "operations": [
+              {
+                "op": "store",
+                "address": "y",
+                "register": null,
+                "value": 2,
+                "expected": null,
+                "order": "release",
+                "scope": "system"
+              },
+              {
+                "op": "load",
+                "address": "x",
+                "register": "r0",
+                "value": null,
+                "expected": null,
+                "order": "relaxed",
+                "scope": "device"
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "operations": [
+              {
+                "op": "load",
+                "address": "y",
+                "register": "r1",
+                "value": null,
+                "expected": null,
+                "order": "acquire",
+                "scope": "system"
+              },
+              {
+                "op": "store",
+                "address": "x",
+                "register": null,
+                "value": 2,
+                "expected": null,
+                "order": "release",
+                "scope": "system"
+              }
+            ]
+          }
+        ],
+        "outcome_of_interest": {
+          "r0": 0,
+          "r1": 0
+        },
+        "experiment": {
+          "iterations": 100000,
+          "placement": "different_blocks",
+          "backend": "cuda",
+          "seed": 42
+        }
+      },
+      "allowed": [
+        "0,0",
+        "0,2",
+        "2,0",
+        "2,2"
+      ],
+      "valid": 100000,
+      "seconds": 0.02072313,
+      "counts": {
+        "0,0": 52105,
+        "0,2": 104,
+        "2,0": 47791
+      },
+      "unexpected": [],
+      "invalid": 0
+    },
+    {
+      "name": "G_ea4bab78f2189e2519f008ca",
+      "status": "refinement established within the supported bounded model",
+      "spec": {
+        "version": 1,
+        "name": "G_ea4bab78f2189e2519f008ca",
+        "description": "",
+        "memory": {
+          "x": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          },
+          "y": {
+            "type": "int32",
+            "initial": 0,
+            "address_space": "global"
+          }
+        },
+        "threads": [
+          {
+            "id": 0,
+            "operations": [
+              {
+                "op": "store",
+                "address": "y",
+                "register": null,
+                "value": 2,
+                "expected": null,
+                "order": "release",
+                "scope": "device"
+              },
+              {
+                "op": "load",
+                "address": "x",
+                "register": "r0",
+                "value": null,
+                "expected": null,
+                "order": "relaxed",
+                "scope": "device"
+              }
+            ]
+          },
+          {
+            "id": 1,
+            "operations": [
+              {
+                "op": "store",
+                "address": "x",
+                "register": null,
+                "value": 2,
+                "expected": null,
+                "order": "relaxed",
+                "scope": "system"
+              },
+              {
+                "op": "load",
+                "address": "y",
+                "register": "r1",
+                "value": null,
+                "expected": null,
+                "order": "relaxed",
+                "scope": "system"
+              }
+            ]
+          }
+        ],
+        "outcome_of_interest": {
+          "r0": 0,
+          "r1": 0
+        },
+        "experiment": {
+          "iterations": 100000,
+          "placement": "different_warps",
+          "backend": "cuda",
+          "seed": 42
+        }
+      },
+      "allowed": [
+        "0,0",
+        "0,2",
+        "2,0",
+        "2,2"
+      ],
+      "valid": 100000,
+      "seconds": 0.022926119999999998,
+      "counts": {
+        "0,2": 99,
+        "2,0": 99898,
+        "2,2": 3
+      },
+      "unexpected": [],
+      "invalid": 0
+    }
+  ]
+}
