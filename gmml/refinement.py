@@ -1,0 +1,170 @@
+"""Observation-level bounded translation checks and data-only replay."""
+
+import json
+import re
+from pathlib import Path
+
+from .probes import MappingError, compile_probe, digest, parse_ptx, render, save
+from .semantics import Unsupported, dot, solve, source
+from .spec import Spec
+
+PASS = "refinement established within the supported bounded model"
+VIOLATION = "candidate refinement violation"
+
+
+def verify(s: Spec, ptx=None, *, timeout=5000, synthetic=None, **config):
+    result = {
+        "schema": 1,
+        "spec": s.model_dump(by_alias=True),
+        "projection": s.regs,
+        "synthetic": synthetic,
+        "assumptions": [
+            "independent composable roles",
+            "one 32-bit writer per global location",
+            "disjoint aligned words",
+            "one device and inclusive scopes",
+            "no external writers",
+            "straight-line execution",
+        ],
+        "replay": "gmml reproduce <bundle.json>",
+    }
+    stage = "unsupported source semantics"
+    try:
+        original = source(s)
+        result["source_code"] = render(s)
+        if ptx is None:
+            build = compile_probe(s, **config)
+            ptx = build.pop("ptx", "")
+            result["build"] = build
+            if build["status"] != "compiled":
+                return {**result, "status": "compilation failure"}
+        result.update(ptx=ptx, ptx_sha256=digest(ptx.encode()))
+        stage = "unsupported target semantics"
+        target = parse_ptx(s, ptx)
+        stage = "model applicability failure"
+        a = result["source"] = solve(s, original, "cuda", timeout)
+        b = result["target"] = solve(s, target, "ptx", timeout)
+        extra = sorted(set(b["states"]) - set(a["states"]))
+        result.update(status=VIOLATION if extra else PASS, extra=extra)
+        if extra:
+            result["witness"] = b["states"][extra[0]]
+            result["exclusion"] = exclusion(s, a, extra[0], timeout)
+    except MappingError as exc:
+        result.update(status="incomplete operation mapping", reason=str(exc))
+    except TimeoutError as exc:
+        result.update(status="solver timeout", reason=str(exc))
+    except (Unsupported, ValueError) as exc:
+        result.update(status=stage, reason=str(exc))
+    return result
+
+
+def exclusion(s, a, outcome, timeout):
+    import z3 as z
+
+    solver = z.Solver()
+    solver.set(timeout=timeout)
+    solver.from_string(a["smt2"])
+    for name, value in zip(s.regs, map(int, outcome.split(",")), strict=True):
+        i = next(i for i, e in enumerate(a["events"]) if e["register"] == name)
+        solver.assert_and_track(
+            z.Bool(f"written_{i}")
+            == (value != s.memory[a["events"][i]["address"]].initial),
+            f"obs_{i}",
+        )
+    if solver.check() != z.unsat:
+        raise TimeoutError("source exclusion not established")
+    return {"result": "unsat", "core": [str(x) for x in solver.unsat_core()]}
+
+
+def bundle(folder: Path, result):
+    folder.mkdir(parents=True, exist_ok=True)
+    save(folder / "bundle.json", result)
+    if "ptx" in result:
+        (folder / "roles.ptx").write_text(result["ptx"])
+        (folder / "roles.cu").write_text(result["source_code"])
+    for side in ("source", "target"):
+        if side in result:
+            (folder / (side + ".smt2")).write_text(result[side]["smt2"])
+    if "target" in result:
+        graph = result.get("witness", next(iter(result["target"]["states"].values())))
+        (folder / "execution.dot").write_text(dot(graph))
+
+
+def replay(path: Path):
+    """Rebuild semantics, recheck every enumerated state against stored SMT, never run a supplied command."""
+    import z3 as z
+
+    data = json.loads((path / "bundle.json" if path.is_dir() else path).read_text())
+    if data["status"] not in (PASS, VIOLATION):
+        raise ValueError("no completed check")
+    s = Spec.model_validate(data["spec"])
+    fresh = verify(s, data["ptx"], synthetic=data["synthetic"])
+    for key in (
+        "schema",
+        "source_code",
+        "ptx_sha256",
+        "projection",
+        "assumptions",
+        "status",
+        "extra",
+    ):
+        if fresh.get(key) != data[key]:
+            raise ValueError("evidence mismatch: " + key)
+    if "build" in data and data["build"]["hashes"]["roles.ptx"] != data["ptx_sha256"]:
+        raise ValueError("build hash mismatch")
+    for side in ("source", "target"):
+        saved = data[side]
+        new = fresh[side]
+        for key in ("events", "model", "version", "smt2", "terminal"):
+            if saved[key] != new[key]:
+                raise ValueError("changed model or constraints")
+        solver = z.Solver()
+        solver.set(timeout=5000)
+        solver.from_string(new["smt2"])
+        if set(saved["states"]) != set(new["states"]):
+            raise ValueError("state-set disagreement")
+        for state, graph in saved["states"].items():
+            conditions = []
+            for reg, v in zip(s.regs, map(int, state.split(",")), strict=True):
+                i = next(
+                    i for i, e in enumerate(saved["events"]) if e["register"] == reg
+                )
+                conditions.append(
+                    z.Bool(f"written_{i}")
+                    == (v != s.memory[saved["events"][i]["address"]].initial)
+                )
+            for j, i in enumerate(graph["sc"]):
+                conditions.append(z.Int(f"rank_{i}") == j)
+            if solver.check(*conditions) != z.sat:
+                raise ValueError("invalid execution")
+            # More than one SC order can realize an observation.
+            for relation in ("po", "rf", "fr", "mo", "dependencies"):
+                if graph[relation] != new["states"][state][relation]:
+                    raise ValueError("invalid graph")
+            solver.add(z.Not(z.And(*[c for c in conditions[: len(s.regs)]])))
+        if solver.check() != z.unsat:
+            raise ValueError("incomplete enumeration")
+    if data["extra"] and data["witness"] != data["target"]["states"][data["extra"][0]]:
+        raise ValueError("witness mismatch")
+    return {
+        "replayed": True,
+        "status": fresh["status"],
+        "extra": fresh["extra"],
+        "synthetic": data["synthetic"],
+    }
+
+
+def mutate_ptx(text, mutation):
+    rules = {
+        "drop-sc": (r"fence\.sc\.gpu;", ""),
+        "lose-acquire": (r"ld\.acquire\.", "ld.relaxed."),
+        "lose-release": (r"st\.release\.", "st.relaxed."),
+        "narrow": (r"\.gpu\.b32", ".cta.b32"),
+        "erase-store": (r"st\.release\.gpu\.b32\s+[^;]+;", ""),
+        "bad-barrier": (r"ret;", "bar.sync 0; ret;"),
+        "stronger-scope": (r"\.gpu\.b32", ".sys.b32"),
+    }
+    altered, n = re.subn(*rules[mutation], text)
+    if not n:
+        raise Unsupported("mutation not applicable")
+    return altered
