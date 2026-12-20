@@ -1,0 +1,30 @@
+version: 1
+name: RMW_red
+description: RMW red
+memory:
+  x:
+    type: int32
+    initial: 0
+    address_space: global
+threads:
+- id: 0
+  operations:
+  - op: red
+    order: relaxed
+    scope: device
+    address: x
+    value: 1
+- id: 1
+  operations:
+  - op: load
+    order: relaxed
+    scope: device
+    address: x
+    register: r0
+outcome_of_interest:
+  r0: 1
+experiment:
+  placement: same_block
+  backend: ptx
+  seed: 42
+  iterations: 100000

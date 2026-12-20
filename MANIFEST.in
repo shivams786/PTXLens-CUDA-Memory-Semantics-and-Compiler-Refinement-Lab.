@@ -1,0 +1,8 @@
+include README.md LICENSE CHANGELOG.md CITATION.cff CONTRIBUTING.md SECURITY.md DEVELOPMENT_STATUS.md
+include constraints-py312-linux.txt
+include CMakeLists.txt CMakePresets.json Makefile mkdocs.yml .clang-format
+recursive-include docs *.md
+recursive-include experiments *.yaml *.cu
+recursive-include scripts *.py *.sh
+recursive-include tests *.py *.litmus
+global-exclude *.py[cod]

@@ -1,0 +1,28 @@
+version: 1
+name: CO_thread
+description: CO thread
+memory:
+  x:
+    type: int32
+    initial: 0
+    address_space: global
+threads:
+- id: 0
+  operations:
+  - op: store
+    order: relaxed
+    scope: thread
+    address: x
+    value: 1
+  - op: load
+    order: relaxed
+    scope: thread
+    address: x
+    register: r0
+outcome_of_interest:
+  r0: 0
+experiment:
+  placement: same_block
+  backend: cuda
+  seed: 42
+  iterations: 100000

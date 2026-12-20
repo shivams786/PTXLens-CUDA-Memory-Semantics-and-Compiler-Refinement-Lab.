@@ -1,0 +1,1 @@
+{"version":5,"configurePresets":[{"name":"host","generator":"Ninja","binaryDir":"${sourceDir}/build/host"},{"name":"gpu","inherits":"host","binaryDir":"${sourceDir}/build/gpu","cacheVariables":{"GMML_GPU":"ON"}}]}

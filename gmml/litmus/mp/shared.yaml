@@ -1,0 +1,45 @@
+version: 1
+name: MP_shared
+description: MP shared
+memory:
+  x:
+    type: int32
+    initial: 0
+    address_space: shared
+  y:
+    type: int32
+    initial: 0
+    address_space: shared
+threads:
+- id: 0
+  operations:
+  - op: store
+    order: release
+    scope: block
+    address: x
+    value: 1
+  - op: store
+    order: release
+    scope: block
+    address: y
+    value: 1
+- id: 1
+  operations:
+  - op: load
+    order: acquire
+    scope: block
+    address: y
+    register: r0
+  - op: load
+    order: acquire
+    scope: block
+    address: x
+    register: r1
+outcome_of_interest:
+  r0: 1
+  r1: 0
+experiment:
+  placement: same_block
+  backend: cuda
+  seed: 42
+  iterations: 100000

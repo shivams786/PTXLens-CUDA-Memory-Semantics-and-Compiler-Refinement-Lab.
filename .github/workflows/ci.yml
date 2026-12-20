@@ -1,0 +1,73 @@
+name: Host and distribution checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            constraints-py312-linux.txt
+      - name: Install host dependencies
+        run: |
+          if [[ "${{ matrix.python }}" == "3.12" ]]; then
+            python -m pip install -c constraints-py312-linux.txt -e '.[dev,analysis]'
+          else
+            python -m pip install -e '.[dev,analysis]'
+          fi
+      - run: python -m pip check
+      - run: ruff check gmml tests scripts
+      - run: ruff format --check gmml tests scripts
+      - run: clang-format --dry-run --Werror gmml/runtime.cu experiments/racecheck_min.cu
+      - run: python -m compileall -q gmml scripts
+      - run: cmake --preset host && ctest --test-dir build/host --output-on-failure
+      - run: mkdocs build --strict
+      - name: Compile CUDA smoke kernels when NVCC is available
+        if: matrix.python == '3.12'
+        run: |
+          if command -v nvcc >/dev/null; then
+            cmake --preset gpu -DCMAKE_CUDA_ARCHITECTURES=86
+            cmake --build build/gpu
+          else
+            echo "No CUDA compiler on this host. GPU execution requires a GPU runner."
+          fi
+  distributions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -c constraints-py312-linux.txt '.[release]'
+      - run: python -m build
+      - run: python -m twine check --strict dist/*
+      - name: Verify the standalone wheel with core dependencies only
+        run: |
+          python -m venv "$RUNNER_TEMP/wheel"
+          "$RUNNER_TEMP/wheel/bin/python" -m pip install dist/*.whl
+          "$RUNNER_TEMP/wheel/bin/python" -m pip check
+          "$RUNNER_TEMP/wheel/bin/python" -I scripts/check_distribution.py
+      - name: Test from the unpacked source distribution
+        run: |
+          mkdir "$RUNNER_TEMP/source"
+          tar -xzf dist/*.tar.gz --strip-components=1 -C "$RUNNER_TEMP/source"
+          cd "$RUNNER_TEMP/source"
+          python -m pip install -c constraints-py312-linux.txt -e '.[dev,analysis]'
+          python -m pytest -q -m 'not gpu'
+          mkdocs build --strict

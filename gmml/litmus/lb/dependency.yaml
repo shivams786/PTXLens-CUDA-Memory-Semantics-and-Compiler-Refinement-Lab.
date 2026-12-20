@@ -1,0 +1,45 @@
+version: 1
+name: LB_dependency
+description: LB dependency
+memory:
+  x:
+    type: int32
+    initial: 0
+    address_space: global
+  y:
+    type: int32
+    initial: 0
+    address_space: global
+threads:
+- id: 0
+  operations:
+  - op: load
+    order: relaxed
+    scope: device
+    address: x
+    register: r0
+  - op: store
+    order: relaxed
+    scope: device
+    address: y
+    value: r0
+- id: 1
+  operations:
+  - op: load
+    order: relaxed
+    scope: device
+    address: y
+    register: r1
+  - op: store
+    order: relaxed
+    scope: device
+    address: x
+    value: 1
+outcome_of_interest:
+  r0: 1
+  r1: 1
+experiment:
+  placement: same_block
+  backend: cuda
+  seed: 42
+  iterations: 100000

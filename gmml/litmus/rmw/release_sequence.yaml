@@ -1,0 +1,54 @@
+version: 1
+name: RMW_release_sequence
+description: RMW release sequence
+memory:
+  x:
+    type: int32
+    initial: 0
+    address_space: global
+  y:
+    type: int32
+    initial: 0
+    address_space: global
+threads:
+- id: 0
+  operations:
+  - op: store
+    order: relaxed
+    scope: device
+    address: x
+    value: 1
+  - op: store
+    order: release
+    scope: device
+    address: y
+    value: 1
+- id: 1
+  operations:
+  - op: fetch_add
+    order: relaxed
+    scope: device
+    address: y
+    value: 1
+    register: r0
+- id: 2
+  operations:
+  - op: load
+    order: acquire
+    scope: device
+    address: y
+    register: r1
+  - op: load
+    order: relaxed
+    scope: device
+    address: x
+    register: r2
+outcome_of_interest:
+  r0: 1
+  r1: 2
+  r2: 0
+experiment:
+  placement: same_block
+  backend: cuda
+  seed: 42
+  iterations: 100000

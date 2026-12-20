@@ -1,0 +1,17 @@
+version: 1
+name: MP_shared_rmw
+description: Concurrent shared publication control with explicit read-modify-write instructions
+memory:
+  x: {address_space: shared}
+  y: {address_space: shared}
+threads:
+  - id: 0
+    operations:
+      - {op: exchange, address: x, register: w0, value: 1, order: release, scope: block}
+      - {op: exchange, address: y, register: w1, value: 1, order: release, scope: block}
+  - id: 1
+    operations:
+      - {op: fetch_add, address: y, register: r0, value: 0, order: acquire, scope: block}
+      - {op: fetch_add, address: x, register: r1, value: 0, order: acquire, scope: block}
+outcome_of_interest: {w0: 0, w1: 0, r0: 1, r1: 0}
+experiment: {placement: same_block}

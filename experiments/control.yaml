@@ -1,0 +1,17 @@
+version: 1
+name: Control_chain
+description: Check initialization, signed values, CAS success and failure, old-value registers and dependent store
+memory:
+  x: {initial: -7}
+  y: {initial: 10}
+threads:
+  - id: 0
+    operations:
+      - {op: fetch_add, address: x, value: 9, register: a, order: relaxed}
+      - {op: cas, address: x, expected: 2, value: 5, register: b, order: acq_rel}
+      - {op: cas, address: x, expected: 2, value: 11, register: c, order: relaxed}
+      - {op: store, address: y, value: c, order: release}
+      - {op: load, address: y, register: d, order: acquire}
+      - {op: exchange, address: x, value: 0, register: e, order: relaxed}
+      - {op: load, address: x, register: f, order: relaxed}
+outcome_of_interest: {a: -7, b: 2, c: 5, d: 5, e: 5, f: 0}

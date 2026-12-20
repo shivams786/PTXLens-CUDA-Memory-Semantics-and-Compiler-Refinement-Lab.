@@ -1,0 +1,21 @@
+"GMML PTX catalog 3"
+(* PTX ISA 9.3, 8.8-8.10. Reviewed cases only. Every scope includes
+   all participants. C syntax supplies events, not a C memory model. *)
+include "cross.cat"
+with co from generate_orders(W,co0)
+let fr = (rf^-1 ; co) \ id
+acyclic ((po & loc) | rf | co | fr) as PerLocation
+(* Herd C represents a successful RMW as one read/write event. *)
+empty (fr & co^-1) as Atomicity
+acyclic (data | rf) as NoThinAir
+let obs = rf+
+let rel = [W & REL] | ([F & (SC | ACQ_REL)] ; po ; [W])
+let acq = [R & ACQ] | ([R] ; po ; [F & (SC | ACQ_REL)])
+let sync = ext & (rel ; obs ; acq)
+with scorder from linearisations(F & SC,po)
+let base = (po | sync | scorder)+
+acyclic base as Causality
+let causal = base | (obs ; base)
+irreflexive (causal ; fr) as NoStale
+irreflexive (causal ; rf) as NoFuture
+irreflexive (causal ; co) as WriteOrder

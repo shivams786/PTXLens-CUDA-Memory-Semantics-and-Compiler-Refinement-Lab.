@@ -1,0 +1,12 @@
+site_name: GPU Memory Model Lab
+nav:
+  - Reproduction: reproduction.md
+  - Method: index.md
+  - Verification audit: acceptance.md
+  - Oracle: models.md
+  - RTX 2050 observations: findings.md
+  - Store buffering follow-up: followup.md
+  - Shared memory and Racecheck: shared-racecheck.md
+  - One-word reproducer: racecheck-minimal.md
+  - PTX validation: catalog-validation.md
+  - Archived pairs check: ptx-validation.md

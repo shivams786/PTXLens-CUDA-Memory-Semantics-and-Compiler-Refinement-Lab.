@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpu-memory-model-lab"
+version = "0.1.0"
+description = "Generate, run and analyze NVIDIA GPU memory consistency litmus tests with CUDA C++ and inline PTX."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "GPU Memory Model Lab contributors"}]
+keywords = ["cuda", "ptx", "memory-model", "litmus", "herd7"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: C++",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = ["pydantic>=2,<3", "PyYAML>=6", "typer>=0.12", "rich>=13"]
+
+[project.optional-dependencies]
+analysis = ["numpy", "scipy", "pandas", "matplotlib", "plotly"]
+dashboard = ["streamlit", "numpy", "scipy", "pandas"]
+dev = ["pytest>=8", "ruff==0.17.8", "mkdocs>=1.6,<2", "clang-format==23.1.8"]
+release = ["build>=1", "twine>=6"]
+
+[project.scripts]
+gmml = "gmml.cli:app"
+
+[tool.setuptools]
+include-package-data = false
+packages = ["gmml"]
+
+[tool.setuptools.package-data]
+gmml = ["*.cu", "*.cat", "rules.json", "litmus/*/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gpu: requires CUDA"]

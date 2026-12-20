@@ -1,0 +1,48 @@
+version: 1
+name: SB_one_fence
+description: SB one fence
+memory:
+  x:
+    type: int32
+    initial: 0
+    address_space: global
+  y:
+    type: int32
+    initial: 0
+    address_space: global
+threads:
+- id: 0
+  operations:
+  - op: store
+    order: relaxed
+    scope: device
+    address: x
+    value: 1
+  - op: fence
+    order: seq_cst
+    scope: device
+  - op: load
+    order: relaxed
+    scope: device
+    address: y
+    register: r0
+- id: 1
+  operations:
+  - op: store
+    order: relaxed
+    scope: device
+    address: y
+    value: 1
+  - op: load
+    order: relaxed
+    scope: device
+    address: x
+    register: r1
+outcome_of_interest:
+  r0: 0
+  r1: 0
+experiment:
+  placement: same_block
+  backend: cuda
+  seed: 42
+  iterations: 100000
