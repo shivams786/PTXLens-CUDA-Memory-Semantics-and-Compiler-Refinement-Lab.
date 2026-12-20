@@ -17,11 +17,13 @@ from .compiler import capture, compile_specs
 from .compiler import generate as source
 from .oracle import classify, target
 from .oracle import formal as formal_status
+from .research_cli import register
 from .runner import compatible, execute
 from .spec import ROOT, catalog, read
 
 app = typer.Typer(no_args_is_help=True, pretty_exceptions_show_locals=False)
 console = Console()
+register(app)
 
 
 @app.command()

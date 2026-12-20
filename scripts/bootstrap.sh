@@ -19,6 +19,6 @@ pins=()
 if "$py" -c 'import sys, platform; sys.exit(sys.version_info[:2] != (3, 12) or sys.platform != "linux" or platform.machine() != "x86_64")'; then
   pins=(-c constraints-py312-linux.txt)
 fi
-"$py" -m pip install "${pins[@]}" -e '.[analysis,dashboard,dev,release]'
+"$py" -m pip install "${pins[@]}" -e '.[analysis,dashboard,dev,release,research]'
 "$py" -m pip check
 printf 'Run source "%s/bin/activate"\n' "$envdir"
