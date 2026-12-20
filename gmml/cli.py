@@ -294,19 +294,22 @@ def formal(
 ):
     from .herd import evaluate
 
+    if result and not result.is_file():
+        raise typer.BadParameter("formal requires one JSON result file")
+
     if pairs:
         from .pairs import check_pair
 
         if manifest:
             raise typer.BadParameter("choose either --pairs or --manifest")
-        console.print_json(
-            data=check_pair(read(name), next(records(result)) if result else None)
-        )
-        return
-
-    console.print_json(
-        data=evaluate(read(name), manifest, next(records(result)) if result else None)
-    )
+        info = check_pair(read(name), next(records(result)) if result else None)
+    else:
+        info = evaluate(read(name), manifest, next(records(result)) if result else None)
+    console.print_json(data=info)
+    if info.get("alert") or (
+        info["classification"] == "unsupported" and (result or pairs or manifest)
+    ):
+        raise typer.Exit(2)
 
 
 @app.command()
@@ -324,7 +327,7 @@ def regression(
     changes = 0
     failures = []
     rows = []
-    for d in records(path):
+    for d in records(path, historical=True):
         s = Spec.model_validate(d["spec"])
         for k, previous in d["oracle"].items():
             current = classify(s, d["backend"], map(int, k.split(",")))

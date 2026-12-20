@@ -6,7 +6,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from .compiler import capture, compile_specs
+from .compiler import binary_hash, capture, compile_specs
 from .oracle import classify, target
 from .spec import catalog, read
 
@@ -158,6 +158,7 @@ def execute(
     ):
         raise ValueError("unsafe run parameters")
     path = compile_specs(specs, b, arch, opt, None, layout, uniform)
+    executable = binary_hash(path)
     device = capture(
         "nvidia-smi",
         "--query-gpu=name,uuid,driver_version,compute_cap",
@@ -175,6 +176,7 @@ def execute(
             "sha256": s.digest,
             "device_inventory": device,
             "build": str(path),
+            "binary_sha256": executable,
             "index": index,
             "compiler": json.loads(
                 (path / "commands.jsonl").read_text().splitlines()[0]
@@ -239,6 +241,8 @@ def execute(
                     row["command"] = args
                     d["trials"].append(row)
                     counts.update(row["counts"])
+            if binary_hash(path) != executable:
+                raise ValueError("executable changed during measurement")
             d["status"] = "complete"
         except BaseException as exc:
             d.update(status="failed", error=repr(exc))

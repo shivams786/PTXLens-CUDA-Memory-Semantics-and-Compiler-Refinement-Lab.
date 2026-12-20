@@ -60,7 +60,7 @@ def classify(s, b, out):
             "outcome": out,
             "classification": status,
             "model": source,
-            "version": "GMML rules 1",
+            "version": "GMML rules 2",
             "assumptions": "Aligned int32, inclusive scopes, distinct storage, no external writers",
             "reference": "https://docs.nvidia.com/cuda/parallel-thread-execution/#memory-consistency-model"
             if b == "ptx"
@@ -79,11 +79,31 @@ def classify(s, b, out):
         type(v) != int or not -(2**31) <= v < 2**31 for v in out
     ):
         return result("outside model assumptions", "not an int32 register tuple")
+    # A constant-only location cannot yield a value outside its own writes.
+    # Check each register directly, even above the Cartesian enumeration cap.
+    for v, op in zip(out, (o for o in s.ops if o.dest)):
+        writes = [w for w in s.ops if w.address == op.address and w.value is not None]
+        if any(
+            w.op in ("red", "fetch_add") or isinstance(w.value, str) for w in writes
+        ):
+            continue
+        if v != s.memory[op.address].initial and all(v != w.value for w in writes):
+            return result(
+                "forbidden",
+                "No initialization or write can supply this register value.",
+                "Value provenance",
+            )
     sc = witnesses(s.model_dump_json(by_alias=True))
     if sc is not None and out in sc:
         return result(
             "allowed",
             "A sequential interleaving respecting all program orders produces this tuple.",
+        )
+    if sc is not None and (len(s.memory) == 1 or len(s.threads) == 1):
+        return result(
+            "forbidden",
+            "No coherent single-location or single-thread execution produces this tuple.",
+            "Coherence",
         )
     model = "CUDA C++" if b == "cuda" else "PTX"
     if (

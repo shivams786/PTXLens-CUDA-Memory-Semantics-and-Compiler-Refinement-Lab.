@@ -14,6 +14,7 @@ from gmml.spec import read
 
 @pytest.fixture
 def runtime(tmp_path, monkeypatch):
+    (tmp_path / "lab").write_bytes(b"test fixture")
     (tmp_path / "commands.jsonl").write_text('["fixture",[]]')
     monkeypatch.setattr(runner, "compile_specs", lambda *a: tmp_path)
     monkeypatch.setattr(runner, "capture", lambda *a: "test")
@@ -100,3 +101,25 @@ def test_regression_evidence(runtime, tmp_path):
     result = CliRunner().invoke(app, ["regression", str(path), "--out", str(out)])
     assert result.exit_code == 2
     assert "forbidden,forbidden" in out.read_text()
+
+
+def test_stored_label_cannot_mask_violation(runtime):
+    path, d = next(runtime)
+    d["oracle"]["1,0"]["classification"] = "allowed"
+    d["alerts"] = []
+    path.write_text(json.dumps(d))
+    csv = path.with_suffix(".csv")
+    csv.write_text(csv.read_text().replace("forbidden", "allowed"))
+    with pytest.raises(ValueError, match="classification"):
+        next(records(path))
+    result = CliRunner().invoke(app, ["regression", str(path)])
+    assert result.exit_code == 2 and "1 classification changes" in result.stdout
+
+
+def test_mislabelled_aggregation(runtime):
+    path, d = next(runtime)
+    d["aggregation"] = "verify"
+    d["trials"][0]["reduced_batches"] = 1
+    path.write_text(json.dumps(d))
+    with pytest.raises(ValueError, match="command"):
+        next(records(path))

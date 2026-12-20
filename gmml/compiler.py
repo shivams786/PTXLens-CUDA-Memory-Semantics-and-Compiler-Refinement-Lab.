@@ -170,6 +170,10 @@ def arch_default():
     )
 
 
+def binary_hash(path):
+    return hashlib.sha256((path / "lab").read_bytes()).hexdigest()
+
+
 def compile_specs(
     specs, b, arch=None, opt=3, inspect=None, layout="compact", uniform=False
 ):
@@ -209,9 +213,15 @@ def compile_specs(
         if r.returncode:
             raise RuntimeError(r.stderr or str(cmd))
 
-    if not (path / "lab").exists():
+    fingerprint = path / "lab.sha256"
+    if (
+        not (path / "lab").is_file()
+        or not fingerprint.is_file()
+        or fingerprint.read_text().strip() != binary_hash(path)
+    ):
         run(args + ["-Xptxas=-v", "-o", "lab.tmp"], "compile")
         (path / "lab.tmp").replace(path / "lab")
+        fingerprint.write_text(binary_hash(path) + "\n")
     if inspect:
         if inspect in ("all", "ptx"):
             run(args + ["-ptx", "-o", "lab.ptx"], "ptx")

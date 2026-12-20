@@ -1,5 +1,6 @@
 #include <algorithm>
 #include <array>
+#include <charconv>
 #include <chrono>
 #include <cstdint>
 #include <cuda/atomic>
@@ -8,6 +9,8 @@
 #include <map>
 #include <stdexcept>
 #include <string>
+#include <string_view>
+#include <type_traits>
 #include <vector>
 
 void check(cudaError_t e) {
@@ -18,6 +21,8 @@ struct Row {
     int x[GMML_WORDS], r[8];
     unsigned sm[4], done[4];
 };
+static_assert(sizeof(int) == 4 && std::is_trivially_copyable_v<Row>);
+static_assert(alignof(int) >= cuda::atomic_ref<int, cuda::thread_scope_device>::required_alignment);
 template <typename T> struct Device {
     T *p = nullptr;
     explicit Device(size_t n) {
@@ -109,6 +114,15 @@ struct Counts {
 
 // GENERATED
 
+template <typename T> T number(std::string_view text) {
+    T result{};
+    auto end = text.data() + text.size();
+    auto parsed = std::from_chars(text.data(), end, result);
+    if (parsed.ec != std::errc{} || parsed.ptr != end)
+        throw std::runtime_error("invalid unsigned argument");
+    return result;
+}
+
 int main(int argc, char **argv) try {
     cudaDeviceProp prop{};
     check(cudaGetDeviceProperties(&prop, 0));
@@ -120,15 +134,16 @@ int main(int argc, char **argv) try {
     std::string mode = argc == 9 ? argv[8] : "host";
     if (mode != "host" && mode != "gpu" && mode != "verify")
         throw std::runtime_error("invalid aggregation");
-    auto c = configs.at(std::stoul(argv[1]));
-    auto total = std::stoull(argv[2]);
-    size_t batch = std::stoul(argv[3]);
-    unsigned block = std::stoul(argv[4]), seed = std::stoul(argv[5]), delay = std::stoul(argv[6]);
-    size_t budget = std::stoul(argv[7]);
+    auto c = configs.at(number<unsigned>(argv[1]));
+    auto total = number<uint64_t>(argv[2]);
+    size_t batch = number<unsigned>(argv[3]);
+    unsigned block = number<unsigned>(argv[4]), seed = number<unsigned>(argv[5]),
+             delay = number<unsigned>(argv[6]);
+    size_t budget = number<unsigned>(argv[7]);
     size_t freeBytes, capacity;
     check(cudaMemGetInfo(&freeBytes, &capacity));
     size_t blocks = mode == "host" ? 0 : (batch + threads - 1) / threads;
-    if (!total || !batch || batch > 1000000 ||
+    if (!total || total > 1000000000000ULL || budget > 4096 || !batch || batch > 1000000 ||
         batch * sizeof(Row) + blocks * sizeof(Partial) >
             std::min(freeBytes / 2, budget * size_t(1048576)) ||
         block > unsigned(prop.maxThreadsPerBlock) || block <= (c.roles - 1) * c.stride ||

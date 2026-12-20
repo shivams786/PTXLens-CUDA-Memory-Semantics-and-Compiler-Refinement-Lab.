@@ -203,3 +203,14 @@ gmml report results
 ```
 
 To repeat the measurements run python scripts/campaign.py and python scripts/controls.py. Each run adds new records. Keep original data separate when comparing totals.
+
+
+## Independent review of bc150dd
+
+Fresh tracked export and isolated Python 3.12 installation reproduced 239 passing tests. Separate synthetic probes exposed an impossible literal read missed by regression, a relabelled result accepted in analysis and a successful exit on a live model alert. The corrected local tree closes those paths, checks trial arguments and executable identity, and rejects malformed native arguments. See reports/final-technical-audit.md for A1–A15.
+
+* Full local pytest passed 246 cases. With Herd hidden and GPU tests deselected, 179 passed, 62 skipped and 5 were deselected. CTest passed 5/5. Formatting, lint, compileall, strict docs, both distributions, isolated core wheel and unpacked source checks passed.
+* Both backend catalogs ran on the RTX 2050 using NVCC 13.3.73. The 100-record catalog covered 20 million instances. 752 batches matched raw host aggregation and 48 fell back to host. The PTX model matched all 255 permitted states across 323 candidates. The separate-warp pass observed 5,516 RMW_red targets.
+* Delayed cross-block publication produced 25,510 successful flag observations with no stale payload. Separated uniform SB produced rare initial-value pairs including nonzero controls. See reports/gpu-validation.md for separate runs and evidence hashes.
+* Smoke Compute Sanitizer and Nsight Compute checks passed. The original shared test still reports hazards on both backends. One-word relaxed and deliberately weak controls have the same kernel instructions here. Ordered and RMW controls passed. No suppression was added.
+* reports/publication-readiness.md gives a conditional experimental release recommendation. reports/research-gap-analysis.md reviews overlap. Raw evidence is private under build/final-audit. No commit, remote, push or publication was made in this review.

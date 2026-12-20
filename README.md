@@ -66,7 +66,7 @@ python -m pytest -q
 make docs
 ```
 
-The host tests run without CUDA. Generated run data and reports are excluded from Git. CMake's gpu preset builds two generated message-passing executables with Ninja and runs CTest. Override native detection with `cmake --preset gpu -DCMAKE_CUDA_ARCHITECTURES=86` when needed. The Python compiler defaults to the first GPU reported by nvidia-smi. Select an explicit target on heterogeneous hosts.
+The host tests run without CUDA. Generated run data and reports are excluded from Git except for four reviewed Markdown audit reports. CMake's gpu preset builds two generated message-passing executables with Ninja and runs CTest. Override native detection with `cmake --preset gpu -DCMAKE_CUDA_ARCHITECTURES=86` when needed. The Python compiler defaults to the first GPU reported by nvidia-smi. Select an explicit target on heterogeneous hosts.
 
 See the [requirements audit](docs/acceptance.md) and [development status](DEVELOPMENT_STATUS.md) for the measured campaigns, profiling and remaining limits.
 
@@ -80,11 +80,11 @@ gmml regression results --out reports/regression.csv
 gmml report results
 ```
 
-Regression validates trial totals, stored frequencies and any companion CSV. The optional comparison CSV lists stored and current classifications, including unobserved targets. Reports export PNG and SVG charts for throughput by backend, placement, scope and ordering, plus rare outcomes, convergence and oracle decisions.
+Regression validates trial totals, launch arguments, stored frequencies and any companion CSV. Analysis rejects classifications that differ from the current rules. Use regression to inspect historical differences. New records include an executable SHA-256 digest to help detect accidental cache changes. Use trusted local build directories and records. The optional comparison CSV lists stored and current classifications, including unobserved targets. Reports export PNG and SVG charts for throughput by backend, placement, scope and ordering, plus rare outcomes, convergence and oracle decisions.
 
 ## Store-buffering investigation
 
-See [follow-up measurements and tool prerequisites](docs/followup.md). Use `gmml run SB_different_blocks --uniform --layout separated --iterations 1000000 --trials 4 --batch 32768 --seed 901` for a focused repeat. The default compact layout remains available. The adjacent and separated layouts use 256-byte rows and require two global locations. Uniform dispatch accepts mirrored store-buffering roles only. Run `gmml formal SB_different_blocks --catalog` for the experimental Herd7 model.
+See [follow-up measurements and tool prerequisites](docs/followup.md). Use `gmml run SB_different_blocks --uniform --layout separated --iterations 1000000 --trials 4 --batch 32768 --seed 901` for a focused repeat. The default compact layout remains available. The adjacent and separated layouts use 256-byte rows and require two global locations. Uniform dispatch accepts mirrored store-buffering roles only. Run `gmml formal SB_different_blocks --catalog` for the experimental Herd7 model. An explicit formal check exits with status 2 on an observation alert or unavailable model. A forbidden target with no observed hits is an ordinary model result.
 
 The [PTX 9.3 validation report](docs/catalog-validation.md) covers all 51 catalog inputs, including the six SC load/store tests and the single-role thread-scope case. Run `python scripts/pairs_gpu.py`, `python scripts/pairs_gpu.py --warps` and then `python scripts/validate_pairs.py` to repeat the GPU campaigns and compare every measured tuple against both checkers.
 

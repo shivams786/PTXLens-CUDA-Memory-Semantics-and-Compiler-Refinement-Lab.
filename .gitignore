@@ -6,7 +6,11 @@ __pycache__/
 .ruff_cache/
 site/
 results/
-reports/
+/reports/*
+!/reports/final-technical-audit.md
+!/reports/gpu-validation.md
+!/reports/research-gap-analysis.md
+!/reports/publication-readiness.md
 *.pyc
 
 

@@ -6,7 +6,7 @@ from pathlib import Path
 from .spec import Spec
 
 
-def records(path):
+def records(path, *, historical=False):
     paths = sorted(path.rglob("*.json")) if path.is_dir() else [path]
     if not paths:
         raise ValueError("no experiment records")
@@ -47,6 +47,15 @@ def records(path):
         if dict(counts) != d["counts"]:
             raise ValueError("trial totals mismatch")
         validate_summary(p, d, spec)
+        if not historical:
+            from .oracle import classify
+
+            for judgment in d["oracle"].values():
+                current = classify(spec, d["backend"], judgment["outcome"])
+                if current["classification"] != judgment["classification"]:
+                    raise ValueError(
+                        f"stale or inconsistent classification in {p}. Run gmml regression to compare rules."
+                    )
         yield d
 
 
@@ -81,7 +90,26 @@ def validate_summary(path, d, spec):
     mode = d.get("aggregation", "host")
     if mode not in ("gpu", "host", "verify"):
         raise ValueError("unknown aggregation")
-    for t in d["trials"]:
+    for i, t in enumerate(d["trials"]):
+        expected_command = [
+            str(Path(d["build"]) / "lab"),
+            *map(
+                str,
+                (
+                    d["index"],
+                    t["valid"],
+                    min(d["batch"], t["valid"]),
+                    d["block"],
+                    (d["seed"] + i) % 2**32,
+                    d["delay"],
+                    d["memory_mib"],
+                ),
+            ),
+        ]
+        if mode != "host":
+            expected_command.append(mode)
+        if t["command"] != expected_command:
+            raise ValueError("trial command disagrees with configuration")
         batches = (t["valid"] + d["batch"] - 1) // d["batch"] if mode != "host" else 0
         reduced, fallback = t.get("reduced_batches", 0), t.get("fallback_batches", 0)
         if min(reduced, fallback) < 0 or reduced + fallback != batches:
