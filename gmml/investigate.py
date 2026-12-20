@@ -168,8 +168,16 @@ def minimize(original, folder: Path, budget=20):
         if r["status"] != original["status"]:
             return False
         if r["status"] == VIOLATION:
-            return bool(r["extra"]) and r["synthetic"] == mutation
-        logs = r["build"]["logs"]
+            positions = [base.regs.index(reg) for reg in r["projection"]]
+            projected = {
+                ",".join(k.split(",")[i] for i in positions) for k in original["extra"]
+            }
+            return (
+                bool(projected.intersection(r["extra"])) and r["synthetic"] == mutation
+            )
+        logs = r["build"].get("logs", [])
+        if not logs:
+            return False
         return (
             len(logs) == len(build["logs"])
             and logs[-1]["stderr"] == build["logs"][-1]["stderr"]
@@ -297,3 +305,82 @@ def optimize(name, folder: Path, iterations=0):
             )
     save(folder / "optimization.json", rows)
     return rows
+
+
+def reduce_hardware(path: Path, folder: Path):
+    """Re-run a recorded target. Two of three processes must reproduce per step."""
+    from .analysis import records
+    from .runner import execute
+
+    if not path.is_file():
+        raise ValueError("one record required")
+    d = next(records(path))
+    s = Spec.model_validate(d["spec"])
+    if d["target"] not in d["counts"]:
+        raise Unsupported("target absent in original record")
+    current = {
+        "block": d["block"],
+        "iterations": min(d["trials"][0]["valid"], 1000000),
+        "batch": d["batch"],
+        "delay": d["delay"],
+    }
+    history = []
+    minimum = {
+        "different_blocks": 1,
+        "same_warp": len(s.threads),
+        "same_block": 2 * len(s.threads) - 1,
+        "different_warps": 32 * (len(s.threads) - 1) + 1,
+    }[s.experiment.placement]
+    changes = [
+        {},
+        {"block": minimum},
+        {"batch": 512},
+        {"iterations": 4096},
+        {"delay": 0},
+    ]
+    for change in changes:
+        if any(current[k] <= v for k, v in change.items()):
+            continue
+        proposal = {**current, **change}
+        _, data = next(
+            execute(
+                [s],
+                d["backend"],
+                **proposal,
+                trials=3,
+                aggregation="verify",
+                output=folder / "private",
+                layout=d.get("layout", "compact"),
+                uniform=d.get("uniform", False),
+                seed=d["seed"],
+            )
+        )
+        if data["invalid"] or data["incomplete"]:
+            raise RuntimeError("invalid trial")
+        hits = [t["counts"].get(d["target"], 0) for t in data["trials"]]
+        accepted = sum(h > 0 for h in hits) >= 2
+        history.append(
+            {
+                "proposal": proposal,
+                "hits": hits,
+                "accepted": accepted,
+                "seconds": data["seconds"],
+                "alerts": data["alerts"],
+            }
+        )
+        if accepted:
+            current = proposal
+        elif not change:
+            break
+    result = {
+        "history": history,
+        "status": "repeated" if history[0]["accepted"] else "inconclusive",
+        "last_repeated": current if history[0]["accepted"] else None,
+        "spec": d["spec"],
+        "backend": d["backend"],
+        "target": d["target"],
+        "seed": d["seed"],
+        "interpretation": "Frequency screen only. Misses do not disprove the observation.",
+    }
+    save(folder / "hardware-reduction.json", result)
+    return result

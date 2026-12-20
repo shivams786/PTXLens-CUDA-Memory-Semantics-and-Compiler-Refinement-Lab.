@@ -24,9 +24,9 @@ jobs:
       - name: Install host dependencies
         run: |
           if [[ "${{ matrix.python }}" == "3.12" ]]; then
-            python -m pip install -c constraints-py312-linux.txt -e '.[dev,analysis]'
+            python -m pip install -c constraints-py312-linux.txt -e '.[dev,analysis,research]'
           else
-            python -m pip install -e '.[dev,analysis]'
+            python -m pip install -e '.[dev,analysis,research]'
           fi
       - run: python -m pip check
       - run: ruff check gmml tests scripts
@@ -68,6 +68,6 @@ jobs:
           mkdir "$RUNNER_TEMP/source"
           tar -xzf dist/*.tar.gz --strip-components=1 -C "$RUNNER_TEMP/source"
           cd "$RUNNER_TEMP/source"
-          python -m pip install -c constraints-py312-linux.txt -e '.[dev,analysis]'
+          python -m pip install -c constraints-py312-linux.txt -e '.[dev,analysis,research]'
           python -m pytest -q -m 'not gpu'
           mkdocs build --strict

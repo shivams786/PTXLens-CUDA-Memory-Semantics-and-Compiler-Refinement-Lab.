@@ -11,6 +11,16 @@ results/
 !/reports/gpu-validation.md
 !/reports/research-gap-analysis.md
 !/reports/publication-readiness.md
+!/reports/formal-model-audit.md
+!/reports/research-novelty-assessment.md
+!/reports/compiler-validation.md
+!/reports/research-evaluation.md
+!/reports/artifact-evaluation.md
+!/reports/limitations.md
+!/reports/completion.md
+paper/figures/summary.json
+paper/figures/*.png
+paper/figures/*.svg
 *.pyc
 
 

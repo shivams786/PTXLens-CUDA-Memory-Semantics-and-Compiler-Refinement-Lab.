@@ -29,7 +29,14 @@ register(app)
 @app.command()
 def doctor():
     """Probe the toolchain and launch a one-thread atomic smoke test."""
+    from importlib.metadata import PackageNotFoundError, version
+
+    try:
+        solver = version("z3-solver")
+    except PackageNotFoundError:
+        solver = "unavailable, install the research extra"
     data = {
+        "solver": solver,
         "os": platform.platform(),
         "wsl": "microsoft" in platform.release().lower(),
         "python": sys.version,
@@ -45,6 +52,7 @@ def doctor():
         "cmake",
         "ninja",
         "g++",
+        "clang++",
         "nvidia-smi",
         "ncu",
         "nsys",
@@ -54,7 +62,14 @@ def doctor():
         "herd7",
     ):
         data[tool] = data["formal"]["tool"] if tool == "herd7" else shutil.which(tool)
-        if data[tool] and tool in ("nvcc", "cmake", "ninja", "g++", "nvidia-smi"):
+        if data[tool] and tool in (
+            "nvcc",
+            "cmake",
+            "ninja",
+            "g++",
+            "clang++",
+            "nvidia-smi",
+        ):
             try:
                 data[tool] = capture(
                     tool,

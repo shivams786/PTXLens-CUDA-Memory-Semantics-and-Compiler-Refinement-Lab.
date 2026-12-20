@@ -111,6 +111,11 @@ def compiler_study(root=ROOT):
                 target=len(result["target"]["states"]),
                 seconds=result["target"]["seconds"],
             )
+            from .ptx_reference import enumerate_ptx, permitted
+
+            reference = {key(x) for x in permitted(enumerate_ptx(s))}
+            if reference != set(result["target"]["states"]):
+                raise ValueError(f"reference disagreement for {name}")
             if name in ("MP_ar", "SB_fences", "WRC_ar"):
                 transformed.extend(metamorphic(s, result))
         rows.append(row)
@@ -186,9 +191,9 @@ def evaluate(stage, root=ROOT):
             save(path, study)
         from .generated_study import study as generated_study
 
-        study["generated"]=generated_study(root/"generated")
+        study["generated"] = generated_study(root / "generated")
         for row in study["generated"]:
-            record(root/"lab.sqlite","generated",row["name"],row)
+            record(root / "lab.sqlite", "generated", row["name"], row)
         study["optimization"] = optimize("MP_ar", root / "optimization", 100000)
         save(path, study)
     return study

@@ -59,7 +59,10 @@ def compatible(s: Spec, e: Event) -> bool:
 
 
 def solve(s: Spec, events: list[Event], model: str, timeout: int = 5000) -> dict:
-    import z3 as z
+    try:
+        import z3 as z
+    except ImportError as exc:
+        raise Unsupported("Z3 unavailable, install the research extra") from exc
 
     if (
         model not in ("cuda", "ptx")

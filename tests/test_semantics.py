@@ -116,3 +116,85 @@ def test_compiled_role(tmp_path):
     assert verify(s, root=tmp_path)["build"]["cached"]
     bad = synthetic(s, "lose-acquire", clean)
     assert triage(bad)["category"] == "synthetic defect"
+
+
+@pytest.mark.parametrize("field", ["sidecar", "hb", "sc", "exclusion"])
+def test_evidence_integrity(tmp_path, field):
+    r = verify(
+        read("MP_ar"), mutate_ptx(mp(), "lose-release"), synthetic="lose-release"
+    )
+    if field == "hb":
+        r["source"]["states"]["1,1"]["hb"] = []
+    if field == "sc":
+        r["target"]["states"]["1,0"]["sc"] = [0]
+    if field == "exclusion":
+        r["exclusion"]["core"] = []
+    bundle(tmp_path, r)
+    if field == "sidecar":
+        (tmp_path / "roles.ptx").write_text(mp())
+    with pytest.raises(ValueError):
+        replay(tmp_path)
+
+
+def test_timeout(monkeypatch):
+    from gmml import refinement
+
+    def timeout(*args):
+        raise TimeoutError("deadline")
+
+    monkeypatch.setattr(refinement, "solve", timeout)
+    assert verify(read("MP_ar"), mp())["status"] == "solver timeout"
+
+
+def test_study_gate():
+    from gmml.research_cli import study_failed
+
+    assert study_failed({"generated": [{"status": PASS, "unexpected": ["1,0"]}]})
+    assert study_failed({"compiler": {"metamorphic": [{"status": "candidate"}]}})
+    assert not study_failed({"generated": [{"status": PASS, "unexpected": []}]})
+
+
+def test_research_cli(tmp_path, monkeypatch):
+    from typer.testing import CliRunner
+
+    from gmml.cli import app
+
+    monkeypatch.chdir(tmp_path)
+    runner = CliRunner()
+    for args in [
+        ["generate-programs", "--count", "10"],
+        ["fuzz", "--strategy", "random", "--budget", "12"],
+        ["coverage"],
+        ["mutate", "SB_relaxed"],
+    ]:
+        result = runner.invoke(app, args)
+        assert result.exit_code == 0, result.exception
+        assert json.loads(result.stdout)
+    assert runner.invoke(app, ["verify", "MP_shared"]).exit_code == 2
+
+
+def test_formal_reducer(tmp_path, monkeypatch):
+    from gmml import investigate
+
+    s = investigate.padded()
+    original = {
+        "spec": s.model_dump(by_alias=True),
+        "extra": ["1,0,1"],
+        "projection": s.regs,
+        "synthetic": "lose-release",
+        "status": VIOLATION,
+    }
+
+    def changed(spec, mutation):
+        return {
+            **original,
+            "projection": spec.regs,
+            "extra": original["extra"]
+            if spec.digest == s.digest
+            else [",".join("8" for _ in spec.regs)],
+        }
+
+    monkeypatch.setattr(investigate, "synthetic", changed)
+    result = investigate.minimize(original, tmp_path)
+    assert result["before"] == result["after"]
+    assert not any(r["accepted"] for r in result["attempts"])

@@ -95,6 +95,17 @@ def replay(path: Path):
     import z3 as z
 
     data = json.loads((path / "bundle.json" if path.is_dir() else path).read_text())
+    for file, expected in (
+        ("roles.cu", data.get("source_code")),
+        ("roles.ptx", data.get("ptx")),
+        ("source.smt2", data.get("source", {}).get("smt2")),
+        ("target.smt2", data.get("target", {}).get("smt2")),
+    ):
+        sidecar = (path if path.is_dir() else path.parent) / file
+        if (path.is_dir() or sidecar.exists()) and (
+            not sidecar.is_file() or sidecar.read_text() != expected
+        ):
+            raise ValueError("sidecar mismatch: " + file)
     if data["status"] not in (PASS, VIOLATION):
         raise ValueError("no completed check")
     s = Spec.model_validate(data["spec"])
@@ -144,26 +155,31 @@ def replay(path: Path):
                 if graph[relation] != new["states"][state][relation]:
                     raise ValueError("invalid graph")
             edges = {tuple(e) for k in ("po", "sw") for e in graph[k]}
-            if side=="target":
-                edges.update(zip(graph["sc"],graph["sc"][1:]))
+            if side == "target":
+                edges.update(zip(graph["sc"], graph["sc"][1:]))
             for mid in range(len(saved["events"])):
-                edges.update({(i,j) for i,k in edges if k==mid for h,j in edges if h==mid})
-            closure=graph["base" if side=="target" else "hb"]
-            if len(edges)!=len(closure) or edges!={tuple(e) for e in closure}:
+                edges.update(
+                    {(i, j) for i, k in edges if k == mid for h, j in edges if h == mid}
+                )
+            closure = graph["base" if side == "target" else "hb"]
+            if len(edges) != len(closure) or edges != {tuple(e) for e in closure}:
                 raise ValueError("invalid closure")
-            solver.add(z.Not(z.And(*conditions[:len(s.regs)])))
+            solver.add(z.Not(z.And(*conditions[: len(s.regs)])))
         if solver.check() != z.unsat:
             raise ValueError("incomplete enumeration")
     if data["extra"]:
-        core=data["exclusion"]["core"]
-        check=z.Solver()
+        core = data["exclusion"]["core"]
+        check = z.Solver()
         check.set(timeout=5000)
         check.from_string(fresh["source"]["smt2"])
-        values=dict(zip(s.regs,map(int,data["extra"][0].split(",")),strict=True))
-        for i,e in enumerate(fresh["source"]["events"]):
+        values = dict(zip(s.regs, map(int, data["extra"][0].split(",")), strict=True))
+        for i, e in enumerate(fresh["source"]["events"]):
             if e["register"] and f"obs_{i}" in core:
-                check.add(z.Bool(f"written_{i}")== (values[e["register"]]!=s.memory[e["address"]].initial))
-        if data["exclusion"]["result"]!="unsat" or check.check()!=z.unsat:
+                check.add(
+                    z.Bool(f"written_{i}")
+                    == (values[e["register"]] != s.memory[e["address"]].initial)
+                )
+        if data["exclusion"]["result"] != "unsat" or check.check() != z.unsat:
             raise ValueError("invalid exclusion core")
     if data["extra"] and data["witness"] != data["target"]["states"][data["extra"][0]]:
         raise ValueError("witness mismatch")

@@ -23,6 +23,23 @@ def evidence(path):
     return json.loads((path / "bundle.json" if path.is_dir() else path).read_text())
 
 
+def study_failed(r):
+    compiled = r.get("compiler", {})
+    return bool(
+        r.get("mutations", {}).get("mismatches")
+        or any(
+            v["status"] not in (PASS, "unsupported source semantics")
+            for v in compiled.get("rows", [])
+        )
+        or any(v["status"] != "pass" for v in compiled.get("metamorphic", []))
+        or any(v["status"] == VIOLATION for v in compiled.get("matrix", []))
+        or any(
+            v["status"] != PASS or v.get("invalid") or v.get("unexpected")
+            for v in r.get("generated", [])
+        )
+    )
+
+
 def register(app):
     campaign = typer.Typer()
     research = typer.Typer()
@@ -126,6 +143,14 @@ def register(app):
         record(DB, "reduction", Spec.model_validate(result["original"]).digest, result)
         show({k: result[k] for k in ("before", "after", "seconds", "ratio_removed")})
 
+    @app.command("minimize-hardware")
+    def minimize_hardware(path: Path, out: Path = ROOT / "hardware-reduced"):
+        from .investigate import reduce_hardware
+
+        r = reduce_hardware(path, out)
+        record(DB, "hardware-reduction", Spec.model_validate(r["spec"]).digest, r)
+        show(r)
+
     @app.command("triage")
     def investigate(path: Path):
         r = triage(evidence(path))
@@ -166,9 +191,7 @@ def register(app):
         print("Evaluating", stage, file=sys.stderr, flush=True)
         r = evaluate(stage)
         show({"completed": list(r), "report": str(ROOT / "evaluation.json")})
-        if r.get("mutations", {}).get("mismatches") or any(
-            v["status"] == VIOLATION for v in r.get("compiler", {}).get("rows", [])
-        ):
+        if study_failed(r):
             raise typer.Exit(2)
 
     @research.command("export")
