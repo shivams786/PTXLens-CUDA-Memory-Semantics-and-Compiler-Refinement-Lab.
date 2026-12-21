@@ -1,5 +1,41 @@
 # Compiler validation
 
+## Clang and NVCC on SM 86
+
+The three missing results shared one initial cause. The research environment lacked clang++. Installing Clang exposed the CUDA 13 CCCL include layout and differences in LLVM's emitted PTX. The driver now selects the CUDA root from the resolved nvcc path and adds include/cccl when present. The parser tracks generic pointer parameters, bit-typed instructions, shared address conversion and the reviewed private CAS initialization. See the [parser contract](../docs/research/semantics.md).
+
+|O3 role probes|NVCC PTX|Clang 23.1.8 PTX|Pairs matching modeled events and complete tuples|Identical SASS dumps|
+|---|---|---|---|---|
+|[CUDA 13.2.86](../research/clang/132/comparison.json)|9.2|9.2|51/51|49/51|
+|[CUDA 13.3.73](../research/clang/133/comparison.json)|9.3|9.2 with CUDA version warning|51/51|49/51|
+
+Use 13.2 for the primary comparison. All 51 Clang builds with 13.3 warned that 13.2 is the newest supported CUDA version. No warning was suppressed. Both compilers used the same generated CUDA text per pair, toolkit-specific ptxas and the system cuobjdump. No pair had identical raw PTX or cubin hashes. On 13.2 the shared reader used R4 instead of R2 for the base, preserving offsets 16 and 0. Clang's RMW_compare included stack adjustment and STL before ATOM.E.CAS.STRONG.GPU. NVCC omitted the private store. These are inspection results, without a SASS equivalence proof.
+
+Each compiler passed bounded inclusion for SB_relaxed (4 tuples), MP_ar (3) and IRIW_seq_cst (15). Across 51 inputs each source and target set matched the independent catalog enumeration and live Herd7 7.59 comparison on 255 case/tuple combinations per sweep. The local PTX 9.3 CAT serves as a cross-check on this common fragment, without validating the complete 9.2 ISA. Both compilers use NVIDIA headers with inline PTX, the same assembler and shared modeling assumptions. These checks cannot establish general compiler correctness. No isolated role was launched. The separate GPU harness uses NVCC.
+
+### Reproduction
+
+Use the Linux research environment with Herd7, the system CUDA toolkit on PATH and an NVPTX-enabled clang++ from [LLVM's signed Ubuntu packages](https://apt.llvm.org/). The measured WSL installation used the Ubuntu Noble LLVM 23 packages in a private prefix with libz3-4 and a virtual environment launcher. With packaged clang++-23, expose it as clang++ in a fresh virtual environment. For the supported comparison use a fresh target with the [CUDA 13.2 components and cuRAND headers](https://docs.nvidia.com/cuda/archive/13.2.0/cuda-toolkit-release-notes/index.html). The measured setup linked separately installed cuRAND headers into the same include directory.
+
+```bash
+# When only the versioned executable exists
+ln -s "$(command -v clang++-23)" "$VIRTUAL_ENV/bin/clang++"
+clang++ --print-targets | grep nvptx64
+export PYTHONPATH=.
+python scripts/compare_compilers.py --all --out build/comparison133
+dest="$(mktemp -d)"
+python -m pip install --target "$dest" --no-deps --only-binary=:all: \
+  nvidia-cuda-runtime==13.2.86 nvidia-cuda-nvcc==13.2.86 \
+  nvidia-cuda-crt==13.2.86 nvidia-cuda-cccl==13.2.86 \
+  nvidia-nvvm==13.2.86 nvidia-curand==10.4.2.51
+export PATH="$dest/nvidia/cu13/bin:$PATH"
+python scripts/compare_compilers.py --all --out build/comparison132
+gmml differential MP_ar
+python -m pytest tests/test_clang.py -m 'not gpu'
+```
+
+Omit --all for the three matrix probes. Use a clean export for cold compilation. The cache fingerprints selected tools and headers, without tracking all transitive dependencies. The [ten archived bundles](../research/clang/132/) cover both compilers for the original three cases and the two SASS differences. The other cases retain summaries and hashes. The offline tests replay the ten bundles and compare both summaries to prior catalog states. The original study snapshot below remains historical.
+
 ## Full catalog comparison
 
 NVCC 13.3.73 targeting sm_86 at O3 produced 49 direct CUDA probes and two explicitly mapped CUDA counterparts. Every probe passed bounded register-set inclusion. CUDA and extracted PTX also matched the separate history enumerator and Herd7 7.59 on 255 case/tuple combinations. Herd uses the local restricted CAT and C event syntax. Its catalog input is generated from the specification independently of the PTX parser. It does not execute emitted PTX or provide an NVIDIA-certified model. The [model contract](../docs/research/semantics.md) describes shared assumptions. See [all Herd outputs](../research/remaining/summary.json), [five probe bundles](../research/remaining/) and [GPU trial histograms](../research/remaining/remaining-gpu.json).

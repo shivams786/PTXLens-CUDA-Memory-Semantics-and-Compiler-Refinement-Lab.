@@ -16,7 +16,7 @@
 
 ## Full catalog at 2b247d5
 
-A clean export passed 344 tests and 5/5 CTest checks. The unpacked source distribution passed 332 host tests with 12 GPU tests deselected. An independent cold build reproduced all 51 PTX digests and all 255 case/tuple combinations. There are 49 direct CUDA refinements plus two CUDA counterparts for PTX-only operations. See [compiler validation](compiler-validation.md) for the five added probes, 4.8 million separate GPU observations, negative controls and restrictions. No general equivalence of red with atom is claimed. Optional Clang CUDA checks remain unavailable.
+A clean export passed 344 tests and 5/5 CTest checks. The unpacked source distribution passed 332 host tests with 12 GPU tests deselected. An independent cold build reproduced all 51 PTX digests and all 255 case/tuple combinations. There are 49 direct CUDA refinements plus two CUDA counterparts for PTX-only operations. See [compiler validation](compiler-validation.md) for the five added probes, 4.8 million separate GPU observations, negative controls and restrictions. No general equivalence of red with atom is claimed. The subsequent [Clang comparison](compiler-validation.md) resolved the three compiler requests and checked all 51 cases with both compilers.
 
 ## Multi-writer and RMW extension
 

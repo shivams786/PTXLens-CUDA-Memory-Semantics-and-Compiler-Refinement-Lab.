@@ -314,3 +314,7 @@ Reproduced three missing-compiler failures. Installed Clang 23.1.8 in an isolate
 ### Matched compiler sweep
 
 Completed 51 O3 probes per compiler and toolkit on sm_86, including assembly, disassembly, bounded refinement, evidence replay and live Herd7 comparison. Both toolkits matched all 255 case/tuple combinations and all modeled event sequences. The two differences in SASS hashes involve shared address registers and Clang's private CAS slot. Added tracking of shared addresses before conversion and a constrained recognizer for the nonescaping zero initialization. The system matrix now passes all 12 compiler rows, 15 metamorphic checks and 16 mutation expectations. Regression and distribution checks pending.
+
+### Regression and reproduction
+
+At 2b2c147 a clean Git archive passed 390 tests. All 22 new tests passed, including offline replay of ten bundles, rejection of malformed LLVM forms and fresh compilation of the original three pairs. A second fresh CUDA 13.2 installation using the six packages listed in reports/compiler-validation.md also passed the three live pairs. Both gmml differential MP_ar and the three-case Herd7 comparison succeeded with 13.2. The workspace GPU build passed 5/5 CTest, the CUDA and PTX smoke sanitizer checks and Nsight metric collection succeeded, and the six LB diagnostic comparisons replayed. No Clang role was launched on hardware. The earlier shared-memory Racecheck limitation is unchanged.

@@ -6,6 +6,8 @@ Read the [architecture](docs/research/architecture.md), [supported semantics](do
 
 The [catalog validation](reports/compiler-validation.md) covers **49 direct CUDA-to-PTX checks and two CUDA counterpart checks** for PTX-only operations. Run `PYTHONPATH=. python scripts/validate_versions.py` with the research environment, NVCC and Herd7. Add `--gpu` for the six multi-writer and RMW measurements. Then run `PYTHONPATH=. python scripts/validate_remaining.py` for the final five GPU cases. The original paper and study data describe the earlier 40-case cohort.
 
+[Clang and NVCC](reports/compiler-validation.md#clang-and-nvcc-on-sm-86) matched all 51 modeled event sequences and projected register sets at O3 on SM 86. CUDA 13.2 is the primary comparison. Clang warned on 13.3. Run `PYTHONPATH=. python scripts/compare_compilers.py --all` with both toolchains and Herd7. The separately compiled roles are never launched.
+
 The [dependent load-buffering study](docs/research/load-buffering.md) compares model predictions with 8,388,608 target instances and separate controls. [Herd7 results](research/lb/models.json) and [trial histograms](research/lb/trials.json) support offline replay. A separate [model disagreement audit](research/lb/disagreement.json) isolates why the local PTX projection admits (1,1) and RC11 excludes it. Recheck with `PYTHONPATH=. python scripts/audit_lb.py --replay`.
 
 ## Research quick start
