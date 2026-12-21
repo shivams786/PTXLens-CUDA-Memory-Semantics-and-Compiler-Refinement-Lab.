@@ -302,3 +302,15 @@ For the exact relaxed device-scoped LB_dependency, the CUDA C++20 and PTX 9.3 ch
 A clean Git export passed 368 pytest tests and 5/5 CTest checks. The unpacked source passed 354 host tests with 14 GPU tests deselected. Wheel installation, strict Twine and MkDocs checks, 61 original evidence replays, Ruff lint and format, clang-format and pip check passed. Fresh catalog verification matched all 51 PTX hashes and 255 case/tuple combinations. All nine NVCC matrix checks, 15 metamorphic checks and 16 expected mutation classifications matched. Three Clang CUDA requests reported compiler unavailable. Eight targeted Compute Sanitizer checks passed. The standard CUDA and PTX smoke sanitizer and Nsight checks also succeeded. The earlier shared-memory Racecheck diagnostic is outside this investigation.
 
 Run PYTHONPATH=. python scripts/audit_lb.py for fresh compilation and Herd7 checks or PYTHONPATH=. python scripts/audit_lb.py --replay for offline validation. See docs/research/load-buffering.md and research/lb/disagreement.json for derivations, controls and limitations. No remote or publication action was taken.
+
+## Clang CUDA comparison in progress
+
+The three Clang matrix requests previously failed at executable discovery. WSL has no Clang binary in the research PATH. CUDA 13.3 installs cuda/atomic under include/cccl. Investigating an isolated NVPTX-capable compiler and actual emitted PTX before adjusting parser coverage.
+
+### Clang toolchain and first successful runs
+
+Reproduced three missing-compiler failures. Installed Clang 23.1.8 in an isolated WSL user directory from LLVM packages verified against the signed package index. Its runtime libz3.so.4 dependency is private to the compiler launcher in the research virtual environment. System alternatives were unchanged. Fixed CUDA 13 CCCL discovery and added constrained parsing of PTX 9.2, generic pointer annotations and bit-typed scalar instructions. The system CUDA 13.3 headers produce a Clang version warning. Separately installed NVIDIA 13.2.86 components and cuRAND headers in user-local storage. Both compilers completed the three O3 refinement checks with that toolkit. Full catalog comparison and release checks pending.
+
+### Matched compiler sweep
+
+Completed 51 O3 probes per compiler and toolkit on sm_86, including assembly, disassembly, bounded refinement, evidence replay and live Herd7 comparison. Both toolkits matched all 255 case/tuple combinations and all modeled event sequences. The two differences in SASS hashes involve shared address registers and Clang's private CAS slot. Added tracking of shared addresses before conversion and a constrained recognizer for the nonescaping zero initialization. The system matrix now passes all 12 compiler rows, 15 metamorphic checks and 16 mutation expectations. Regression and distribution checks pending.

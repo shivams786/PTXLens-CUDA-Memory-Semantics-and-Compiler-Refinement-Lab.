@@ -1,0 +1,1991 @@
+{
+  "CO_rr": {
+    "input": "47b9ab599919e397ae0ffc579e38ec4b558722fefda51f859291f937a25dceec",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "634b2602ef08c0bfab49c0ed3ee5786fe9dce0ba7f699fc464d9950cc742349e",
+        "roles.ptx": "d20dc7877d459f6bfe27a7a9f062463bda69b1ae6091a1b345c4ba6415c1f77a",
+        "roles.cubin": "f4a27eb372575a7ddf1f4acd1e2085d8d94ceac81696f306ea3ecad4acbbc0c2",
+        "roles.sass": "b0a0d0b7de2d9ce3b16480f4e9609450973ff552127e6c48bb3f4b84bd2a7c27"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "634b2602ef08c0bfab49c0ed3ee5786fe9dce0ba7f699fc464d9950cc742349e",
+        "roles.ptx": "05792a389adaf635168e953a51976acb1b5a34727ca34f12ae98742692e5ade0",
+        "roles.cubin": "5488fc1b308f831b40816a643386834425057df52eebe447bf8947951d27f730",
+        "roles.sass": "b0a0d0b7de2d9ce3b16480f4e9609450973ff552127e6c48bb3f4b84bd2a7c27"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,1"
+    ]
+  },
+  "CO_rw": {
+    "input": "0a814f2e63a3655e78210dd6fbe815def9fd72b6398b0906b38006e503a5885f",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "b13e9354cad9d92e123111015220c1eff0789ab6b4d69782a2bb227eb5dba045",
+        "roles.ptx": "5e6738a12e27ffae32fabe10272b2db98a3fd91e36d23f303f0a68c28c4d1f6f",
+        "roles.cubin": "cdb7019bc5448df3163f7021a8d41f5fb09362f99ff4a2bfd6554e451be00ab1",
+        "roles.sass": "8ee8ca3ae4b1b21ea1a0d0031566e2f4c767a87e1ab40815ca82e696727586dc"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "b13e9354cad9d92e123111015220c1eff0789ab6b4d69782a2bb227eb5dba045",
+        "roles.ptx": "5b4de5dd15c1bae7fdd561dcd7bef81eaad58401a61ca29223681123cb2c81d3",
+        "roles.cubin": "619baf3a924a3050da2140b340fdeac3d8844effc6acc08346b101026fd37356",
+        "roles.sass": "8ee8ca3ae4b1b21ea1a0d0031566e2f4c767a87e1ab40815ca82e696727586dc"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "2,0"
+    ]
+  },
+  "CO_thread": {
+    "input": "46fc3b0ebfcf2c8d8d113b74b18b88cb8c5c3979cd4c3630397badba80c8f506",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "c0afb29ccad22c57835fd538ab2a5ec176cac4fd9cfbf5c5b220d4a1aba6ebbb",
+        "roles.ptx": "f9e7a3709a8a8d41e07a34617d2ba040ad8b0a9e3a356aaa5483f531c71709d6",
+        "roles.cubin": "387a9ce8aa9bae6903a9f1f2a86a3cb6a5be24b55907225ed2cb518994103c45",
+        "roles.sass": "07d758ff228ad0f5d0fa4bc67f65d7212e675d118d7291bce65d274090495d7c"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "c0afb29ccad22c57835fd538ab2a5ec176cac4fd9cfbf5c5b220d4a1aba6ebbb",
+        "roles.ptx": "8e7810b811ee1c82e3c7db6822232bcf455da3fe13e5ca31690ba571ec083dd4",
+        "roles.cubin": "30fef8db3564c6807a9a0248b1e37ec5272eb0a7e9207b4da13f893da9a771d6",
+        "roles.sass": "07d758ff228ad0f5d0fa4bc67f65d7212e675d118d7291bce65d274090495d7c"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "1"
+    ]
+  },
+  "CO_ww": {
+    "input": "28b5d42d8ba0e97755cfa19063b908c12f59a06ea3f3f4857d7f02a2b378d264",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "b68317a5899617700cccfbc352f41b0a2951f6467bbac3f7f1bef36321461bec",
+        "roles.ptx": "358d0ff453ee2e10b36739198f09080d34fd9f3352a6bade3375e34b38080a74",
+        "roles.cubin": "5e792167051c84842cb75a5cb4a8cd943ddf30e99af619f9ea5e3d90e406a530",
+        "roles.sass": "05d6be26d574c15f25264b0c729433c122d47ec9091fbf97cd870bd54663c78c"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "b68317a5899617700cccfbc352f41b0a2951f6467bbac3f7f1bef36321461bec",
+        "roles.ptx": "fc6252b22895fb370b2c35986e20789146e589d9331f686198e844e98dae7f92",
+        "roles.cubin": "2bfd0e25bd562eb6985327a5f0ccf1296690c0c441df302188715a286062a25d",
+        "roles.sass": "05d6be26d574c15f25264b0c729433c122d47ec9091fbf97cd870bd54663c78c"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "0,2",
+      "1,1",
+      "1,2",
+      "2,2"
+    ]
+  },
+  "IRIW_ar": {
+    "input": "92277034e28e66db93d24339c77916d2245615ba050c196de3aad3dbc6a8f2e7",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "32bee581eb82668ecf56b8c364ee444ade434f4a91d6cf48601bc7c62a0c916b",
+        "roles.ptx": "e3f4ce06df83d52d07481bb05be8235425db63fe618d0b174d14991058d8ab00",
+        "roles.cubin": "00a4516f3f216f67e051e9debb298676f7e813d3db73b6529a6386a3e544b44a",
+        "roles.sass": "f72acdbaa80651068987e861b48dff979b05fa2ba012b62f2fdb227dbe64645f"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "32bee581eb82668ecf56b8c364ee444ade434f4a91d6cf48601bc7c62a0c916b",
+        "roles.ptx": "3e659e1275a30dc945f2a6035b0a37aed55c1685c3f15bd303ecda2abe7491bf",
+        "roles.cubin": "68597b1478c3ea570228eb47a4e6256bad9619d7fffdaf3ae213d31a0b95b942",
+        "roles.sass": "f72acdbaa80651068987e861b48dff979b05fa2ba012b62f2fdb227dbe64645f"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0,0,0",
+      "0,0,0,1",
+      "0,0,1,0",
+      "0,0,1,1",
+      "0,1,0,0",
+      "0,1,0,1",
+      "0,1,1,0",
+      "0,1,1,1",
+      "1,0,0,0",
+      "1,0,0,1",
+      "1,0,1,0",
+      "1,0,1,1",
+      "1,1,0,0",
+      "1,1,0,1",
+      "1,1,1,0",
+      "1,1,1,1"
+    ]
+  },
+  "IRIW_fences": {
+    "input": "22726620986028a43ea1eb730b3cd2ea7f37029f7dfdc7e01e988e5db508c3e0",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "be81c94acd5a261ae9d7878542230839529a4051f7e485fb6494a2bd4fc85281",
+        "roles.ptx": "39097ec31f9f199c2ba2aad3cd67da917a12b1c5e6cadb911d861ec4aab06803",
+        "roles.cubin": "7f258a393de60ca48483b09440556ce8cdfd5b6b19e06d7c53c312ab77906a5d",
+        "roles.sass": "eefc199a978ae537c47ef515a9ab806c9715f404223436a52495269fe6297331"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "be81c94acd5a261ae9d7878542230839529a4051f7e485fb6494a2bd4fc85281",
+        "roles.ptx": "c6ecb087dab255b4424734e935d4585ada661321fab05ec031111cc15fb28033",
+        "roles.cubin": "fc6e1642916016722d5ee1095e1db823c76828ea41350091550dd018fafb03df",
+        "roles.sass": "eefc199a978ae537c47ef515a9ab806c9715f404223436a52495269fe6297331"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0,0,0",
+      "0,0,0,1",
+      "0,0,1,0",
+      "0,0,1,1",
+      "0,1,0,0",
+      "0,1,0,1",
+      "0,1,1,0",
+      "0,1,1,1",
+      "1,0,0,0",
+      "1,0,0,1",
+      "1,0,1,1",
+      "1,1,0,0",
+      "1,1,0,1",
+      "1,1,1,0",
+      "1,1,1,1"
+    ]
+  },
+  "IRIW_relaxed": {
+    "input": "3894e7da888170a304d2d2701b1f8ca766fb81f628f735968df4e5dc05420a62",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "83dadd19b60cf3056f49675a1e7836d1212ce519dd0e6cc0ffe7174e0ecd3155",
+        "roles.ptx": "cf055b56e214b63fafaa1eee39e1a7d0125eaac4548707d0f19231ed16ade1cf",
+        "roles.cubin": "7be0af3d0949d92d4c5ba4fc6caefb1f1ee1650e0417097b7607f39e1515d3a8",
+        "roles.sass": "f1b1c4ec2ab4463ca15a187db9a1e35486015fd52ef9dfcbcd9b5044735973e5"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "83dadd19b60cf3056f49675a1e7836d1212ce519dd0e6cc0ffe7174e0ecd3155",
+        "roles.ptx": "c1c6e5c4d665e576015e846aab255b06b376055801fee4d677d1ee5e3c88f1ad",
+        "roles.cubin": "cabc1ccc25adcd5b73e61cb26d247e6a1a579d5aa697004503bd484acc445405",
+        "roles.sass": "f1b1c4ec2ab4463ca15a187db9a1e35486015fd52ef9dfcbcd9b5044735973e5"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0,0,0",
+      "0,0,0,1",
+      "0,0,1,0",
+      "0,0,1,1",
+      "0,1,0,0",
+      "0,1,0,1",
+      "0,1,1,0",
+      "0,1,1,1",
+      "1,0,0,0",
+      "1,0,0,1",
+      "1,0,1,0",
+      "1,0,1,1",
+      "1,1,0,0",
+      "1,1,0,1",
+      "1,1,1,0",
+      "1,1,1,1"
+    ]
+  },
+  "IRIW_seq_cst": {
+    "input": "f94e1d66d5e0ed897a4ecd4b9b685e570ae0286a69cf54cac61f1ebd13361611",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "6151a8427f701547c5ef6beeb37041a7d48d3eed90fafe5f63c5accf30169080",
+        "roles.ptx": "167564956c9cc6b6fb73fd92cd52fa43959e14c50199899a1be7df7b22ba432b",
+        "roles.cubin": "46d14dca428b0409ca8c50b302e4c17bc2c2891c7cfa9b4d5b7562f36ebe78a1",
+        "roles.sass": "b9f9df840f5535873320d8dc7857605a1c6c004c10f71c8e98b208e05f632c72"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "6151a8427f701547c5ef6beeb37041a7d48d3eed90fafe5f63c5accf30169080",
+        "roles.ptx": "7ef3fa25c06867785b4d7ea0c8d9aa70645c4a95cc5d3645fcc142747beaae9e",
+        "roles.cubin": "1069991ab82ae4a32406c3e52038189836c5549c4e368564f8bce7211e2712ba",
+        "roles.sass": "b9f9df840f5535873320d8dc7857605a1c6c004c10f71c8e98b208e05f632c72"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0,0,0",
+      "0,0,0,1",
+      "0,0,1,0",
+      "0,0,1,1",
+      "0,1,0,0",
+      "0,1,0,1",
+      "0,1,1,0",
+      "0,1,1,1",
+      "1,0,0,0",
+      "1,0,0,1",
+      "1,0,1,1",
+      "1,1,0,0",
+      "1,1,0,1",
+      "1,1,1,0",
+      "1,1,1,1"
+    ]
+  },
+  "LB_ar": {
+    "input": "0976b3ff62bbef2e872e6a8a771d770b1d4e836510aa84c19db93f488ca21b1b",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "abfcb8b170fae790b4fc5b1c89e15ea09467ab8ad05ed80df0d6e51aa8aa7935",
+        "roles.ptx": "8afb6a648185a53aafd659c97d3a1f7954196174c9b88ed60dab7b27ec50aa34",
+        "roles.cubin": "baa05cbe955f7c33e1ea5382e858ad0f8b413131306581384e3c8ea765bda79c",
+        "roles.sass": "c9816d18c81777d4232dd0c618721814bf279989a3a40dab3e799caa1aa1ce6d"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "abfcb8b170fae790b4fc5b1c89e15ea09467ab8ad05ed80df0d6e51aa8aa7935",
+        "roles.ptx": "70b8e81530a9ffc1785642e84c900fe3d8e108c322c577f88c6c3b3b1ca87017",
+        "roles.cubin": "f95199a9f850b55369be4f4af3a26173aa80b7f958ac8ed85c37d0fee2b4d044",
+        "roles.sass": "c9816d18c81777d4232dd0c618721814bf279989a3a40dab3e799caa1aa1ce6d"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,0"
+    ]
+  },
+  "LB_dependency": {
+    "input": "f8a50ec4c33eb19f59ce3c886e62c1eb05a2eea8a316324a62d1b5901951f0ca",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "fd257ab0e57ee73777e5ec4cbf378b96aa2867a07e9be378732fbad6851e9d9b",
+        "roles.ptx": "f164e54e0e00eab4576f84073f5521ba6d22618b2893754a57f5b974ead220b3",
+        "roles.cubin": "931bd6762a51d9d15efc6aca3b8ce0e2a22d05b3c8aeeb338b808a88288e228c",
+        "roles.sass": "80bed65dd78a99305653519627282964ca3c051ef34b236b3743a3bef1d7ee86"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "fd257ab0e57ee73777e5ec4cbf378b96aa2867a07e9be378732fbad6851e9d9b",
+        "roles.ptx": "56725b5f319303ec4792536296a92e07a1f39e1536e7f4bd1489ec1eb7e4da8a",
+        "roles.cubin": "ffe6402e1bfde6c863dbfbabb1788845f8351c00bdb7e333071ed557ade1d2b4",
+        "roles.sass": "80bed65dd78a99305653519627282964ca3c051ef34b236b3743a3bef1d7ee86"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "1,0",
+      "1,1"
+    ]
+  },
+  "LB_fences": {
+    "input": "aa17a69109991ba44704f84817f741792c5a1cc225b677b33f0f56c47ed0743e",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "ab608e22ab47ef4ef434c7331129d85c0cfdf77b9ecb8e859ec025e5004e0bca",
+        "roles.ptx": "e98f4b61a67d52b259f8e577de077f79f76522c595197d6d0806ec5c0cce6a6b",
+        "roles.cubin": "9ce89a39e51fb722abcf6016b4779e9e85e02b7033c87a929fe12ec03a7b9c7d",
+        "roles.sass": "6853d9cbbeee53ff33e9a3b0f9a4f3388ae4bdc6977330fb62b026523c182359"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "ab608e22ab47ef4ef434c7331129d85c0cfdf77b9ecb8e859ec025e5004e0bca",
+        "roles.ptx": "9dc6027d02da9972bed9ab59eeaa6a9315ed8f7ba641738d84d6c73779ba126c",
+        "roles.cubin": "78a23a39881d01a91f8bc42f221b4a3574bf0e8c8f558edb655959d0ced732b4",
+        "roles.sass": "6853d9cbbeee53ff33e9a3b0f9a4f3388ae4bdc6977330fb62b026523c182359"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,0"
+    ]
+  },
+  "LB_relaxed": {
+    "input": "258d5397d2def939b616fea9f87ca5a597db3cdf2c2ab1a3ecec95ef58f1804b",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "4a0b1a321b2d83b3944b67349e30985c39203f001fc0d94f318037e8522f1515",
+        "roles.ptx": "7158d63dc3d8fdafbab0cf2d649ce60f5798515f8bb1e4cc99969f8e8b805f29",
+        "roles.cubin": "cf5afe6c3b343f4c1492d55d47b940fedf4596497a6646bdd6aecbbe0764bc30",
+        "roles.sass": "bc1587bd98a66e0c9aa060bfffff862908139a98be553e9233d42c2d3dbce096"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "4a0b1a321b2d83b3944b67349e30985c39203f001fc0d94f318037e8522f1515",
+        "roles.ptx": "b15dfeb36972a2a3805700d18143c415ff70783700055fe394dc1b1f4c1a752b",
+        "roles.cubin": "66ca65b04f1322385c1465c2d6cfbb3ac7080b37c917da109121c3d682101363",
+        "roles.sass": "bc1587bd98a66e0c9aa060bfffff862908139a98be553e9233d42c2d3dbce096"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,0",
+      "1,1"
+    ]
+  },
+  "LB_seq_cst": {
+    "input": "2b3c7c6c65475d1da9c76a0c59a0f7fb28be14424746a3aaa796d6d3af288cf8",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "e766b8a6c168ee3456f88f70141203baa0ed7e03fef8a6d1d055d025242f58c4",
+        "roles.ptx": "88d7aa1dee5d8ed55ec5058e2ed4c7e09a4f5d0225afd781162feeb89732c442",
+        "roles.cubin": "90d2815d8e9f823003e20b3ebd23962c35e242f12de9c986b11f39f33e8b332d",
+        "roles.sass": "7bed27beefba7fec9fcec4857c3ebb06a3bb404c4f1f6c17da53e5a0d3f24cf6"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "e766b8a6c168ee3456f88f70141203baa0ed7e03fef8a6d1d055d025242f58c4",
+        "roles.ptx": "d709d05f7f2615631edee42ce728d788fd9d66431383a98190c3518d38240ef3",
+        "roles.cubin": "b0ccc0a6d20b77c98cd45cb63fa4af5c20d180084eabe3fbd651110b689acee6",
+        "roles.sass": "7bed27beefba7fec9fcec4857c3ebb06a3bb404c4f1f6c17da53e5a0d3f24cf6"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,0"
+    ]
+  },
+  "MP_acquire_fence": {
+    "input": "02176a5ad4dff17e1a9b015c9376ed1270c4cc86a68c954447ffa65e31f6af90",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "d5827ae10302b13dfc81b530a8d4950db5ef6a4e6826ed841ce87150d4599afd",
+        "roles.ptx": "93b8bac7074ddb1df49c5192c1e96a8f81409a335cca5fbb096a827802625ac8",
+        "roles.cubin": "43f513274345b4b895748891b4533223dc8118a37730ac6a81aef90d3bd0a770",
+        "roles.sass": "3b844b3cce35f92d181afd84c4e5ce2c4d8e7954c27e40a9603e60eea927f724"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "d5827ae10302b13dfc81b530a8d4950db5ef6a4e6826ed841ce87150d4599afd",
+        "roles.ptx": "7fe18f4dfb2f61ec67ae307023ced5b8252249a6ffd5eb47c06f200cd1798c4a",
+        "roles.cubin": "c3074605b9014c0094be3afd3f9768c471a338aebf4b2e8cbf1c654a57ee6164",
+        "roles.sass": "3b844b3cce35f92d181afd84c4e5ce2c4d8e7954c27e40a9603e60eea927f724"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,1"
+    ]
+  },
+  "MP_ar": {
+    "input": "b8a7e6eba575483c6994594ec073256fb7c5d7629960c0ee40a19739e09a9058",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "3ea6a1c5b639a0563f3d8a206a1a3d4940d8168abe7bf22c0c4e88727b91ee81",
+        "roles.ptx": "21fe8797ae7b3055079e1545e43d29dde027026109d7b8de4ab5f0bfdf26def3",
+        "roles.cubin": "9e4c5c49ae1cf5853d909e1873f6bf7ea32157bbbb14777b8c8671c326745061",
+        "roles.sass": "13499a8fa71c44148f1e9bdd67426540549ef0cac004747439d283a8e365569a"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "3ea6a1c5b639a0563f3d8a206a1a3d4940d8168abe7bf22c0c4e88727b91ee81",
+        "roles.ptx": "98e4922e0ae50b7a38186c88ce877aedfe18923259a0df50cd1778c26aafe696",
+        "roles.cubin": "0f873711b1fe492c4fc58ed0206780215be500282c4ead468f2e56547cf2a4a7",
+        "roles.sass": "13499a8fa71c44148f1e9bdd67426540549ef0cac004747439d283a8e365569a"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,1"
+    ]
+  },
+  "MP_block": {
+    "input": "6d331465f3ac3ff06254a28f26dcc28aae16a403c2db08b0cf85074988de0c5a",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "9b45436ee39a2a15e6909690460169ae2184c192c2f8a2f678e3ee2608d3116a",
+        "roles.ptx": "962ec76131fb8a3bddbcd7eaef589fd0c2e42413a326d4d4457d229b58582b8f",
+        "roles.cubin": "2fb7adceb17fac29ff63c9b61ef79a65300408910e342b370be2dff445a6adc2",
+        "roles.sass": "66c840c1f437d06922476c0861e043ecbb28f4ef9a9776198daa9f9713b6dfd1"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "9b45436ee39a2a15e6909690460169ae2184c192c2f8a2f678e3ee2608d3116a",
+        "roles.ptx": "74981ea9e0d6f20c46352aeda4cb28e5e19c213f48eb3ae7f01a4b9c94e22c31",
+        "roles.cubin": "f63fba2e79885a239bccc4e013a4b105cf86fc284eeee1395817f5fd5ec98354",
+        "roles.sass": "66c840c1f437d06922476c0861e043ecbb28f4ef9a9776198daa9f9713b6dfd1"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,1"
+    ]
+  },
+  "MP_cross_release": {
+    "input": "b42fae3df23ebe2e85e1251e4617e63e0779339a55fdb3dee26fb5f16dc1a39d",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "3ea6a1c5b639a0563f3d8a206a1a3d4940d8168abe7bf22c0c4e88727b91ee81",
+        "roles.ptx": "21fe8797ae7b3055079e1545e43d29dde027026109d7b8de4ab5f0bfdf26def3",
+        "roles.cubin": "9e4c5c49ae1cf5853d909e1873f6bf7ea32157bbbb14777b8c8671c326745061",
+        "roles.sass": "13499a8fa71c44148f1e9bdd67426540549ef0cac004747439d283a8e365569a"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "3ea6a1c5b639a0563f3d8a206a1a3d4940d8168abe7bf22c0c4e88727b91ee81",
+        "roles.ptx": "98e4922e0ae50b7a38186c88ce877aedfe18923259a0df50cd1778c26aafe696",
+        "roles.cubin": "0f873711b1fe492c4fc58ed0206780215be500282c4ead468f2e56547cf2a4a7",
+        "roles.sass": "13499a8fa71c44148f1e9bdd67426540549ef0cac004747439d283a8e365569a"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,1"
+    ]
+  },
+  "MP_different_blocks": {
+    "input": "05788419d549815f33212b9c0a434718b67112fdd0072688b5fb011c427f4060",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "7f704da031976fb457ae298119a71d5b156df556b4c20257fd1fd2ab897c6f87",
+        "roles.ptx": "2451c03db19d3225c9e765d4e6a1169375e018efe3ddf0a1280ede0a6f3b22e9",
+        "roles.cubin": "9eab40fdd0b59928502a7e80bc81c4ee6bb822d14cdbf55a51bc3e610469b702",
+        "roles.sass": "e06647c332d00bc8b086932794781130843fed5ed0045053ea62a580244f6388"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "7f704da031976fb457ae298119a71d5b156df556b4c20257fd1fd2ab897c6f87",
+        "roles.ptx": "76bc542971f61c41e108e167f3b8c07e5f9fcbc840e00fa179285c6174d15644",
+        "roles.cubin": "9e50d36340909ecbe63d93de437a50b208b79e566ba0ec98ded349bf485bc708",
+        "roles.sass": "e06647c332d00bc8b086932794781130843fed5ed0045053ea62a580244f6388"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,0",
+      "1,1"
+    ]
+  },
+  "MP_different_warps": {
+    "input": "f222c0756916eafcdc6afad1bbb47ba17e80656a0f7a1b80708c6e82e25db17a",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "7f704da031976fb457ae298119a71d5b156df556b4c20257fd1fd2ab897c6f87",
+        "roles.ptx": "2451c03db19d3225c9e765d4e6a1169375e018efe3ddf0a1280ede0a6f3b22e9",
+        "roles.cubin": "9eab40fdd0b59928502a7e80bc81c4ee6bb822d14cdbf55a51bc3e610469b702",
+        "roles.sass": "e06647c332d00bc8b086932794781130843fed5ed0045053ea62a580244f6388"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "7f704da031976fb457ae298119a71d5b156df556b4c20257fd1fd2ab897c6f87",
+        "roles.ptx": "76bc542971f61c41e108e167f3b8c07e5f9fcbc840e00fa179285c6174d15644",
+        "roles.cubin": "9e50d36340909ecbe63d93de437a50b208b79e566ba0ec98ded349bf485bc708",
+        "roles.sass": "e06647c332d00bc8b086932794781130843fed5ed0045053ea62a580244f6388"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,0",
+      "1,1"
+    ]
+  },
+  "MP_fences": {
+    "input": "605c8e562ef6190b91dcefcbe44fe444c19b71e51dc43b8c313e85ac4505fe58",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "e2effe026ab20b5fcf7dda864ac44c2f5647371af549da1224e2797b027dfe81",
+        "roles.ptx": "6e74e8d47fbecad242ff339bdebf5623dcc40e6220dc2ea47f113f06eb5b486b",
+        "roles.cubin": "38081ff3eda9e6f6f87570068bf9f074d7210d255e371b633ec52e6ff9b3c8c4",
+        "roles.sass": "7fddc720245a38564b8f590baa1394040dae3d2aa649549ca2c3cbee6c60463c"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "e2effe026ab20b5fcf7dda864ac44c2f5647371af549da1224e2797b027dfe81",
+        "roles.ptx": "f29f4b6bacc720f98cdbed3331849aa26004d52b2cd5e89fa5d7f96550d70abf",
+        "roles.cubin": "a2b790ff351a26b09e99632cad5743148073f6de044e148ecdead043c8bbc94f",
+        "roles.sass": "7fddc720245a38564b8f590baa1394040dae3d2aa649549ca2c3cbee6c60463c"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,1"
+    ]
+  },
+  "MP_mixed": {
+    "input": "0fbe640eacff84527e2d989ab570899ff5e246e878b699c0990c11177dfe89ec",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "6f334a2ecc3c11737ae0a238a05b1bbeab1328591949e60651dbc179ff564274",
+        "roles.ptx": "d8bd016f8b4177ca881807e001dc4a0809549822d28ed9e8d4cd5eae29943d5a",
+        "roles.cubin": "de1f3f70ebf29ec6910f51f025599929eecd83cfccc81fa12cb253079949dabb",
+        "roles.sass": "22c040cde8d959c9aeeebb92093e33092f0e2b665a9d2b132c16fc62be15a910"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "6f334a2ecc3c11737ae0a238a05b1bbeab1328591949e60651dbc179ff564274",
+        "roles.ptx": "1d3de9275f2fe5ae8db83f2ecb9967596e9c11a9d3067d0d030b31ec1f838450",
+        "roles.cubin": "6bf9ae45878c72271021363782059f803013708da47922af2d2b2f92668ac6da",
+        "roles.sass": "22c040cde8d959c9aeeebb92093e33092f0e2b665a9d2b132c16fc62be15a910"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,1"
+    ]
+  },
+  "MP_paired": {
+    "input": "e942766b084cb7be9831b3fd5658b0d9c1ce7835ecbc5e509d57c68df84aaeb5",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "8b6a9701b2d28b56d1006e9f24f675c724bb1a27028e52db14ac002ba4227baa",
+        "roles.ptx": "180cc0eae98c1efdb110c4be89e85071b28c99408121b984bb86db02907aecfb",
+        "roles.cubin": "75b32529d51185eee65a203efceb553d04430cc234c1c952ceac2a02e620177b",
+        "roles.sass": "ec9ce2e0789494e68b38129b4d6ead90a2f4b53ffc7bb0daaf69213a978d7f53"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "8b6a9701b2d28b56d1006e9f24f675c724bb1a27028e52db14ac002ba4227baa",
+        "roles.ptx": "519b0bc6d0a4133f082e34da25c4874b0798792fc7a649c69efc61d3a701958f",
+        "roles.cubin": "826cf770263146962903a07a6f9ce660fe38efa7b9753504b7fcad9108d2934b",
+        "roles.sass": "ec9ce2e0789494e68b38129b4d6ead90a2f4b53ffc7bb0daaf69213a978d7f53"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,1"
+    ]
+  },
+  "MP_relaxed": {
+    "input": "e10b5d7c56b7cb585a376b064c5d6f5f78cf36bc45c126c8f6fedd1b7f93cd28",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "7f704da031976fb457ae298119a71d5b156df556b4c20257fd1fd2ab897c6f87",
+        "roles.ptx": "2451c03db19d3225c9e765d4e6a1169375e018efe3ddf0a1280ede0a6f3b22e9",
+        "roles.cubin": "9eab40fdd0b59928502a7e80bc81c4ee6bb822d14cdbf55a51bc3e610469b702",
+        "roles.sass": "e06647c332d00bc8b086932794781130843fed5ed0045053ea62a580244f6388"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "7f704da031976fb457ae298119a71d5b156df556b4c20257fd1fd2ab897c6f87",
+        "roles.ptx": "76bc542971f61c41e108e167f3b8c07e5f9fcbc840e00fa179285c6174d15644",
+        "roles.cubin": "9e50d36340909ecbe63d93de437a50b208b79e566ba0ec98ded349bf485bc708",
+        "roles.sass": "e06647c332d00bc8b086932794781130843fed5ed0045053ea62a580244f6388"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,0",
+      "1,1"
+    ]
+  },
+  "MP_release_fence": {
+    "input": "85084a2fe7cef550828f82a70a377c34f7fd9056fe8181f761290b016e7ec865",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "8ed988ff7b9774e9f27f77edf7ad90b7e0d80b7d62a7ff04c9986830df7aaa12",
+        "roles.ptx": "b76bf0592efe5063a7a4d909908357601221c360c35081346452a1f1ff9c5dd1",
+        "roles.cubin": "c2e53de93f79466506f076b64b4c3c3b717d277e2faac6f11f0da254e575d5a9",
+        "roles.sass": "c082107525540b0d48ee30a311919435cccb9071c12720374ed6b44b227051c8"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "8ed988ff7b9774e9f27f77edf7ad90b7e0d80b7d62a7ff04c9986830df7aaa12",
+        "roles.ptx": "44d920c81ae2819164313d676d407175c1f428919c329fe30f1c3f3009630db1",
+        "roles.cubin": "20b0774c1c5a74253e601a6e88a8f0f86d720a995b1406cbc9f975c051156b96",
+        "roles.sass": "c082107525540b0d48ee30a311919435cccb9071c12720374ed6b44b227051c8"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,1"
+    ]
+  },
+  "MP_same_warp": {
+    "input": "cad15a97a48e800cd62869ea9915d6983a455348adc0f9f13c1ed707dd5a22fb",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "7f704da031976fb457ae298119a71d5b156df556b4c20257fd1fd2ab897c6f87",
+        "roles.ptx": "2451c03db19d3225c9e765d4e6a1169375e018efe3ddf0a1280ede0a6f3b22e9",
+        "roles.cubin": "9eab40fdd0b59928502a7e80bc81c4ee6bb822d14cdbf55a51bc3e610469b702",
+        "roles.sass": "e06647c332d00bc8b086932794781130843fed5ed0045053ea62a580244f6388"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "7f704da031976fb457ae298119a71d5b156df556b4c20257fd1fd2ab897c6f87",
+        "roles.ptx": "76bc542971f61c41e108e167f3b8c07e5f9fcbc840e00fa179285c6174d15644",
+        "roles.cubin": "9e50d36340909ecbe63d93de437a50b208b79e566ba0ec98ded349bf485bc708",
+        "roles.sass": "e06647c332d00bc8b086932794781130843fed5ed0045053ea62a580244f6388"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,0",
+      "1,1"
+    ]
+  },
+  "MP_seq_cst": {
+    "input": "66b0c53f14b28b7b13e5786b0f46e257c6ff7fbf483b85fc9d93a495fcdb22af",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "0539034926a26d14a929671ed6c5f5094a145bc34c766555c8c6d39b09566c15",
+        "roles.ptx": "569b80753b57884fb931a50782fba85be4c5a0c3c3a0c6c31983ece4f335ffe1",
+        "roles.cubin": "de8278bca3d93bfce6c5a008ad85fa623300570db70d0f321a1de998ec2ea1dc",
+        "roles.sass": "2291e9458bf36e84857f5c40e3b250e5665b1c318c3461b78ac906a125a33db4"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "0539034926a26d14a929671ed6c5f5094a145bc34c766555c8c6d39b09566c15",
+        "roles.ptx": "3e319c50fa6930e236feee0ba16ef4999189da2f4e62aafcfac21ff4e6d30e99",
+        "roles.cubin": "8abe07f6810a80be671f54772436a897964c9f1ad548a62573f3bc0533616725",
+        "roles.sass": "2291e9458bf36e84857f5c40e3b250e5665b1c318c3461b78ac906a125a33db4"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,1"
+    ]
+  },
+  "MP_shared": {
+    "input": "46158b9a25d94801ba8c5ec19280ac133ff19c496474b9ee997e1a2669dc7a05",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "f8030be3b653fb24eaa6acb5f5b5329f6b39e82bcff0ac921e50452ce45fc8be",
+        "roles.ptx": "e04bf4b8d7caad3c13800febad93104ae7229ef251b3df8ea03b2b3444275e78",
+        "roles.cubin": "3a893abddb8e0d8fdc16761965d588c5730af66bf687d216116e60f03e86ad97",
+        "roles.sass": "540884617479f41294c8814e5d40289ef891035277a90809353f7771d358ae4f"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "f8030be3b653fb24eaa6acb5f5b5329f6b39e82bcff0ac921e50452ce45fc8be",
+        "roles.ptx": "41b125acd9846317182ba28e27eebfa6e96ac22e374293dd0bf7f10015a4ac44",
+        "roles.cubin": "f12a995273c517bd5ef305f70f63872b6b53478dbe05a166faf1883ad12d79be",
+        "roles.sass": "66f0aac7b6952f754605087d4cbb63565e5dc5d9d6e7fcece33169dd369236c9"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,1"
+    ]
+  },
+  "MP_system": {
+    "input": "ba7b94e47276a4473d26c48ca59dea9f26af078191f4f4026550172bf84b163f",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "a1254a7e6e89150f6844518c284cd7c154fa6848260898d386d86bb6ea1aff23",
+        "roles.ptx": "e551466babe1f78eaccf8e2326c9e9c6a4a0775d31abf1d9fa4648d48c406666",
+        "roles.cubin": "8e94bb966bf32642fc597bf4e90dc7b3b6fa644d3884b63221f6f018f592129f",
+        "roles.sass": "5cd7f35414818052882b5407dfbfde7e7819d20f74dbb90ddb208837e4ad9596"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "a1254a7e6e89150f6844518c284cd7c154fa6848260898d386d86bb6ea1aff23",
+        "roles.ptx": "b281f4320472d0b916cb015e30282c7d7f65e6e9b3ce7fd3d6aef82b3d825127",
+        "roles.cubin": "58433f00afd575493b74e7be48b349a243ebaf6b25474f4671a51b53ef5a6a2a",
+        "roles.sass": "5cd7f35414818052882b5407dfbfde7e7819d20f74dbb90ddb208837e4ad9596"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,1"
+    ]
+  },
+  "RMW_add": {
+    "input": "4a5745705d6b210f8ad1793ac7ca99d010edbf5f0877830c7cf40a842f569b7e",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "f214d9e1ae210289d698c1cd9dcc33b9f0a99893beaee369f6ff8abdfc255f2b",
+        "roles.ptx": "fa84ccaab6fc4a746c7dc6b2e248b04b451069fc31b21c675b86ea7cbb074021",
+        "roles.cubin": "e251dae88e0e7bcd647d6ff758407bbbe3e64844c03dbb319c28fb312bd977a7",
+        "roles.sass": "057994ef185780155fac92836dba2bebeda60217a95e61c21f26b67c7cda983a"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "f214d9e1ae210289d698c1cd9dcc33b9f0a99893beaee369f6ff8abdfc255f2b",
+        "roles.ptx": "8e7824e4fec1f98927c4c88ffe9c5824f7a134224cb811ddbe305817781f4c7d",
+        "roles.cubin": "577c67fd0afe30be3217a6d2cdba429a41f5103d243e803f11926e495271f0f2",
+        "roles.sass": "057994ef185780155fac92836dba2bebeda60217a95e61c21f26b67c7cda983a"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,1",
+      "1,0"
+    ]
+  },
+  "RMW_compare": {
+    "input": "d1a1fdcfa793ad6c1d685055f97e6fc66a490cc06a0113220927952e9a9543d4",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "568e8e25f2b5df9633a2e28c31ea35602693ee2d85082751a043e882c92929a5",
+        "roles.ptx": "131680cf3df3e72b68adb45866a7fce4e3b0ac2c8964743a9982377d7c48de88",
+        "roles.cubin": "7031355cc7a63ae87c6da36b0658a328d16edd5ae283ede69a254b8dd0f8162c",
+        "roles.sass": "8c5b34c7a9f378a6b74325c4b3244239c01dbc313195d3bef08ed3e9c2503e8e"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "568e8e25f2b5df9633a2e28c31ea35602693ee2d85082751a043e882c92929a5",
+        "roles.ptx": "2598bce0a9ea569e7ef675aeee7bad2738c2ff228b754d35900c1111515c96bc",
+        "roles.cubin": "5b6ff041183e7b4787037537380c3588a3692c4d191fa23cb8d344fc10985a5e",
+        "roles.sass": "e2242c6e2bcb3d1e7d56a8be90ce991bb5e9c1f0102eff7807e38e7a6fdb28e7"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,1",
+      "2,0"
+    ]
+  },
+  "RMW_exchange": {
+    "input": "6cb929bb4dcfc3fdabbda60dae380e70d8f761e5750fd6b1b8bcce7907f076e1",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "6d9b40f55f1dc49fbc63d76ef8eb9ffb78e8c0493e82444a3dbbe85772bea9d0",
+        "roles.ptx": "0175d597f43a16994b46be1e2412718d925542d9464596d9bb9cdf3acb1b0771",
+        "roles.cubin": "ed52418b6fb7f32960ee9789f86bba2f3d628fbd86bc025d36e24f595c2e5d0c",
+        "roles.sass": "4dbd8ebf1da561b6924768c83fbe7804e61d289b67e58bdf2667bc754527ef72"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "6d9b40f55f1dc49fbc63d76ef8eb9ffb78e8c0493e82444a3dbbe85772bea9d0",
+        "roles.ptx": "75c95298d0daea07c910e8b8cc2dd19d622d91435106afe42864daf6b2be002c",
+        "roles.cubin": "5ac7d4e07949f8c390c9e7715d54d9591597830977387f6b112ebeab6bf5df77",
+        "roles.sass": "4dbd8ebf1da561b6924768c83fbe7804e61d289b67e58bdf2667bc754527ef72"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,1",
+      "2,0"
+    ]
+  },
+  "RMW_red": {
+    "input": "541a8010bffcd05d6eed30822cd80d664f3802d7a62d03b0fea089f8abd84f9c",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "2f27230f6282e68ed0c85455deb315d3e6c0e9cba78ce3c409c37f341187f225",
+        "roles.ptx": "75383d1e95e365c2b9b208dfaa1d556deb87fe576594723f8bea57dd5c3c0e46",
+        "roles.cubin": "d49339f417be4eb58edf59824cf2f40f499675a791225f166982281c68891498",
+        "roles.sass": "1ef06708052997f609ebd619c42d15181c24e756bdf7430b285b54c5976f1c85"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "2f27230f6282e68ed0c85455deb315d3e6c0e9cba78ce3c409c37f341187f225",
+        "roles.ptx": "96e9ab95ce5f48cbd93ea63892588993c0e5aecaa3fa249880761dfbee980044",
+        "roles.cubin": "c5487182f59c269cff0de37a7b8db67a0e40957034a1b6fbc480aff5566cdec9",
+        "roles.sass": "1ef06708052997f609ebd619c42d15181c24e756bdf7430b285b54c5976f1c85"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0",
+      "1"
+    ]
+  },
+  "RMW_release_sequence": {
+    "input": "d7b3484bbf481808dd60f1eee3c7f871fa54854ab47096f561a1ccb199e526e1",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "8290c19dd3bb4ce5439dbc9481870dbebdef070703e810057b63769d1d009446",
+        "roles.ptx": "96d18db423296072c36743eb4888e3713e93a80c0f02bad190932cb0d25274cf",
+        "roles.cubin": "97fa26cc02fb84c4dd310aeca702c7ed85a0bffcb267347ed99570af8c407fc5",
+        "roles.sass": "6d5d6f0c7e832ca9e761ff6acd2116a0cedeca43d48c1b6fcde5144bf87b2eee"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "8290c19dd3bb4ce5439dbc9481870dbebdef070703e810057b63769d1d009446",
+        "roles.ptx": "3060b5d38528570472c74ac0ee1c1132bfafbcc491c8413a5311f64f36e03d6f",
+        "roles.cubin": "7e26180d88817ec29fb4141ac9aa342044854777b1cee8deb23cf16c25ddcd0b",
+        "roles.sass": "6d5d6f0c7e832ca9e761ff6acd2116a0cedeca43d48c1b6fcde5144bf87b2eee"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0,0",
+      "0,0,1",
+      "0,1,0",
+      "0,1,1",
+      "1,0,0",
+      "1,0,1",
+      "1,1,1",
+      "1,2,1"
+    ]
+  },
+  "RWC_ar": {
+    "input": "18b3ef45a51ac937c840d98653e5548126ca2def12e79156c9e1d3a88ebb56d8",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "18876f37dc118a325469aa9fbfefe5cbe02b69471fda62d570f63fdec8246e9b",
+        "roles.ptx": "8a78a96d5ead76c1f3c66a7b0aaca0cc614fd93f13d0d898da73efe2ce7b6087",
+        "roles.cubin": "daa4b49c1b042a7ed2ef5d70fcae655bd0f42962d9daf75521f4aefa3ddad50c",
+        "roles.sass": "7f983d63b05da19113e1f93fbfa7877553c6efd481a75fc8bfef13cc123bf876"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "18876f37dc118a325469aa9fbfefe5cbe02b69471fda62d570f63fdec8246e9b",
+        "roles.ptx": "34c82bb6bd59a32a7f8d0071e1ed1d2d2076378f4bc0c4ed8dfd990d59297260",
+        "roles.cubin": "bfbff46a08e2d77d65a939535e79c847f345b192720764f13b3cdb1ab5beb2bc",
+        "roles.sass": "7f983d63b05da19113e1f93fbfa7877553c6efd481a75fc8bfef13cc123bf876"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0,0",
+      "0,0,1",
+      "0,1,0",
+      "0,1,1",
+      "1,0,0",
+      "1,0,1",
+      "1,1,0",
+      "1,1,1"
+    ]
+  },
+  "RWC_fences": {
+    "input": "0ae90d6164e28f829dafbe78e723e99648fb351c240726f07b4bda6d73289eb8",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "14bfcbd822be1657465db731181c63c8887499667099a112853355320f4cc4e5",
+        "roles.ptx": "302c8743e96a2d08fb65f36dcda87a7678ee1d357dcf9f6980affcb0f7974a2e",
+        "roles.cubin": "42120323e6e229dcb34291d2ca389a81bd4ef02fb86e2f885c319eea28675f17",
+        "roles.sass": "038c373a0d0fa9206af948520af5794c7435bd6832f1320304315fc1a3b84800"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "14bfcbd822be1657465db731181c63c8887499667099a112853355320f4cc4e5",
+        "roles.ptx": "60e5baac4a0145a13728355ce096a9ef4d9a38c2759b098a7def39a4c6928bd6",
+        "roles.cubin": "5e7040fe99fcc83bfc66abcaab16cc168147020252e47b5eddf9c9d356d67227",
+        "roles.sass": "038c373a0d0fa9206af948520af5794c7435bd6832f1320304315fc1a3b84800"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0,0",
+      "0,0,1",
+      "0,1,0",
+      "0,1,1",
+      "1,0,1",
+      "1,1,0",
+      "1,1,1"
+    ]
+  },
+  "RWC_relaxed": {
+    "input": "bdb524ab5799b807972fa6a811891d243af400d9cd332670a4d89c952a80ad1c",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "ffe1d8662162db141a18d02237619cf090b79e1a319a8954966094495f52dd7f",
+        "roles.ptx": "fc3497ef2ca70b36630aa54386aa2bd3bb96570c34d28a962ed7c4eb91134b0c",
+        "roles.cubin": "241a928590f479755f4e437eee5798096bde8bd9b6795c1bd3f3e17d0466c7b4",
+        "roles.sass": "34c86774fff00dbf785dc248db77912344671a18e25fd02abe4baf6af6ab489e"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "ffe1d8662162db141a18d02237619cf090b79e1a319a8954966094495f52dd7f",
+        "roles.ptx": "21eb78e634adfa606bc6c4b34a597cac08a5ad3920ea842a0ee4ef6ff90187ce",
+        "roles.cubin": "529cb14536979fefd3ba1730f0ca9100ebbe95156f8a6d461d3ab95f2ae22c27",
+        "roles.sass": "34c86774fff00dbf785dc248db77912344671a18e25fd02abe4baf6af6ab489e"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0,0",
+      "0,0,1",
+      "0,1,0",
+      "0,1,1",
+      "1,0,0",
+      "1,0,1",
+      "1,1,0",
+      "1,1,1"
+    ]
+  },
+  "RWC_seq_cst": {
+    "input": "44c31945d337d7edb747140ffaef4af52dc3c017d8e369b6f0a77976fdf5465a",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "11a7a3860ce7fea26ec52e74d915a1bd40c80d355cf4a00abd286914135e13d1",
+        "roles.ptx": "9f76df3e919d18b2f6d211bf59c59fd08cde4ca1ee5853751a2c8193bbf3c034",
+        "roles.cubin": "4275e92b262b11cd4e0a996a087278012139df99b734f582e2aae4f2587e2d51",
+        "roles.sass": "d579bd4c569748d367be4bd9cedc918716180b5a2ffe30cbc1c939d365a4fb69"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "11a7a3860ce7fea26ec52e74d915a1bd40c80d355cf4a00abd286914135e13d1",
+        "roles.ptx": "1a80909ab22237141b254a54fec48805a557409e015e7b58f65c594ab051057a",
+        "roles.cubin": "24b668dad6c476286fed48f8b0b9593bb79089ab2d7289c619dcd1b7a0c2c244",
+        "roles.sass": "d579bd4c569748d367be4bd9cedc918716180b5a2ffe30cbc1c939d365a4fb69"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0,0",
+      "0,0,1",
+      "0,1,0",
+      "0,1,1",
+      "1,0,1",
+      "1,1,0",
+      "1,1,1"
+    ]
+  },
+  "SB_ar": {
+    "input": "1235474381e8ea3e8f030d8169716d7c6e953881cc4d4621e1d638ecd6717bac",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "52a47cbb34b5d5bf89a32c0525a200b85713cf2e2bd8c2a6090875ee604fbc20",
+        "roles.ptx": "75f997ca1cefccca1ff29f69a3a080d76a493451e6967a58b46a8f17737ace6e",
+        "roles.cubin": "39428286ec97a0bb89094adafe597b3b16c78f12097cc2e490c37226f62c36de",
+        "roles.sass": "5fe00fc28d54ba97dc8a5c61c9ad36ca3e81fb0806359377c32a08a7e5718c40"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "52a47cbb34b5d5bf89a32c0525a200b85713cf2e2bd8c2a6090875ee604fbc20",
+        "roles.ptx": "f2a52be13116ab9af50cce73f2b2789a45a2bd8a32def3c32c04172b7b442515",
+        "roles.cubin": "ed87c29dc5da7c2b4ea24cd8abc865a2b2e024201ac89283710bd11735afbe28",
+        "roles.sass": "5fe00fc28d54ba97dc8a5c61c9ad36ca3e81fb0806359377c32a08a7e5718c40"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,0",
+      "1,1"
+    ]
+  },
+  "SB_different_blocks": {
+    "input": "a6d389ea57e80ffeb4f8948d1ac09f8343cadfd60fe5f0dba631262ed0609fc6",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "deb0e9354316845b2efcfc001d36523a672524da1cff04ed7352a2760b64f6e2",
+        "roles.ptx": "7759a0f821061f8cf3a9c71fa62515d649041b5706f1df0625c3b73c97205478",
+        "roles.cubin": "8183a0649fac6c59a8541cc847e474ebd1882950fb93522665684db5b5ea223c",
+        "roles.sass": "548e63b883d41da52e28e62b43a3be4f7e3a524c95d6aff79754ebc569d1b364"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "deb0e9354316845b2efcfc001d36523a672524da1cff04ed7352a2760b64f6e2",
+        "roles.ptx": "8807583e588999f11ef6ab5e403f7b1f96442a1201f7a2cd73a8904b74808fb5",
+        "roles.cubin": "8c68572d4bc604eb1df1075051669c98aaa090ec2d1e48226f1717e2a0f6cd62",
+        "roles.sass": "548e63b883d41da52e28e62b43a3be4f7e3a524c95d6aff79754ebc569d1b364"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,0",
+      "1,1"
+    ]
+  },
+  "SB_different_warps": {
+    "input": "4aa818470c44380791021466f65c7286d146723c6e86ef242b86401b90c74b32",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "deb0e9354316845b2efcfc001d36523a672524da1cff04ed7352a2760b64f6e2",
+        "roles.ptx": "7759a0f821061f8cf3a9c71fa62515d649041b5706f1df0625c3b73c97205478",
+        "roles.cubin": "8183a0649fac6c59a8541cc847e474ebd1882950fb93522665684db5b5ea223c",
+        "roles.sass": "548e63b883d41da52e28e62b43a3be4f7e3a524c95d6aff79754ebc569d1b364"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "deb0e9354316845b2efcfc001d36523a672524da1cff04ed7352a2760b64f6e2",
+        "roles.ptx": "8807583e588999f11ef6ab5e403f7b1f96442a1201f7a2cd73a8904b74808fb5",
+        "roles.cubin": "8c68572d4bc604eb1df1075051669c98aaa090ec2d1e48226f1717e2a0f6cd62",
+        "roles.sass": "548e63b883d41da52e28e62b43a3be4f7e3a524c95d6aff79754ebc569d1b364"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,0",
+      "1,1"
+    ]
+  },
+  "SB_fences": {
+    "input": "9d53deb102887165abfd5ccdf066538a7db574fa8d54d232288b6e7d082a9b90",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "e8849908669747bac0fc98f16be63a2580024e6f2a097e05c3b74f6e112bf418",
+        "roles.ptx": "c7a7cb6d15443edc24463bc0cfcf310851a53a2471eba179ac86d0676f320f44",
+        "roles.cubin": "905ccc9d9cc2e0716993b550359b844a4247a06d472ec7f9d1216eda6b0af2cc",
+        "roles.sass": "25cd446fe11b84f4175eeae9c391be2325a61e574fe470e1a69e9d29f6758182"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "e8849908669747bac0fc98f16be63a2580024e6f2a097e05c3b74f6e112bf418",
+        "roles.ptx": "dea172c96c73cc19ea5e1dea50be085049f078b18782dceb2809f58b7cdd3abd",
+        "roles.cubin": "78efe22b09971a1572b0f9c305e92af3ba8d99b6ea237a32bcc002838a43aca2",
+        "roles.sass": "25cd446fe11b84f4175eeae9c391be2325a61e574fe470e1a69e9d29f6758182"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,1",
+      "1,0",
+      "1,1"
+    ]
+  },
+  "SB_membar": {
+    "input": "a1c9d8259a50313936eb85a1036256099b9d77c8d7a08af1c5878a5dec127e6b",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "e8849908669747bac0fc98f16be63a2580024e6f2a097e05c3b74f6e112bf418",
+        "roles.ptx": "c7a7cb6d15443edc24463bc0cfcf310851a53a2471eba179ac86d0676f320f44",
+        "roles.cubin": "905ccc9d9cc2e0716993b550359b844a4247a06d472ec7f9d1216eda6b0af2cc",
+        "roles.sass": "25cd446fe11b84f4175eeae9c391be2325a61e574fe470e1a69e9d29f6758182"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "e8849908669747bac0fc98f16be63a2580024e6f2a097e05c3b74f6e112bf418",
+        "roles.ptx": "dea172c96c73cc19ea5e1dea50be085049f078b18782dceb2809f58b7cdd3abd",
+        "roles.cubin": "78efe22b09971a1572b0f9c305e92af3ba8d99b6ea237a32bcc002838a43aca2",
+        "roles.sass": "25cd446fe11b84f4175eeae9c391be2325a61e574fe470e1a69e9d29f6758182"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,1",
+      "1,0",
+      "1,1"
+    ]
+  },
+  "SB_one_fence": {
+    "input": "9ce413920eba1aa39494989a7e2c747c4618673c15ddbd65c6462e00a2c2a00b",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "99665b8875fdc301e8305632b35284c3a33eac9fed18caebf53648ee5ac8ecbf",
+        "roles.ptx": "dbafd57dd9c20bfc6ba1f9cdac94a751f9f9c4c2c31eca17faff9f3cb4e25490",
+        "roles.cubin": "d6596c05e75c65236861955958a2a71c641aa714f65140f75ab03f62505d93c3",
+        "roles.sass": "0e6c215e4d52ec0f9a5e52d85ae5103065e6d46da3fa6d457c68124311bbee8c"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "99665b8875fdc301e8305632b35284c3a33eac9fed18caebf53648ee5ac8ecbf",
+        "roles.ptx": "877a8f9f79013a7b01d06b2e1b188905a247dea59311cf5a3a1b08463cad76c6",
+        "roles.cubin": "03c2df28ffbd4afe74d3be4fa00bb1bbd05297b5c34bbe71601c66504d38ef41",
+        "roles.sass": "0e6c215e4d52ec0f9a5e52d85ae5103065e6d46da3fa6d457c68124311bbee8c"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,0",
+      "1,1"
+    ]
+  },
+  "SB_relaxed": {
+    "input": "0178030faf6341259a8b85feab12305ef990d05d40c87e0aa869e70be03567fa",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "deb0e9354316845b2efcfc001d36523a672524da1cff04ed7352a2760b64f6e2",
+        "roles.ptx": "7759a0f821061f8cf3a9c71fa62515d649041b5706f1df0625c3b73c97205478",
+        "roles.cubin": "8183a0649fac6c59a8541cc847e474ebd1882950fb93522665684db5b5ea223c",
+        "roles.sass": "548e63b883d41da52e28e62b43a3be4f7e3a524c95d6aff79754ebc569d1b364"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "deb0e9354316845b2efcfc001d36523a672524da1cff04ed7352a2760b64f6e2",
+        "roles.ptx": "8807583e588999f11ef6ab5e403f7b1f96442a1201f7a2cd73a8904b74808fb5",
+        "roles.cubin": "8c68572d4bc604eb1df1075051669c98aaa090ec2d1e48226f1717e2a0f6cd62",
+        "roles.sass": "548e63b883d41da52e28e62b43a3be4f7e3a524c95d6aff79754ebc569d1b364"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,0",
+      "1,1"
+    ]
+  },
+  "SB_same_warp": {
+    "input": "9fbf1a2fd38876c2cedb1d27caf4c8cb90efe3799c7974421ce97d47f641950e",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "deb0e9354316845b2efcfc001d36523a672524da1cff04ed7352a2760b64f6e2",
+        "roles.ptx": "7759a0f821061f8cf3a9c71fa62515d649041b5706f1df0625c3b73c97205478",
+        "roles.cubin": "8183a0649fac6c59a8541cc847e474ebd1882950fb93522665684db5b5ea223c",
+        "roles.sass": "548e63b883d41da52e28e62b43a3be4f7e3a524c95d6aff79754ebc569d1b364"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "deb0e9354316845b2efcfc001d36523a672524da1cff04ed7352a2760b64f6e2",
+        "roles.ptx": "8807583e588999f11ef6ab5e403f7b1f96442a1201f7a2cd73a8904b74808fb5",
+        "roles.cubin": "8c68572d4bc604eb1df1075051669c98aaa090ec2d1e48226f1717e2a0f6cd62",
+        "roles.sass": "548e63b883d41da52e28e62b43a3be4f7e3a524c95d6aff79754ebc569d1b364"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0",
+      "0,1",
+      "1,0",
+      "1,1"
+    ]
+  },
+  "SB_seq_cst": {
+    "input": "0fd26fd6ccc77637ca3ef18712dbff883d7c12dcb59ec564a85683a4b398757f",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "9478adb7640aa709d27d711dbe84b2d689dcc146ee56ecbadbb9f082e7fb5707",
+        "roles.ptx": "b18935aaf08619484f661676f7fa28ba2b86f299ddc04696e1836b7ab3caa314",
+        "roles.cubin": "beb17978a32d6b4e6debede4db5a78df70144b2d6e640e947aed1ee1eb07f3fa",
+        "roles.sass": "88741bc46b5b6d6ece18132371e7e41b8d1a0561434146b98a5d36dbbf35758a"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "9478adb7640aa709d27d711dbe84b2d689dcc146ee56ecbadbb9f082e7fb5707",
+        "roles.ptx": "204ce46d922b571fb7e0f42e3076e07de005360e5a82a175ab4de99a7844f88b",
+        "roles.cubin": "08980104f293810e4d5337ce589b6b5509f748f6902741adeb6c4fe5cb60e74e",
+        "roles.sass": "88741bc46b5b6d6ece18132371e7e41b8d1a0561434146b98a5d36dbbf35758a"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,1",
+      "1,0",
+      "1,1"
+    ]
+  },
+  "WRC_ar": {
+    "input": "43f6dc6bd49460b1a8ca4fae1f27bd35bc39e7c087e87378562665831e8751a8",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "aa0715974c38634b9a412b113283ae2d3d62e4f9604b383ac252d82317f0198d",
+        "roles.ptx": "ba966d50532c1e9a83c9b90413eb2272270bfd8673652ac6cd243e1c9e9052fb",
+        "roles.cubin": "cb1f3dd4f55a6ddfae3a92749c9efa2287883cf055b31f1303039aea2103cce2",
+        "roles.sass": "80737fb00f945863cd0647100ef2e133f5d443a7ac335431f3a7f3f7b0f8f236"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "aa0715974c38634b9a412b113283ae2d3d62e4f9604b383ac252d82317f0198d",
+        "roles.ptx": "e7f0102a9b5e2da9c7d6d4da2e923c82e6d91ccfd51c86414ec05363a4247ce2",
+        "roles.cubin": "7b9aaa7903d250f6da047a0e3bafb000ff7ca5eb0aa1278956cd8bb295226855",
+        "roles.sass": "80737fb00f945863cd0647100ef2e133f5d443a7ac335431f3a7f3f7b0f8f236"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0,0",
+      "0,0,1",
+      "0,1,0",
+      "0,1,1",
+      "1,0,0",
+      "1,0,1",
+      "1,1,1"
+    ]
+  },
+  "WRC_fences": {
+    "input": "de7133d994141ba79b844cd83155823f36bc722a2c667341d051fdf0d6ba6a0f",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "575e35ae8def8ad6bdd211cb7cfbad2f9358c6cf3b88cd27a8b7c94b6c9c735f",
+        "roles.ptx": "517ba62d92239c70e5029ecdf1063da7dfd3b0a065e5fc0d4810a2c24e1f910b",
+        "roles.cubin": "ff21c9083a26e1492abcf0130aabdb79d93ec8d816c92bc2c3a7fb6d420d9344",
+        "roles.sass": "8a47da55980c333d1ac3fd83b13091e7307e68fa125fb6bfa67ecd6c8abf3f58"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "575e35ae8def8ad6bdd211cb7cfbad2f9358c6cf3b88cd27a8b7c94b6c9c735f",
+        "roles.ptx": "9fe4f5a15953ea37603eeb1d0635d6ecfe7e9cdae4f68008520c99596b3e96ec",
+        "roles.cubin": "9953029db2b39d3887728643d184ab5d31b1ecf2762101b793f03e0d01665c9f",
+        "roles.sass": "8a47da55980c333d1ac3fd83b13091e7307e68fa125fb6bfa67ecd6c8abf3f58"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0,0",
+      "0,0,1",
+      "0,1,0",
+      "0,1,1",
+      "1,0,0",
+      "1,0,1",
+      "1,1,1"
+    ]
+  },
+  "WRC_relaxed": {
+    "input": "fc949804a2aec53e0daebe08adb94f5ef147cf363002cde4e507d36d30becb3b",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "013f55f9051e87e5ec3de8a6a6cbac6ede043ab1ec864025f0d2250f9186f0b9",
+        "roles.ptx": "af5029fadc4afc1525643ba26d2df23392f306f65a1d342d0cca73173fe8f278",
+        "roles.cubin": "1eebde7621566230ac9adc703b9edd1886bc025b503fc71abc0d3b977fce7503",
+        "roles.sass": "34ace309998ac927e1ff3e561d22f2b738173da37b4b678f2d478283b307f012"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "013f55f9051e87e5ec3de8a6a6cbac6ede043ab1ec864025f0d2250f9186f0b9",
+        "roles.ptx": "63b299c4bb3849b058160299dc1441a1256dce0c609d2994b38106a85ca81267",
+        "roles.cubin": "8dd6942b39b15b79c838f812dad077dc2a956cff2062e6fba6e73006dd944b42",
+        "roles.sass": "34ace309998ac927e1ff3e561d22f2b738173da37b4b678f2d478283b307f012"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0,0",
+      "0,0,1",
+      "0,1,0",
+      "0,1,1",
+      "1,0,0",
+      "1,0,1",
+      "1,1,0",
+      "1,1,1"
+    ]
+  },
+  "WRC_seq_cst": {
+    "input": "87267b6bf5054ca6750cfd20f365f90de829c6239149a8ae692a3b975e2bcad6",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "f194f806730add1d6dfd6860f2eb5f9c9a070f1c09645e8f7901620b2216cebe",
+        "roles.ptx": "7bb35d59bdd42a08f0d9c4495f70e2d49417f154bc09bc3dbc8cc86be1b62bd7",
+        "roles.cubin": "f4d0a3d53827bd752437084edc18bf395906fe2859bf4bba69e0c6d1f124414c",
+        "roles.sass": "91eb5e0c902afcafa144b401b028e4eb9ca94a7e6f284ae7d58e9144c979b4be"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "f194f806730add1d6dfd6860f2eb5f9c9a070f1c09645e8f7901620b2216cebe",
+        "roles.ptx": "f6f03f223f79af7ded23437d5bdb97c783c9cf264d3d227d14198e52639a6ef1",
+        "roles.cubin": "680d35e0c8a2c78dd5b8aa04d67c181e04580c6a80d8a1d3c9bfd5217f2ce4e1",
+        "roles.sass": "91eb5e0c902afcafa144b401b028e4eb9ca94a7e6f284ae7d58e9144c979b4be"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0,0",
+      "0,0,1",
+      "0,1,0",
+      "0,1,1",
+      "1,0,0",
+      "1,0,1",
+      "1,1,1"
+    ]
+  },
+  "WRC_transitive": {
+    "input": "3462221fad0d9994b575b7d4ee3c354767a82d6079d7921ad3983eb473eb784c",
+    "nvcc": {
+      "hashes": {
+        "roles.cu": "fad33d481f761b2f66569913e17ef41db5852591e341c7358b799af604068e41",
+        "roles.ptx": "4dfa90f22e1bf4d06822942a745107f19b79ec8efbe9304a96476121b7cecba0",
+        "roles.cubin": "345db6cd82411ea06bd68a7b970f9ac81a444ab7e92305abfd88895251bc2a78",
+        "roles.sass": "ca909dd6e5a258ce832c46e3a2da1e45b404b21bb7f772fa293d1b14ff513bf8"
+      },
+      "version": "Cuda compilation tools, release 13.2, V13.2.86",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "clang++": {
+      "hashes": {
+        "roles.cu": "fad33d481f761b2f66569913e17ef41db5852591e341c7358b799af604068e41",
+        "roles.ptx": "e3b4bdbd72720af7293cd07398514b6448a9473b4734fb8985f1bc642ed5880c",
+        "roles.cubin": "f3be1e19a439b2db9eb3b95c0b3d03318b9b590d2f0e9304d2c3ac7bf5c4420a",
+        "roles.sass": "ca909dd6e5a258ce832c46e3a2da1e45b404b21bb7f772fa293d1b14ff513bf8"
+      },
+      "version": "Ubuntu clang version 23.1.8 (++20261215074230+8bd1f7f0e771-1~exp1~20261215074251.108)",
+      "ptx_isa": "9.2",
+      "warnings": []
+    },
+    "delta": {
+      "events_equal": true,
+      "only_nvcc": [],
+      "only_clang": []
+    },
+    "herd": "7.59, Rev: exported",
+    "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+    "states": [
+      "0,0,0",
+      "0,0,1",
+      "0,1,0",
+      "0,1,1",
+      "1,0,0",
+      "1,0,1",
+      "1,1,1"
+    ]
+  }
+}

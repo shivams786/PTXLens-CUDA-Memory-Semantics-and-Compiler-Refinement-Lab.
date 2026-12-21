@@ -95,6 +95,57 @@ def metamorphic(s, base):
     return rows
 
 
+MATRIX_CASES = ("SB_relaxed", "MP_ar", "IRIW_seq_cst")
+MATRIX_BUILDS = (("nvcc", 0), ("nvcc", 2), ("nvcc", 3), ("clang++", 3))
+
+
+def compare_targets(reference, candidate):
+    """Describe differences separately from source-to-target inclusion."""
+    if reference["status"] != PASS or candidate["status"] != PASS:
+        return None
+    if (
+        reference["spec"] != candidate["spec"]
+        or reference["source_code"] != candidate["source_code"]
+        or reference["projection"] != candidate["projection"]
+    ):
+        raise ValueError("different probe inputs")
+    left, right = reference["target"], candidate["target"]
+    return {
+        "events_equal": left["events"] == right["events"],
+        "only_nvcc": sorted(set(left["states"]) - set(right["states"])),
+        "only_clang": sorted(set(right["states"]) - set(left["states"])),
+    }
+
+
+def matrix_rows(s, db, arch="86"):
+    rows = []
+    for compiler, opt in MATRIX_BUILDS:
+        r = verify(s, compiler=compiler, opt=opt, arch=arch)
+        record(db, "compiler", f"{s.name}/{compiler}/{opt}/{arch}", r)
+        build = r.get("build", {})
+        rows.append(
+            {
+                "name": s.name,
+                "compiler": compiler,
+                "opt": opt,
+                "status": r["status"],
+                "states": sorted(r.get("target", {}).get("states", {})),
+                "ptx": r.get("ptx_sha256"),
+                "reason": r.get("reason", build.get("diagnostic")),
+                "warnings": [
+                    log["stderr"].strip()
+                    for log in build.get("logs", [])
+                    if log["stderr"].strip() and log["exit"] == 0
+                ],
+            }
+        )
+        if (compiler, opt) == ("nvcc", 3):
+            baseline = r
+        if compiler == "clang++":
+            rows[-1]["vs_nvcc_o3"] = compare_targets(baseline, r)
+    return rows
+
+
 def compiler_study(root=ROOT):
     rows = []
     transformed = []
@@ -119,20 +170,11 @@ def compiler_study(root=ROOT):
             if name in ("MP_ar", "SB_fences", "WRC_ar"):
                 transformed.extend(metamorphic(s, result))
         rows.append(row)
-    matrix = []
-    for name in ("SB_relaxed", "MP_ar", "IRIW_seq_cst"):
-        for compiler, opt in (("nvcc", 0), ("nvcc", 2), ("nvcc", 3), ("clang++", 3)):
-            result = verify(read(name), compiler=compiler, opt=opt)
-            record(root / "lab.sqlite", "compiler", f"{name}/{compiler}/{opt}", result)
-            matrix.append(
-                {
-                    "name": name,
-                    "compiler": compiler,
-                    "opt": opt,
-                    "status": result["status"],
-                    "ptx": result.get("ptx_sha256"),
-                }
-            )
+    matrix = [
+        row
+        for name in MATRIX_CASES
+        for row in matrix_rows(read(name), root / "lab.sqlite")
+    ]
     return {
         "rows": rows,
         "counts": dict(Counter(r["status"] for r in rows)),

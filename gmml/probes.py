@@ -81,14 +81,32 @@ def compile_probe(
             "compiler": compiler,
             "diagnostic": "compiler unavailable",
         }
-    version = subprocess.check_output(
-        [tool, "--version"], text=True, timeout=10
-    ).strip()
+    try:
+        version = subprocess.check_output(
+            [tool, "--version"], text=True, timeout=10, stderr=subprocess.STDOUT
+        ).strip()
+    except (OSError, subprocess.SubprocessError) as exc:
+        return {
+            "compiler": compiler,
+            "status": "compilation failure",
+            "diagnostic": f"version check failed: {exc}",
+        }
+    version = re.sub(r"(?m)^InstalledDir: .*", "InstalledDir: <compiler-bin>", version)
+    toolkit = None
     common = [compiler, "-std=c++20", f"-O{opt}"]
     if compiler == "nvcc":
         common.extend([f"-arch=sm_{arch}", f"-Xptxas=-O{opt}", "-ptx"])
     else:
         common.extend(["--cuda-device-only", f"--cuda-gpu-arch=sm_{arch}", "-S"])
+        # Match the toolkit selected by PATH for the NVCC comparison.
+        nvcc = shutil.which("nvcc")
+        if nvcc:
+            candidate = Path(nvcc).resolve().parent.parent
+            if (candidate / "include/cuda.h").is_file():
+                toolkit = candidate
+                common.append("--cuda-path=<cuda-root>")
+                if (toolkit / "include/cccl/cuda/atomic").is_file():
+                    common.extend(["-isystem", "<cuda-root>/include/cccl"])
     commands = [
         common + ["roles.cu", "-o", "roles.ptx"],
         ["ptxas", f"-arch=sm_{arch}", f"-O{opt}", "roles.ptx", "-o", "roles.cubin"],
@@ -111,6 +129,17 @@ def compile_probe(
         if path:
             stat = Path(path).stat()
             tools[cmd[0]] = tool_hash(path, stat.st_mtime_ns, stat.st_size)
+    if toolkit:
+        for relative in (
+            "bin/nvcc",
+            "include/cuda.h",
+            "include/cccl/cuda/atomic",
+            "nvvm/libdevice/libdevice.10.bc",
+        ):
+            dependency = toolkit / relative
+            if dependency.is_file():
+                st = dependency.stat()
+                tools[relative] = tool_hash(str(dependency), st.st_mtime_ns, st.st_size)
     key = digest((code + version + json.dumps([commands, tools])).encode())
     folder = root / key
     folder.mkdir(exist_ok=True, parents=True)
@@ -146,7 +175,7 @@ def compile_probe(
     for cmd in commands:
         try:
             proc = subprocess.run(
-                cmd,
+                [arg.replace("<cuda-root>", str(toolkit)) for arg in cmd],
                 cwd=folder,
                 text=True,
                 capture_output=True,
@@ -165,6 +194,9 @@ def compile_probe(
             }
         )
         if proc.returncode:
+            d["diagnostic"] = (
+                f"{cmd[0]} exited {proc.returncode}: " + proc.stderr.strip()[:1200]
+            )
             break
         if cmd[0] == "cuobjdump":
             (folder / "roles.sass").write_text(proc.stdout)
@@ -182,18 +214,53 @@ def compile_probe(
     }
 
 
+def private_cas_init(statements, role, operations):
+    """Recognize Clang's non-escaping, dead, private expected-value slot."""
+    if not any(".local" in st for st in statements):
+        return statements
+    if len(operations) != 1 or operations[0].op != "cas" or operations[0].expected != 0:
+        raise MappingError("unexpected local memory")
+    compact = [re.sub(r"\s", "", st) for st in statements]
+    depot = f"__local_depot{role}"
+    if (
+        compact[:3] != [f".local.align4.b8{depot}[4]", ".reg.b64%SP", ".reg.b64%SPL"]
+        or compact.count(f"mov.b64%SPL,{depot}") != 1
+    ):
+        raise MappingError("unrecognized CAS private slot")
+    base = compact.index(f"mov.b64%SPL,{depot}")
+    slots = [
+        (i, m[1])
+        for i, st in enumerate(compact)
+        if (m := re.fullmatch(r"add\.u64(%rd\d+),%SPL,0", st))
+    ]
+    if len(slots) != 1:
+        raise MappingError("CAS slot address")
+    i, reg = slots[0]
+    if (
+        i <= base
+        or compact[i + 1 : i + 2] != [f"st.local.b32[{reg}],0"]
+        or len(re.findall(re.escape(reg) + r"(?!\d)", ";".join(compact))) != 2
+    ):
+        raise MappingError("CAS slot escaped or changed")
+    return [st for j, st in enumerate(statements) if j not in (0, 1, 2, base, i, i + 1)]
+
+
 def parse_ptx(s: Spec, text: str) -> list[Event]:
     """Accept whole straight-line role modules. No implicit skip of statements."""
     source(s)
     text = re.sub(r"//[^\n]*", "", text).strip()
     header = re.match(
-        r"\.version\s+9\.3\s+\.target\s+sm_([0-9]+)\s+\.address_size\s+64\s+", text
+        r"\.version\s+9\.[23]\s+\.target\s+sm_([0-9]+)\s+\.address_size\s+64\s+", text
     )
     if not header or int(header[1]) < 70:
-        raise Unsupported("requires PTX ISA 9.3, SM 70 or later, 64-bit addresses")
+        raise Unsupported(
+            "requires PTX ISA 9.2 or 9.3, SM 70 or later, 64-bit addresses"
+        )
     text = text[header.end() :].strip()
     if s.shared:
-        decl = re.match(r"\.extern\s+\.shared\s+\.align\s+16\s+\.b8\s+words\[\];", text)
+        decl = re.match(
+            r"\.extern\s+\.shared\s+\.align\s+(?:4|16)\s+\.b8\s+words\[\];", text
+        )
         if not decl:
             raise MappingError("missing shared declaration")
         text = text[decl.end() :].strip()
@@ -217,12 +284,20 @@ def parse_ptx(s: Spec, text: str) -> list[Event]:
         params = [
             f"role{role}_param_{i}" for i in range(1 if s.shared else len(s.memory) + 1)
         ]
-        if re.sub(r"\s", "", args) != ",".join(".param.u64" + p for p in params):
+        # Clang emits generic pointer attributes. The caller must still
+        # provide distinct naturally aligned int32 objects.
+        param_text = re.sub(r"\s", "", args)
+        if param_text not in {
+            ",".join(prefix + p for p in params)
+            for prefix in (".param.u64", ".param.u64.ptr.align1")
+        }:
             raise MappingError("parameter layout")
         statements = [x.strip() for x in body.split(";")]
         if statements[-2:] != ["ret", ""]:
             raise Unsupported("unexpected control flow or missing return")
+        statements = private_cas_init(statements, role, t.operations)
         pointers = {}
+        raw_shared = {}
         shared_base = set()
         constants = {}
         loads = {}
@@ -235,16 +310,29 @@ def parse_ptx(s: Spec, text: str) -> list[Event]:
             op = parts[0] if parts else ""
             operands = re.sub(r"\s", "", parts[1]) if len(parts) > 1 else ""
             ptr = re.fullmatch(r"(%rd\d+),\[(\w+)\]", operands)
-            if op == "ld.param.u64" and ptr and ptr[2] in params:
+            if op in ("ld.param.u64", "ld.param.b64") and ptr and ptr[2] in params:
+                raw_shared.pop(ptr[1], None)
                 pointers[ptr[1]] = len(s.memory) if s.shared else params.index(ptr[2])
                 continue
             cvt = re.fullmatch(r"(%rd\d+),(%rd\d+)", operands)
             if op == "cvta.to.global.u64" and cvt and cvt[2] in pointers:
                 if s.shared and pointers[cvt[2]] != len(s.memory):
                     raise MappingError("shared converted to global")
+                raw_shared.pop(cvt[1], None)
                 pointers[cvt[1]] = pointers[cvt[2]]
                 continue
             if s.shared:
+                # Shared-space addresses remain unusable as generic pointers
+                # until converted. Track byte offset 16 as word identity 1.
+                wide = re.fullmatch(r"(%rd\d+),words", operands)
+                if op == "mov.b64" and wide:
+                    pointers.pop(wide[1], None)
+                    raw_shared[wide[1]] = 0
+                    continue
+                if op == "cvta.shared.u64" and cvt and cvt[2] in raw_shared:
+                    pointers[cvt[1]] = raw_shared[cvt[2]]
+                    raw_shared.pop(cvt[1], None)
+                    continue
                 sym = re.fullmatch(r"(%r\d+),words", operands)
                 if op == "mov.u32" and sym:
                     shared_base.add(sym[1])
@@ -253,14 +341,20 @@ def parse_ptx(s: Spec, text: str) -> list[Event]:
                     continue
                 base = re.fullmatch(r"(%rd\d+),(%r\d+)", operands)
                 if op == "cvta.shared.u64" and base and base[2] in shared_base:
+                    raw_shared.pop(base[1], None)
                     pointers[base[1]] = 0
                     continue
                 offset = re.fullmatch(r"(%rd\d+),(%rd\d+),16", operands)
                 if op == "add.s64" and offset and pointers.get(offset[2]) == 0:
+                    raw_shared.pop(offset[1], None)
                     pointers[offset[1]] = 1
                     continue
+                if op == "add.s64" and offset and raw_shared.get(offset[2]) == 0:
+                    pointers.pop(offset[1], None)
+                    raw_shared[offset[1]] = 1
+                    continue
             literal = re.fullmatch(r"(%r\d+),(-?\d+)", operands)
-            if op == "mov.u32" and literal:
+            if op in ("mov.u32", "mov.b32") and literal:
                 shared_base.discard(literal[1])
                 constants[literal[1]] = (int(literal[2]) + 2**31) % 2**32 - 2**31
                 loads.pop(literal[1], None)
@@ -281,7 +375,7 @@ def parse_ptx(s: Spec, text: str) -> list[Event]:
                 )
                 continue
             store = re.fullmatch(r"\[(%rd\d+)(?:\+(\d+))?\],(%r\d+)", operands)
-            if op == "st.global.u32" and store:
+            if op in ("st.global.u32", "st.global.b32") and store:
                 offset = int(store[2] or "0")
                 if (
                     pointers.get(store[1]) != len(s.memory)

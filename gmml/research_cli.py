@@ -6,11 +6,11 @@ from pathlib import Path
 
 import typer
 
-from .evaluation import DB, ROOT, evaluate, population, search
+from .evaluation import DB, ROOT, evaluate, matrix_rows, population, search
 from .generation import check_transforms
 from .investigate import minimize, mutation_suite, optimize, synthetic, triage
 from .probes import save
-from .refinement import PASS, VIOLATION, bundle, replay, verify
+from .refinement import PASS, bundle, replay, verify
 from .research_db import export, record
 from .spec import Spec, read
 
@@ -32,7 +32,15 @@ def study_failed(r):
             for v in compiled.get("rows", [])
         )
         or any(v["status"] != "pass" for v in compiled.get("metamorphic", []))
-        or any(v["status"] == VIOLATION for v in compiled.get("matrix", []))
+        or any(
+            v["status"] != PASS
+            and not (
+                v.get("compiler") == "clang++"
+                and v.get("reason") == "compiler unavailable"
+                and v["status"] == "compilation failure"
+            )
+            for v in compiled.get("matrix", [])
+        )
         or any(
             v["status"] != PASS or v.get("invalid") or v.get("unexpected")
             for v in r.get("generated", [])
@@ -71,23 +79,9 @@ def register(app):
 
     @app.command("differential")
     def differential(name: str, arch: str = "86"):
-        results = []
-        for compiler, opt in (("nvcc", 0), ("nvcc", 2), ("nvcc", 3), ("clang++", 3)):
-            r = verify(read(name), compiler=compiler, opt=opt, arch=arch)
-            record(DB, "compiler", f"{name}/{compiler}/{opt}/{arch}", r)
-            results.append(
-                {
-                    "compiler": compiler,
-                    "opt": opt,
-                    "status": r["status"],
-                    "states": sorted(r.get("target", {}).get("states", {})),
-                    "ptx": r.get("ptx_sha256"),
-                }
-            )
+        results = matrix_rows(read(name), DB, arch)
         show(results)
-        if any(r["status"] == VIOLATION for r in results) or not any(
-            r["status"] == PASS for r in results
-        ):
+        if any(row["status"] != PASS for row in results):
             raise typer.Exit(2)
 
     @app.command("verify")
