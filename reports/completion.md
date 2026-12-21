@@ -1,6 +1,6 @@
 # GPU Memory Model Lab 2.0 completion report
 
-**Verdict.** Working experimental platform and preliminary research artifact, ready for independent review. The single-writer abstraction and isolated role probes limit the claims. No external compiler or hardware defect was established. This repository is local and unpublished.
+**Verdict.** Working experimental platform and preliminary research artifact, ready for independent review. The bounded observation projection and isolated role probes limit the claims. No external compiler or hardware defect was established. This repository is local and unpublished.
 
 ## Scope and gates
 

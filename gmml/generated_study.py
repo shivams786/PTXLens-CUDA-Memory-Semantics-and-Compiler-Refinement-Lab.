@@ -7,6 +7,7 @@ from .probes import save
 from .refinement import PASS, bundle, verify
 from .runner import execute
 from .semantics import source
+from .versions import needs_versions
 
 
 def sample(count=8, seed=42):
@@ -15,6 +16,9 @@ def sample(count=8, seed=42):
         try:
             source(s)
         except ValueError:
+            continue
+        # Preserve the published single-writer cohort across model extensions.
+        if needs_versions(s):
             continue
         if sum(o.op == "store" for o in s.ops) < 2:
             continue

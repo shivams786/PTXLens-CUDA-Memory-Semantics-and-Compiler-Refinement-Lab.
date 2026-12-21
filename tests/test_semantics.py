@@ -46,7 +46,7 @@ def test_supported():
         }
         assert outcomes == permitted(enumerate_ptx(s)), name
         assert witnesses(s.model_dump_json(by_alias=True)) <= outcomes
-    assert len(accepted) == 40
+    assert len(accepted) == 46
 
 
 @pytest.mark.parametrize(
@@ -95,7 +95,7 @@ def test_scope():
     r = verify(read("MP_cross_release"), mutate_ptx(mp(), "narrow"))
     assert r["status"] == "unsupported target semantics"
     assert verify(read("MP_shared"), mp())["status"] == "unsupported source semantics"
-    assert verify(read("RMW_add"), mp())["status"] == "unsupported source semantics"
+    assert verify(read("RMW_add"), mp())["status"] == "incomplete operation mapping"
     assert "role0" in render(read("MP_ar"))
 
 

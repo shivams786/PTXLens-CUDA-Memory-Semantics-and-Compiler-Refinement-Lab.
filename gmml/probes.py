@@ -12,7 +12,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from .compiler import emit
-from .semantics import Event, Unsupported, compatible, source
+from .semantics import CompareEvent, Event, Unsupported, compatible, source
 from .spec import Spec
 
 
@@ -248,6 +248,52 @@ def parse_ptx(s: Spec, text: str) -> list[Event]:
                 if name in outputs or loads[store[3]] != name:
                     raise MappingError("lost or swapped observation")
                 outputs.add(name)
+                continue
+            atom = re.fullmatch(
+                r"atom\.(add|exch|cas)\.(relaxed|acquire|release|acq_rel)\.(cta|gpu|sys)(?:\.global)?\.(s32|u32|b32)",
+                op,
+            )
+            if atom:
+                arguments = re.fullmatch(
+                    r"(%r\d+),\[(%rd\d+)\],(%r\d+)(?:,(%r\d+))?", operands
+                )
+                kind = {"add": "fetch_add", "exch": "exchange", "cas": "cas"}[atom[1]]
+                if (
+                    not arguments
+                    or (kind == "cas") != bool(arguments[4])
+                    or (kind == "fetch_add") != (atom[4] in ("s32", "u32"))
+                ):
+                    raise MappingError("invalid atomic type or arity")
+                idx = pointers.get(arguments[2], len(s.memory))
+                if (
+                    idx >= len(s.memory)
+                    or arguments[3] not in constants
+                    or (arguments[4] and arguments[4] not in constants)
+                ):
+                    raise MappingError("unresolved atomic input")
+                addr = list(s.memory)[idx]
+                val = constants[arguments[4] or arguments[3]]
+                expected_value = constants[arguments[3]] if kind == "cas" else None
+                mapped = sum(e.kind != "fence" for e in role_events)
+                expected = [o for o in t.operations if o.address]
+                if mapped >= len(expected):
+                    raise MappingError("extra atomic operation")
+                o = expected[mapped]
+                if (o.op, o.address, o.value, o.expected) != (
+                    kind,
+                    addr,
+                    val,
+                    expected_value,
+                ):
+                    raise MappingError("atomic operand mismatch")
+                constants.pop(arguments[1], None)
+                loads[arguments[1]] = o.dest
+                fields = (role, kind, addr, atom[2], scopes[atom[3]], o.dest, val)
+                role_events.append(
+                    CompareEvent(*fields, expected_value)
+                    if kind == "cas"
+                    else Event(*fields)
+                )
                 continue
             mem = re.fullmatch(
                 r"(ld|st)\.(relaxed|acquire|release)\.(cta|gpu|sys)(?:\.global)?\.b32",

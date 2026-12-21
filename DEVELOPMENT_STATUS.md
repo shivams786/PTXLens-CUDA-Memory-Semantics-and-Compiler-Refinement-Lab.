@@ -226,3 +226,13 @@ Final generator settings produced 10,000 unique programs in 18.518 seconds inclu
 ## Final research verification
 
 Automatic approval review temporarily hit a session usage limit. The requested local commits resumed after availability returned. The first separate wheel environment failed because pip found source metadata through PYTHONPATH. The corrected check unsets that variable and forces installation. The isolated wheel loaded its 51 inputs and replayed 61 completed records after installing the solver. Strict Twine and MkDocs checks and 279 unpacked host tests passed at dac4aa6. A further review found the archive checker could accept changed summary labels or a duplicated cohort. Four tampering regressions and stronger binding checks landed in a010a28. A clean export passed all 289 tests and offline replay. Tectonic produced paper/main.pdf. See reports/completion.md for measured gates, reports/artifact-evaluation.md for exact reproduction and reports/limitations.md for open scope. The main branch was preserved and no repository was published.
+## Multi-writer and RMW extension in progress
+
+Inspected NVCC probe output for add, CAS and exchange. Added a separate symbolic event-order encoding for repeated stores and RMWs and extended PTX parsing. Differential, replay and hardware checks pending.
+### Differential validation
+
+46 NVCC O3 sm_86 probe checks completed, including CO_rw, CO_ww, RMW_add, RMW_compare, RMW_exchange and RMW_release_sequence. Source and parsed PTX matched Herd7 7.59 with the reviewed CAT and separate finite histories on all projected tuples. Weakening the release store admitted two extra tuples in both target Z3 and the separate Herd input. The first comparison helper attempted to compare tuples with strings. Normalized the Herd output before rerunning. All 26 new focused tests passed. GPU trials in progress.
+
+### GPU and integration checks
+
+The RTX 2050 completed 36 runs covering six cases, two backends and three placements. All 7,200,000 measured observations were valid and within the compared register sets. Of 288 batches, 96 had verified GPU reductions and 192 required exact host recounts. The full suite passed 315 tests before the archive consistency test was added. All 27 focused tests including that test passed. CTest passed 5/5. CUDA and PTX smoke checks passed under Compute Sanitizer and both Nsight Compute runs collected metrics. The original 61 completed bundles replayed. See reports/compiler-validation.md for exact commands and qualifications. Clean archive verification pending.

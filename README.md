@@ -4,6 +4,8 @@
 
 Read the [architecture](docs/research/architecture.md), [supported semantics](docs/research/semantics.md), [prior work](docs/research/related-work-matrix.md), [evaluation](reports/research-evaluation.md) and [preliminary manuscript](paper/main.tex). This is an engineering integration of existing methods. No genuine compiler defect or priority claim was established.
 
+The [multi-writer and RMW extension](reports/compiler-validation.md) brings bounded CUDA-to-PTX checks to 46 of 51 catalog cases. Run `PYTHONPATH=. python scripts/validate_versions.py --gpu` with the research environment, NVCC, Herd7 and a compatible GPU. Omit `--gpu` for compiler and model comparison only. The original paper and study data describe the earlier 40-case cohort.
+
 ## Research quick start
 
 Use Linux or WSL with Python 3.12 and venv support. Run these commands from the project root. The bootstrap installs the pinned solver and analysis tools into a dedicated environment.

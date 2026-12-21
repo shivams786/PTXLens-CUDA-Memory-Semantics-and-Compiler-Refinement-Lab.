@@ -1,4 +1,4 @@
-"""Finite single-writer event models. See docs/research/semantics.md."""
+"""Finite bounded event models. See docs/research/semantics.md."""
 
 import time
 from dataclasses import asdict, dataclass
@@ -18,6 +18,11 @@ class Event:
     value: int | None = None
 
 
+@dataclass(frozen=True)
+class CompareEvent(Event):
+    expected: int = 0
+
+
 class Unsupported(ValueError):
     pass
 
@@ -27,7 +32,6 @@ def source(s: Spec) -> list[Event]:
     s.supports("cuda")
     if s.shared or len(s.ops) > 10 or len(s.regs) > 6:
         raise Unsupported("requires global, <=10 operations and <=6 reads")
-    writes = set()
     events = []
     orders = {o.order for o in s.ops if o.address}
     if "seq_cst" in orders and any(o.order != "seq_cst" for o in s.ops):
@@ -35,19 +39,16 @@ def source(s: Spec) -> list[Event]:
     for t in s.threads:
         for o in t.operations:
             if (
-                o.op not in ("store", "load", "fence")
+                o.op not in ("store", "load", "fence", "fetch_add", "exchange", "cas")
                 or isinstance(o.value, str)
                 or o.scope == "thread"
             ):
                 raise Unsupported(
-                    "only constant stores, independent loads and fences at block/device/system scope"
+                    "requires constant operands and inclusive non-thread scopes"
                 )
-            if o.op == "store":
-                if o.address in writes or o.value == s.memory[o.address].initial:
-                    raise Unsupported("one distinguishable write per location")
-                writes.add(o.address)
+            args = (t.id, o.op, o.address, o.order, o.scope, o.dest, o.value)
             events.append(
-                Event(t.id, o.op, o.address, o.order, o.scope, o.dest, o.value)
+                CompareEvent(*args, o.expected) if o.op == "cas" else Event(*args)
             )
     return events
 
@@ -72,6 +73,10 @@ def solve(s: Spec, events: list[Event], model: str, timeout: int = 5000) -> dict
         raise Unsupported("event bound or scope")
     if not 1 <= timeout <= 120000:
         raise ValueError("timeout must be 1..120000 ms")
+    from .versions import enumerate_versions, needs_versions
+
+    if needs_versions(s):
+        return enumerate_versions(s, events, model, timeout)
     start = time.monotonic()
     solver = z.Solver()
     ids = range(len(events))

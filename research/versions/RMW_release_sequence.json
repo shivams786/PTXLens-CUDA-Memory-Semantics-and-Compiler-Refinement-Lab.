@@ -1,0 +1,1670 @@
+{
+  "schema": 2,
+  "spec": {
+    "version": 1,
+    "name": "RMW_release_sequence",
+    "description": "RMW release sequence",
+    "memory": {
+      "x": {
+        "type": "int32",
+        "initial": 0,
+        "address_space": "global"
+      },
+      "y": {
+        "type": "int32",
+        "initial": 0,
+        "address_space": "global"
+      }
+    },
+    "threads": [
+      {
+        "id": 0,
+        "operations": [
+          {
+            "op": "store",
+            "address": "x",
+            "register": null,
+            "value": 1,
+            "expected": null,
+            "order": "relaxed",
+            "scope": "device"
+          },
+          {
+            "op": "store",
+            "address": "y",
+            "register": null,
+            "value": 1,
+            "expected": null,
+            "order": "release",
+            "scope": "device"
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "operations": [
+          {
+            "op": "fetch_add",
+            "address": "y",
+            "register": "r0",
+            "value": 1,
+            "expected": null,
+            "order": "relaxed",
+            "scope": "device"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "operations": [
+          {
+            "op": "load",
+            "address": "y",
+            "register": "r1",
+            "value": null,
+            "expected": null,
+            "order": "acquire",
+            "scope": "device"
+          },
+          {
+            "op": "load",
+            "address": "x",
+            "register": "r2",
+            "value": null,
+            "expected": null,
+            "order": "relaxed",
+            "scope": "device"
+          }
+        ]
+      }
+    ],
+    "outcome_of_interest": {
+      "r0": 1,
+      "r1": 2,
+      "r2": 0
+    },
+    "experiment": {
+      "iterations": 100000,
+      "placement": "same_block",
+      "backend": "cuda",
+      "seed": 42
+    }
+  },
+  "projection": [
+    "r0",
+    "r1",
+    "r2"
+  ],
+  "synthetic": null,
+  "assumptions": [
+    "independent composable roles",
+    "per-location serialized int32 modifications and indivisible RMWs",
+    "disjoint aligned words",
+    "one device and inclusive scopes",
+    "no external writers",
+    "straight-line execution"
+  ],
+  "replay": "gmml reproduce <bundle.json>",
+  "source_code": "#include <cuda/atomic>\nextern \"C\" __global__ void role0(int*x0, int*x1, int*out){\ncuda::atomic_ref<int,cuda::thread_scope_device>(*x0).store(1,cuda::memory_order_relaxed);\ncuda::atomic_ref<int,cuda::thread_scope_device>(*x1).store(1,cuda::memory_order_release);\n}\nextern \"C\" __global__ void role1(int*x0, int*x1, int*out){\nint v0=cuda::atomic_ref<int,cuda::thread_scope_device>(*x1).fetch_add(1,cuda::memory_order_relaxed);\nout[0]=v0;\n}\nextern \"C\" __global__ void role2(int*x0, int*x1, int*out){\nint v1=cuda::atomic_ref<int,cuda::thread_scope_device>(*x1).load(cuda::memory_order_acquire);\nint v2=cuda::atomic_ref<int,cuda::thread_scope_device>(*x0).load(cuda::memory_order_relaxed);\nout[1]=v1;\nout[2]=v2;\n}\n",
+  "build": {
+    "compiler": "nvcc",
+    "version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Tue_Jun_09_02:43:40_PM_PDT_2026\nCuda compilation tools, release 13.3, V13.3.73\nBuild cuda_13.3.r13.3/compiler.38244171_0",
+    "commands": [
+      [
+        "nvcc",
+        "-std=c++20",
+        "-O3",
+        "-arch=sm_86",
+        "-Xptxas=-O3",
+        "-ptx",
+        "roles.cu",
+        "-o",
+        "roles.ptx"
+      ],
+      [
+        "ptxas",
+        "-arch=sm_86",
+        "-O3",
+        "roles.ptx",
+        "-o",
+        "roles.cubin"
+      ],
+      [
+        "cuobjdump",
+        "--dump-sass",
+        "roles.cubin"
+      ]
+    ],
+    "tools": {
+      "nvcc": "0d3511aa5fe86ae6565618aeebbdd2a7e4fe8affa1980787071199e1cdae07dc",
+      "ptxas": "afd8d1e1fa6e310f7faee44f6621e4c1315fb7fd6da7d4d87414358e12a651dc",
+      "cuobjdump": "2498659e83ab63ffd63b560caf3078e2c8d2839aa331780d2861cdf485070485"
+    },
+    "key": "81500cde7cf2096295452b69ddfa663e111693fa208076f4acca2334f4903cb2",
+    "arch": "86",
+    "opt": 3,
+    "logs": [
+      {
+        "exit": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      {
+        "exit": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      {
+        "exit": 0,
+        "stderr": "",
+        "stdout": ""
+      }
+    ],
+    "status": "compiled",
+    "hashes": {
+      "roles.cu": "8290c19dd3bb4ce5439dbc9481870dbebdef070703e810057b63769d1d009446",
+      "roles.ptx": "9112ce498ff5f66277576c8e42b076c82b107223973e9022a3bd32abc9d63ceb",
+      "roles.cubin": "37389814dd5dc7b23186aa93e9f6d7c881c10be01290d6a1e16ab37be826f34a",
+      "roles.sass": "6d5d6f0c7e832ca9e761ff6acd2116a0cedeca43d48c1b6fcde5144bf87b2eee"
+    },
+    "seconds": 2.1375224229999983,
+    "cached": true
+  },
+  "ptx": "//\n// Generated by NVIDIA NVVM Compiler\n//\n// Compiler Build ID: CL-38244171\n// Cuda compilation tools, release 13.3, V13.3.73\n// Based on NVVM 7.0.1\n//\n\n.version 9.3\n.target sm_86\n.address_size 64\n\n\t// .globl\trole0\n\n.visible .entry role0(\n\t.param .u64 role0_param_0,\n\t.param .u64 role0_param_1,\n\t.param .u64 role0_param_2\n)\n{\n\t.reg .b32 \t%r<3>;\n\t.reg .b64 \t%rd<3>;\n\n\n\tld.param.u64 \t%rd1, [role0_param_0];\n\tld.param.u64 \t%rd2, [role0_param_1];\n\tmov.u32 \t%r2, 1;\n\t// begin inline asm\n\tst.relaxed.gpu.b32 [%rd1],%r2;\n\t// end inline asm\n\t// begin inline asm\n\tst.release.gpu.b32 [%rd2],%r2;\n\t// end inline asm\n\tret;\n\n}\n\t// .globl\trole1\n.visible .entry role1(\n\t.param .u64 role1_param_0,\n\t.param .u64 role1_param_1,\n\t.param .u64 role1_param_2\n)\n{\n\t.reg .b32 \t%r<3>;\n\t.reg .b64 \t%rd<4>;\n\n\n\tld.param.u64 \t%rd1, [role1_param_1];\n\tld.param.u64 \t%rd2, [role1_param_2];\n\tcvta.to.global.u64 \t%rd3, %rd2;\n\tmov.u32 \t%r2, 1;\n\t// begin inline asm\n\tatom.add.relaxed.gpu.s32 %r1,[%rd1],%r2;\n\t// end inline asm\n\tst.global.u32 \t[%rd3], %r1;\n\tret;\n\n}\n\t// .globl\trole2\n.visible .entry role2(\n\t.param .u64 role2_param_0,\n\t.param .u64 role2_param_1,\n\t.param .u64 role2_param_2\n)\n{\n\t.reg .b32 \t%r<3>;\n\t.reg .b64 \t%rd<5>;\n\n\n\tld.param.u64 \t%rd2, [role2_param_0];\n\tld.param.u64 \t%rd1, [role2_param_1];\n\tld.param.u64 \t%rd3, [role2_param_2];\n\tcvta.to.global.u64 \t%rd4, %rd3;\n\t// begin inline asm\n\tld.acquire.gpu.b32 %r1,[%rd1];\n\t// end inline asm\n\t// begin inline asm\n\tld.relaxed.gpu.b32 %r2,[%rd2];\n\t// end inline asm\n\tst.global.u32 \t[%rd4+4], %r1;\n\tst.global.u32 \t[%rd4+8], %r2;\n\tret;\n\n}\n\n",
+  "ptx_sha256": "9112ce498ff5f66277576c8e42b076c82b107223973e9022a3bd32abc9d63ceb",
+  "source": {
+    "model": "cuda",
+    "version": "versioned-2",
+    "events": [
+      {
+        "role": 0,
+        "kind": "store",
+        "address": "x",
+        "order": "relaxed",
+        "scope": "device",
+        "register": null,
+        "value": 1
+      },
+      {
+        "role": 0,
+        "kind": "store",
+        "address": "y",
+        "order": "release",
+        "scope": "device",
+        "register": null,
+        "value": 1
+      },
+      {
+        "role": 1,
+        "kind": "fetch_add",
+        "address": "y",
+        "order": "relaxed",
+        "scope": "device",
+        "register": "r0",
+        "value": 1
+      },
+      {
+        "role": 2,
+        "kind": "load",
+        "address": "y",
+        "order": "acquire",
+        "scope": "device",
+        "register": "r1",
+        "value": null
+      },
+      {
+        "role": 2,
+        "kind": "load",
+        "address": "x",
+        "order": "relaxed",
+        "scope": "device",
+        "register": "r2",
+        "value": null
+      }
+    ],
+    "solver": "4.13.4",
+    "smt2": "(declare-fun position_4 () Int)\n(declare-fun position_0 () Int)\n(declare-fun value_4 () (_ BitVec 32))\n(declare-fun position_3 () Int)\n(declare-fun position_2 () Int)\n(declare-fun position_1 () Int)\n(declare-fun value_2 () (_ BitVec 32))\n(declare-fun value_3 () (_ BitVec 32))\n(assert (distinct position_0 position_4))\n(assert (>= position_0 0))\n(assert (< position_0 2))\n(assert (>= position_4 0))\n(assert (< position_4 2))\n(assert (let ((a!1 (not (or (and true (< position_0 position_4))))))\n  (=> a!1 (= value_4 #x00000000))))\n(assert (=> (and true (< position_0 position_4)) (= #x00000001 value_4)))\n(assert (distinct position_1 position_2 position_3))\n(assert (>= position_1 0))\n(assert (< position_1 3))\n(assert (>= position_2 0))\n(assert (< position_2 3))\n(assert (let ((a!1 (not (or (and true (< position_1 position_2))))))\n  (=> a!1 (= value_2 #x00000000))))\n(assert (=> (and true (< position_1 position_2)) (= #x00000001 value_2)))\n(assert (>= position_3 0))\n(assert (< position_3 3))\n(assert (let ((a!1 (not (or (and true (< position_1 position_3))\n                    (and true (< position_2 position_3))))))\n  (=> a!1 (= value_3 #x00000000))))\n(assert (let ((a!1 (and true\n                (< position_1 position_3)\n                (=> (and true (< position_2 position_3))\n                    (< position_2 position_1)))))\n  (=> a!1 (= #x00000001 value_3))))\n(assert (let ((a!1 (and true\n                (< position_2 position_3)\n                (=> (and true (< position_1 position_3))\n                    (< position_1 position_2)))))\n  (=> a!1 (= value_3 (bvadd value_2 #x00000001)))))\n(assert (not (and (< position_0 position_4) (or true false) false)))\n(assert (let ((a!1 (and (and true (< position_1 position_3))\n                (=> (and true (< position_2 position_3))\n                    (< position_2 position_1))))\n      (a!2 (and true\n                (< position_1 position_2)\n                (and true (< position_2 position_3))\n                (=> (and true (< position_1 position_3))\n                    (< position_1 position_2)))))\n(let ((a!3 (and (or false (and true (or false a!1 a!2))) true)))\n  (not (and (< position_4 position_0) (or false true) (or false a!3))))))\n(assert (not (and (< position_1 position_2) (or true true) false)))\n(assert (let ((a!1 (and (< position_1 position_3)\n                (or true\n                    false\n                    (and true\n                         (< position_1 position_2)\n                         (< position_2 position_3)))\n                false)))\n  (not a!1)))\n(assert (not (and (< position_2 position_1) (or true true) false)))\n(assert (let ((a!1 (and (< position_2 position_3)\n                (or true\n                    false\n                    (and true\n                         (< position_2 position_1)\n                         (< position_1 position_3)))\n                false)))\n  (not a!1)))\n(assert (let ((a!1 (and (and true (< position_1 position_3))\n                (=> (and true (< position_2 position_3))\n                    (< position_2 position_1))))\n      (a!2 (and true\n                (< position_1 position_2)\n                (and true (< position_2 position_3))\n                (=> (and true (< position_1 position_3))\n                    (< position_1 position_2)))))\n(let ((a!3 (and (< position_3 position_1)\n                (or false\n                    true\n                    (and true\n                         (< position_3 position_2)\n                         (< position_2 position_1)))\n                (or false a!1 a!2))))\n  (not a!3))))\n(assert (let ((a!1 (and (< position_3 position_2)\n                (or false\n                    true\n                    (and true\n                         (< position_3 position_1)\n                         (< position_1 position_2)))\n                false)))\n  (not a!1)))\n\n(check-sat)\n",
+    "states": {
+      "1,0,0": {
+        "positions": {
+          "0": 1,
+          "1": 1,
+          "2": 2,
+          "3": 0,
+          "4": 0
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            "init:x",
+            4
+          ],
+          [
+            "init:y",
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "fr": [
+          [
+            4,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "sw": [],
+        "hb": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 2
+        },
+        "dependencies": []
+      },
+      "0,0,0": {
+        "positions": {
+          "0": 1,
+          "1": 2,
+          "2": 1,
+          "3": 0,
+          "4": 0
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            "init:x",
+            4
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            "init:y",
+            3
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "fr": [
+          [
+            4,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "sw": [],
+        "hb": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "dependencies": []
+      },
+      "0,1,0": {
+        "positions": {
+          "0": 1,
+          "1": 2,
+          "2": 0,
+          "3": 1,
+          "4": 0
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            "init:x",
+            4
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "fr": [
+          [
+            4,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "sw": [],
+        "hb": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "dependencies": []
+      },
+      "0,1,1": {
+        "positions": {
+          "0": 0,
+          "1": 1,
+          "2": 0,
+          "3": 2,
+          "4": 1
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            "init:y",
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "fr": [
+          [
+            2,
+            1
+          ]
+        ],
+        "sw": [
+          [
+            1,
+            3
+          ]
+        ],
+        "hb": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "dependencies": []
+      },
+      "1,2,1": {
+        "positions": {
+          "0": 0,
+          "1": 0,
+          "2": 1,
+          "3": 2,
+          "4": 1
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "fr": [],
+        "sw": [
+          [
+            1,
+            3
+          ]
+        ],
+        "hb": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 2
+        },
+        "dependencies": []
+      },
+      "1,1,1": {
+        "positions": {
+          "0": 0,
+          "1": 0,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "fr": [
+          [
+            3,
+            2
+          ]
+        ],
+        "sw": [
+          [
+            1,
+            3
+          ]
+        ],
+        "hb": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 2
+        },
+        "dependencies": []
+      },
+      "1,0,1": {
+        "positions": {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 0,
+          "4": 1
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            "init:y",
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "fr": [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "sw": [],
+        "hb": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 2
+        },
+        "dependencies": []
+      },
+      "0,0,1": {
+        "positions": {
+          "0": 0,
+          "1": 2,
+          "2": 1,
+          "3": 0,
+          "4": 1
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            "init:y",
+            2
+          ],
+          [
+            "init:y",
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "fr": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "sw": [],
+        "hb": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "dependencies": []
+      }
+    },
+    "terminal": "unsat after blocking every projected tuple",
+    "seconds": 0.019777429000001234
+  },
+  "target": {
+    "model": "ptx",
+    "version": "versioned-2",
+    "events": [
+      {
+        "role": 0,
+        "kind": "store",
+        "address": "x",
+        "order": "relaxed",
+        "scope": "device",
+        "register": null,
+        "value": 1
+      },
+      {
+        "role": 0,
+        "kind": "store",
+        "address": "y",
+        "order": "release",
+        "scope": "device",
+        "register": null,
+        "value": 1
+      },
+      {
+        "role": 1,
+        "kind": "fetch_add",
+        "address": "y",
+        "order": "relaxed",
+        "scope": "device",
+        "register": "r0",
+        "value": 1
+      },
+      {
+        "role": 2,
+        "kind": "load",
+        "address": "y",
+        "order": "acquire",
+        "scope": "device",
+        "register": "r1",
+        "value": null
+      },
+      {
+        "role": 2,
+        "kind": "load",
+        "address": "x",
+        "order": "relaxed",
+        "scope": "device",
+        "register": "r2",
+        "value": null
+      }
+    ],
+    "solver": "4.13.4",
+    "smt2": "(declare-fun position_4 () Int)\n(declare-fun position_0 () Int)\n(declare-fun value_4 () (_ BitVec 32))\n(declare-fun position_3 () Int)\n(declare-fun position_2 () Int)\n(declare-fun position_1 () Int)\n(declare-fun value_2 () (_ BitVec 32))\n(declare-fun value_3 () (_ BitVec 32))\n(assert (distinct position_0 position_4))\n(assert (>= position_0 0))\n(assert (< position_0 2))\n(assert (>= position_4 0))\n(assert (< position_4 2))\n(assert (let ((a!1 (not (or (and true (< position_0 position_4))))))\n  (=> a!1 (= value_4 #x00000000))))\n(assert (=> (and true (< position_0 position_4)) (= #x00000001 value_4)))\n(assert (distinct position_1 position_2 position_3))\n(assert (>= position_1 0))\n(assert (< position_1 3))\n(assert (>= position_2 0))\n(assert (< position_2 3))\n(assert (let ((a!1 (not (or (and true (< position_1 position_2))))))\n  (=> a!1 (= value_2 #x00000000))))\n(assert (=> (and true (< position_1 position_2)) (= #x00000001 value_2)))\n(assert (>= position_3 0))\n(assert (< position_3 3))\n(assert (let ((a!1 (not (or (and true (< position_1 position_3))\n                    (and true (< position_2 position_3))))))\n  (=> a!1 (= value_3 #x00000000))))\n(assert (let ((a!1 (and true\n                (< position_1 position_3)\n                (=> (and true (< position_2 position_3))\n                    (< position_2 position_1)))))\n  (=> a!1 (= #x00000001 value_3))))\n(assert (let ((a!1 (and true\n                (< position_2 position_3)\n                (=> (and true (< position_1 position_3))\n                    (< position_1 position_2)))))\n  (=> a!1 (= value_3 (bvadd value_2 #x00000001)))))\n(assert (not (and (< position_0 position_4) (or true false) false)))\n(assert (let ((a!1 (and (and true (< position_1 position_3))\n                (=> (and true (< position_2 position_3))\n                    (< position_2 position_1))))\n      (a!2 (and true\n                (< position_1 position_2)\n                (and true (< position_2 position_3))\n                (=> (and true (< position_1 position_3))\n                    (< position_1 position_2)))))\n(let ((a!3 (and (or false (and true (or false a!1 a!2))) true)))\n  (not (and (< position_4 position_0) (or false true) (or false a!3))))))\n(assert (not (and (< position_4 position_0)\n          (or false true)\n          true\n          (< position_0 position_4)\n          false)))\n(assert (not (and (< position_1 position_2) (or true true) false)))\n(assert (let ((a!1 (and (< position_1 position_2)\n                (or true true)\n                true\n                (< position_2 position_3)\n                (=> (and true (< position_1 position_3))\n                    (< position_1 position_2))\n                false)))\n  (not a!1)))\n(assert (let ((a!1 (and (< position_1 position_3)\n                (or true\n                    false\n                    (and true\n                         (< position_1 position_2)\n                         (< position_2 position_3)))\n                false)))\n  (not a!1)))\n(assert (not (and (< position_2 position_1) (or true true) false)))\n(assert (not (and (< position_2 position_1)\n          (or true true)\n          true\n          (< position_1 position_2)\n          false)))\n(assert (let ((a!1 (and (and true (< position_1 position_3))\n                (=> (and true (< position_2 position_3))\n                    (< position_2 position_1))))\n      (a!2 (and true\n                (< position_1 position_2)\n                (and true (< position_2 position_3))\n                (=> (and true (< position_1 position_3))\n                    (< position_1 position_2)))))\n  (not (and (< position_2 position_1) (or true true) (or a!1 a!2) false))))\n(assert (let ((a!1 (and (< position_2 position_3)\n                (or true\n                    false\n                    (and true\n                         (< position_2 position_1)\n                         (< position_1 position_3)))\n                false)))\n  (not a!1)))\n(assert (let ((a!1 (and (and true (< position_1 position_3))\n                (=> (and true (< position_2 position_3))\n                    (< position_2 position_1))))\n      (a!2 (and true\n                (< position_1 position_2)\n                (and true (< position_2 position_3))\n                (=> (and true (< position_1 position_3))\n                    (< position_1 position_2)))))\n(let ((a!3 (and (< position_3 position_1)\n                (or false\n                    true\n                    (and true\n                         (< position_3 position_2)\n                         (< position_2 position_1)))\n                (or false a!1 a!2))))\n  (not a!3))))\n(assert (let ((a!1 (and (< position_3 position_1)\n                (or false\n                    true\n                    (and true\n                         (< position_3 position_2)\n                         (< position_2 position_1)))\n                true\n                (< position_1 position_2)\n                false)))\n  (not a!1)))\n(assert (let ((a!1 (and (and true (< position_1 position_3))\n                (=> (and true (< position_2 position_3))\n                    (< position_2 position_1))))\n      (a!2 (and true\n                (< position_1 position_2)\n                (and true (< position_2 position_3))\n                (=> (and true (< position_1 position_3))\n                    (< position_1 position_2)))))\n(let ((a!3 (and (< position_3 position_1)\n                (or false\n                    true\n                    (and true\n                         (< position_3 position_2)\n                         (< position_2 position_1)))\n                (or a!1 a!2)\n                false)))\n  (not a!3))))\n(assert (let ((a!1 (and (< position_3 position_2)\n                (or false\n                    true\n                    (and true\n                         (< position_3 position_1)\n                         (< position_1 position_2)))\n                false)))\n  (not a!1)))\n(assert (let ((a!1 (and (< position_3 position_2)\n                (or false\n                    true\n                    (and true\n                         (< position_3 position_1)\n                         (< position_1 position_2)))\n                true\n                (< position_2 position_3)\n                (=> (and true (< position_1 position_3))\n                    (< position_1 position_2))\n                false)))\n  (not a!1)))\n\n(check-sat)\n",
+    "states": {
+      "1,0,0": {
+        "positions": {
+          "0": 1,
+          "1": 1,
+          "2": 2,
+          "3": 0,
+          "4": 0
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            "init:x",
+            4
+          ],
+          [
+            "init:y",
+            3
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "fr": [
+          [
+            4,
+            0
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "sw": [],
+        "base": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 2
+        },
+        "dependencies": []
+      },
+      "0,0,0": {
+        "positions": {
+          "0": 1,
+          "1": 2,
+          "2": 1,
+          "3": 0,
+          "4": 0
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            "init:x",
+            4
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            "init:y",
+            3
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "fr": [
+          [
+            4,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "sw": [],
+        "base": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "dependencies": []
+      },
+      "0,1,0": {
+        "positions": {
+          "0": 1,
+          "1": 2,
+          "2": 0,
+          "3": 1,
+          "4": 0
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            "init:x",
+            4
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "fr": [
+          [
+            4,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "sw": [],
+        "base": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "dependencies": []
+      },
+      "0,1,1": {
+        "positions": {
+          "0": 0,
+          "1": 2,
+          "2": 0,
+          "3": 1,
+          "4": 1
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            "init:y",
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "fr": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "sw": [],
+        "base": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "dependencies": []
+      },
+      "1,2,1": {
+        "positions": {
+          "0": 0,
+          "1": 0,
+          "2": 1,
+          "3": 2,
+          "4": 1
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "fr": [],
+        "sw": [
+          [
+            1,
+            3
+          ]
+        ],
+        "base": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 2
+        },
+        "dependencies": []
+      },
+      "1,1,1": {
+        "positions": {
+          "0": 0,
+          "1": 0,
+          "2": 2,
+          "3": 1,
+          "4": 1
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "fr": [
+          [
+            3,
+            2
+          ]
+        ],
+        "sw": [
+          [
+            1,
+            3
+          ]
+        ],
+        "base": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 2
+        },
+        "dependencies": []
+      },
+      "1,0,1": {
+        "positions": {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 0,
+          "4": 1
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            "init:y",
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "fr": [
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "sw": [],
+        "base": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 2
+        },
+        "dependencies": []
+      },
+      "0,0,1": {
+        "positions": {
+          "0": 0,
+          "1": 2,
+          "2": 1,
+          "3": 0,
+          "4": 1
+        },
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "rf": [
+          [
+            "init:y",
+            2
+          ],
+          [
+            "init:y",
+            3
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            1
+          ],
+          [
+            "init:y",
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "fr": [
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "sw": [],
+        "base": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "sc": [],
+        "writes": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "dependencies": []
+      }
+    },
+    "terminal": "unsat after blocking every projected tuple",
+    "seconds": 0.018539216999997166
+  },
+  "status": "refinement established within the supported bounded model",
+  "extra": []
+}

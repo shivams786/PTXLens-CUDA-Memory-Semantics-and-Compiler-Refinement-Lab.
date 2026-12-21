@@ -7,6 +7,7 @@ from pathlib import Path
 from .probes import MappingError, compile_probe, digest, parse_ptx, render, save
 from .semantics import Unsupported, dot, solve, source
 from .spec import Spec
+from .versions import VERSION, needs_versions, replay_versions
 
 PASS = "refinement established within the supported bounded model"
 VIOLATION = "candidate refinement violation"
@@ -31,6 +32,11 @@ def verify(s: Spec, ptx=None, *, timeout=5000, synthetic=None, **config):
     stage = "unsupported source semantics"
     try:
         original = source(s)
+        if needs_versions(s):
+            result["assumptions"][1] = (
+                "per-location serialized int32 modifications and indivisible RMWs"
+            )
+            result["schema"] = 2
         result["source_code"] = render(s)
         if ptx is None:
             build = compile_probe(s, **config)
@@ -58,6 +64,16 @@ def verify(s: Spec, ptx=None, *, timeout=5000, synthetic=None, **config):
     return result
 
 
+def observation_constraint(s, side, i, value):
+    import z3 as z
+
+    if side["version"] == VERSION:
+        return z.BitVec(f"value_{i}", 32) == value
+    return z.Bool(f"written_{i}") == (
+        value != s.memory[side["events"][i]["address"]].initial
+    )
+
+
 def exclusion(s, a, outcome, timeout):
     import z3 as z
 
@@ -67,8 +83,7 @@ def exclusion(s, a, outcome, timeout):
     for name, value in zip(s.regs, map(int, outcome.split(",")), strict=True):
         i = next(i for i, e in enumerate(a["events"]) if e["register"] == name)
         solver.assert_and_track(
-            z.Bool(f"written_{i}")
-            == (value != s.memory[a["events"][i]["address"]].initial),
+            observation_constraint(s, a, i, value),
             f"obs_{i}",
         )
     if solver.check() != z.unsat:
@@ -134,6 +149,10 @@ def replay(path: Path):
         solver.from_string(new["smt2"])
         if set(saved["states"]) != set(new["states"]):
             raise ValueError("state-set disagreement")
+        if new["version"] == VERSION:
+            events = source(s) if side == "source" else parse_ptx(s, data["ptx"])
+            replay_versions(s, events, new["model"], saved["states"])
+            continue
         for state, graph in saved["states"].items():
             conditions = []
             for reg, v in zip(s.regs, map(int, state.split(",")), strict=True):
@@ -176,8 +195,7 @@ def replay(path: Path):
         for i, e in enumerate(fresh["source"]["events"]):
             if e["register"] and f"obs_{i}" in core:
                 check.add(
-                    z.Bool(f"written_{i}")
-                    == (values[e["register"]] != s.memory[e["address"]].initial)
+                    observation_constraint(s, fresh["source"], i, values[e["register"]])
                 )
         if data["exclusion"]["result"] != "unsat" or check.check() != z.unsat:
             raise ValueError("invalid exclusion core")
