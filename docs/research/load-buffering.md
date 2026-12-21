@@ -28,6 +28,47 @@ Herd7 7.59 ran a separately authored C litmus for each row below with four CAT f
 
 The local CAT checks acyclicity of data dependencies combined with reads-from. The installed rc11.cat instead includes all sequenced-before edges in its no-thin-air cycle check. It therefore rejects the cycle containing B's independent program-order edge. A separate interleaving enumerator reproduced the SC sets. For two copies, c11_orig.cat printed an unresolved equal-register symbol S8 alongside 00. The archive retains that raw output and records no concrete state set for this cell. The local CAT outside the reviewed catalog is diagnostic only.
 
+## Resolving the disagreement for the exact input
+
+Use A for the load of x, B for the store of its value to y, C for the load of y, and D for the constant store of 1 to x. In the target execution, D supplies A and B supplies C. The only direct data dependency is A → B. The chain D → A → B → C is grounded in a literal. The additional sequencing edge C → D closes a cycle only when the model includes that edge in its cycle check.
+
+### CUDA C++20
+
+The [CUDA 13.3 memory model](https://docs.nvidia.com/cuda/archive/13.3.0/cuda-programming-guide/05-appendices/cuda-cpp-memory-model.html) extends the ISO model with scopes. The probe uses aligned, initialized, disjoint int32 objects, only device-scoped atomic_ref accesses during the test, and two threads on one device in a common synchronization domain. There are no other conflicting accesses. The relaxed reads establish no synchronizes-with edges. Within the four operations the happens-before edges are A → B and C → D.
+
+Under [N4861 intro.races](https://timsong-cpp.github.io/cppwp/n4861/intro.races), initialization precedes D in x's modification order and B in y's. Neither A nor C happens before the write it reads in the proposed execution. No intervening same-location modification forces a different value. The [C++20 ordering recommendation](https://timsong-cpp.github.io/cppwp/n4861/atomics.order) discourages self-justifying value computations. D needs no value from C, so 1 is independently supplied. The source rules checked here admit 11. They do not require a compiler to realize it. Original C11 CAT agreement is corroboration only.
+
+### Emitted PTX 9.3
+
+A fresh NVCC 13.3.73 C++20 O3 compilation for sm_86 matched the archived probe hashes. Both roles use ld.relaxed.gpu.b32 followed by st.relaxed.gpu.b32, consistent with the [CUDA atomic ABI](https://docs.nvidia.com/cuda/archive/13.3.0/ptx-writers-guide-to-interoperability/atomic-abi.html). The first store uses the loaded register. The second uses a register set to 1. All accesses use the same proxy and inclusive scopes. There are no fences or acquire/release patterns.
+
+The [PTX causality and coherence rules, §§8.9–8.10](https://docs.nvidia.com/cuda/archive/13.3.0/parallel-thread-execution/index.html#memory-consistency-model) permit the local orders D before A on x and B before C on y. Base causality consists of A → B and C → D. Prefixing a base edge with an observation adds D → B and B → D. These last edges connect writes to **different** words. Neither reverses communication on the same word. The combined causality relation is not transitively closed. Imposing a global acyclicity check on it would introduce an extra restriction.
+
+The independent checker enumerates the following choices without invoking Z3 or Herd. Each model has four candidates and three register tuples because the initial y value and a copy of zero can look identical.
+
+|Source of A|Source of C|Local order on x|Local order on y|Tuple|
+|---|---|---|---|---|
+|Initial x|Initial y|A before D|C before B|00|
+|Initial x|B|A before D|B before C|00|
+|D|Initial y|D before A|C before B|10|
+|D|B|D before A|B before C|11|
+
+The pair 01 has no source for the 1 in y. Under SC only CDAB puts D before A. It yields 10. The other five interleavings yield 00. Schedule counts carry no probability interpretation.
+
+### Reciprocal Herd7 experiments
+
+[RC11, Lahav et al., §2.3](https://plv.mpi-sws.org/scfix/paper.pdf) deliberately strengthens the cycle check. In Herd7 7.59 the installed RC11 rule checks sequenced-before plus reads-from, while the local CAT uses data plus reads-from. To isolate the rule, the audit kept each litmus fixed, skipped only RC11's named no-thin-air check in a diagnostic invocation and separately replaced data with program order in a temporary copy of the local CAT. The installed and repository models are unchanged.
+
+|Input|Baseline RC11|RC11 check skipped|Baseline local CAT|Stricter local copy|
+|---|---|---|---|---|
+|One copy|00, 10|00, 10, 11|00, 10, 11|00, 10|
+|Two constants|00, 01, 10|00, 01, 10, 11|00, 01, 10, 11|00, 01, 10|
+|Writer first|00, 10, 11|00, 10, 11|00, 10, 11|00, 10, 11|
+
+These are sensitivity checks, not alternative specifications. The stricter rule explains the difference on the tested inputs. No equivalence of the models outside these inputs is implied. The symbolic two-copy control is kept outside the diagnostic matrix.
+
+Run `PYTHONPATH=. python scripts/audit_lb.py` for the cold compilation, live Herd comparisons and independent derivations. Run `PYTHONPATH=. python scripts/audit_lb.py --replay` for offline validation using the pinned research solver. The artifact includes research/lb/disagreement.json and the matching probe in research/remaining/LB_dependency.json. External CAT hashes cover the top-level files. Reproduction also depends on the installed Herd libraries.
+
 ## GPU experiment
 
 The final campaign used CUDA 13.3.73 at O3, SM 86, driver 610.78, CUDA atomic_ref and explicit inline PTX. Each variant ran on both backends in two placements with two timing settings, giving eight measured trials per row. Each trial used 262,144 fresh pairs in eight batches of 32,768. Each backend and variant placement had a separate uncounted warmup. All 448 measured batches agreed between device aggregation and raw host recount. There were no invalid rows or fallback batches. The earlier pilot is excluded.

@@ -294,3 +294,11 @@ Six fresh diagnostic comparisons matched. RC11 with its named no-thin-air check 
 ### LB regression checks
 
 The first SC multiplicity assertion incorrectly expected a 3/3 split. Explicitly listed all six schedules and corrected the test. Only CDAB puts D before A, so five produce 00 and one produces 10. The allowed sets were unchanged. All 11 focused tests passed on rerun, including live perturbations and evidence tampering. Across 323 PTX candidate tuples the current default oracle returned 239 allowed, 53 forbidden and 31 unknown. Every definite decision agreed with the finite PTX enumerator. This run includes earlier oracle improvements beyond the original catalog report.
+
+### Model disagreement verification complete at f800655
+
+For the exact relaxed device-scoped LB_dependency, the CUDA C++20 and PTX 9.3 checks admit (1,1) and exclude (0,1). The RC11 rule checks the entire sequenced-before relation together with reads-from. Its extra edge closes the cycle that is absent from the value-dependency graph. Neither the model disagreement nor the absence of a hardware hit establishes an implementation defect. This pass replayed the archived timing study and ran new GPU integration and sanitizer tests. It did not repeat the full timing campaign.
+
+A clean Git export passed 368 pytest tests and 5/5 CTest checks. The unpacked source passed 354 host tests with 14 GPU tests deselected. Wheel installation, strict Twine and MkDocs checks, 61 original evidence replays, Ruff lint and format, clang-format and pip check passed. Fresh catalog verification matched all 51 PTX hashes and 255 case/tuple combinations. All nine NVCC matrix checks, 15 metamorphic checks and 16 expected mutation classifications matched. Three Clang CUDA requests reported compiler unavailable. Eight targeted Compute Sanitizer checks passed. The standard CUDA and PTX smoke sanitizer and Nsight checks also succeeded. The earlier shared-memory Racecheck diagnostic is outside this investigation.
+
+Run PYTHONPATH=. python scripts/audit_lb.py for fresh compilation and Herd7 checks or PYTHONPATH=. python scripts/audit_lb.py --replay for offline validation. See docs/research/load-buffering.md and research/lb/disagreement.json for derivations, controls and limitations. No remote or publication action was taken.

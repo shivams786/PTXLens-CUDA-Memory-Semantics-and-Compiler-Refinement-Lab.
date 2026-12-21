@@ -1,6 +1,6 @@
 # PTX catalog validation
 
-Herd7 7.59 and a separate finite enumerator agreed on the complete register sets for all **51 catalog tests**. Of 323 candidate case/tuple combinations, 255 had witnesses and 68 were excluded. The candidate domains include impossible return values to exercise atomicity and coherence checks. Among the 51 targets, 18 had witnesses and 33 were excluded. The default oracle made 265 definite decisions and agreed on all of them. Its 58 unknowns remain separate.
+Herd7 7.59 and a separate finite enumerator agreed on the complete register sets for all **51 catalog tests**. Of 323 candidate case/tuple combinations, 255 had witnesses and 68 were excluded. The candidate domains include impossible return values to exercise atomicity and coherence checks. Among the 51 targets, 18 had witnesses and 33 were excluded. The original oracle made 265 definite decisions with 58 unknowns. After subsequent updates including the [LB review](research/load-buffering.md), the current PTX oracle classified 239 as allowed and 53 as forbidden. These 292 definite decisions agreed with the separate enumerator. The remaining 31 are unknown.
 
 ## What the model checks
 
