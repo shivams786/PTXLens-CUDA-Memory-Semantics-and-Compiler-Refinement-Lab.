@@ -276,3 +276,9 @@ Herd7 7.59 ran four separately written tests under four models. The catalog CAT 
 ### LB integration checks
 
 All 13 focused tests passed including fresh CUDA and PTX builds and non-warp-sized tails. The nonlinear address kernel retained 32 dependent IMAD operations in SASS for both placements and backends. Each of the four combinations passed memcheck and initcheck on 4,099 instances with three verified batches. CTest passed 5/5. Standard sanitizer and Nsight Compute smoke checks passed. All 448 measured batches matched host recounts with no fallback. Full clean export and catalog checks pending.
+
+### LB study verification complete at cf288c1
+
+Clean export results were 357 pytest passes, 5/5 CTest passes, strict MkDocs and Twine checks, installed wheel checks, 61 original evidence replays and 343 unpacked host passes with 14 GPU tests deselected. Live validation reproduced 51 PTX hashes and all 255 catalog case/tuple combinations. Nine NVCC matrix checks, 15 metamorphic comparisons and all 16 expected mutation classifications passed. Three optional Clang CUDA attempts reported compiler unavailable. Ruff, clang-format, pip check and offline LB replay succeeded.
+
+See docs/research/load-buffering.md for trial and model tables. Run PYTHONPATH=. python scripts/lb_study.py --replay research/lb for offline replay or PYTHONPATH=. python scripts/lb_study.py --gpu for fresh Herd and GPU trials. The RTX 2050 disassembly retained B's load before its store. Delaying the load address also reduced the observed frequency of (1,0), consistent with holding up B's store. Issue and visibility order were not directly measured. No hardware impossibility or general PTX proof follows. Historical studies, warmups and the pilot are excluded from these measured counts. No push or publication.

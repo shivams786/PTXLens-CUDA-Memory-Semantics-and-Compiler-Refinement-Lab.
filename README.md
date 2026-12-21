@@ -6,6 +6,8 @@ Read the [architecture](docs/research/architecture.md), [supported semantics](do
 
 The [catalog validation](reports/compiler-validation.md) covers **49 direct CUDA-to-PTX checks and two CUDA counterpart checks** for PTX-only operations. Run `PYTHONPATH=. python scripts/validate_versions.py` with the research environment, NVCC and Herd7. Add `--gpu` for the six multi-writer and RMW measurements. Then run `PYTHONPATH=. python scripts/validate_remaining.py` for the final five GPU cases. The original paper and study data describe the earlier 40-case cohort.
 
+The [dependent load-buffering study](docs/research/load-buffering.md) compares model predictions with 8,388,608 target instances and separate controls. [Herd7 results](research/lb/models.json) and [trial histograms](research/lb/trials.json) support offline replay.
+
 ## Research quick start
 
 Use Linux or WSL with Python 3.12 and venv support. Run these commands from the project root. The bootstrap installs the pinned solver and analysis tools into a dedicated environment.

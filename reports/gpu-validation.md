@@ -1,6 +1,10 @@
 # GPU validation for the semantic engine
 
-The new campaign used the same RTX 2050, Ubuntu WSL2, driver 610.78 and NVCC 13.3.73. Three disjoint measured sets contribute **5,600,000 valid CUDA observations**, excluding pilots, diagnostics, warmups, earlier audit data and reduction trials. The selected generated cohort changed after fixing a load reservation in generation. Only the final eight cases are counted.
+The [LB_dependency study](../docs/research/load-buffering.md) observed zero (1,1) in 8,388,608 target instances on the RTX 2050. The deliberately reordered control produced 9,046 hits. The results are separate from the historical measurements below. See [measured histograms](../research/lb/trials.json) and [model comparison](../research/lb/models.json).
+
+## Original semantic engine campaign
+
+The original campaign used the same RTX 2050, Ubuntu WSL2, driver 610.78 and NVCC 13.3.73. Three disjoint measured sets contribute **5,600,000 valid CUDA observations**, excluding pilots, diagnostics, warmups, earlier audit data and reduction trials. The selected generated cohort changed after fixing a load reservation in generation. Only the final eight cases are counted.
 
 |Set|Instances|Finding|
 |---|---:|---|

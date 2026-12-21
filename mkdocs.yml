@@ -15,6 +15,7 @@ nav:
       - Semantics and mapping: research/semantics.md
       - Generation: research/generation.md
       - Hardware: research/hardware.md
+      - Dependent load buffering: research/load-buffering.md
       - Literature: research/literature-review.md
       - Comparison: research/related-work-matrix.md
       - Hypotheses: research/novelty-hypotheses.md
