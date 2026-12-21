@@ -46,7 +46,7 @@ def test_supported():
         }
         assert outcomes == permitted(enumerate_ptx(s)), name
         assert witnesses(s.model_dump_json(by_alias=True)) <= outcomes
-    assert len(accepted) == 46
+    assert len(accepted) == 51
 
 
 @pytest.mark.parametrize(
@@ -94,7 +94,7 @@ def test_closed(old, new):
 def test_scope():
     r = verify(read("MP_cross_release"), mutate_ptx(mp(), "narrow"))
     assert r["status"] == "unsupported target semantics"
-    assert verify(read("MP_shared"), mp())["status"] == "unsupported source semantics"
+    assert verify(read("MP_shared"), mp())["status"] == "incomplete operation mapping"
     assert verify(read("RMW_add"), mp())["status"] == "incomplete operation mapping"
     assert "role0" in render(read("MP_ar"))
 
@@ -170,7 +170,13 @@ def test_research_cli(tmp_path, monkeypatch):
         result = runner.invoke(app, args)
         assert result.exit_code == 0, result.exception
         assert json.loads(result.stdout)
-    assert runner.invoke(app, ["verify", "MP_shared"]).exit_code == 2
+    import yaml
+
+    changed = read("MP_shared")
+    changed.memory["x"].initial = 2
+    path = tmp_path / "unreviewed.yaml"
+    path.write_text(yaml.safe_dump(changed.model_dump(by_alias=True)))
+    assert runner.invoke(app, ["verify", str(path)]).exit_code == 2
 
 
 def test_formal_reducer(tmp_path, monkeypatch):

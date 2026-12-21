@@ -8,6 +8,7 @@ from gmml.pairs import check_pair, herd_states, translate
 from gmml.probes import save
 from gmml.refinement import PASS, VIOLATION, bundle, mutate_ptx, replay, verify
 from gmml.runner import execute, key
+from gmml.semantics import SPECIAL
 from gmml.spec import ROOT, Spec, catalog, read
 
 NEW = (
@@ -18,7 +19,6 @@ NEW = (
     "RMW_exchange",
     "RMW_release_sequence",
 )
-SKIP = {"CO_thread", "LB_dependency", "MP_shared", "RMW_red", "SB_membar"}
 
 
 def require(ok, context):
@@ -28,10 +28,16 @@ def require(ok, context):
 
 def compare(out):
     rows = {}
-    for name in (*NEW, *sorted(set(catalog()) - set(NEW) - SKIP)):
+    for name in (*SPECIAL, *NEW, *sorted(set(catalog()) - set(NEW) - set(SPECIAL))):
         s = read(name)
         r = verify(s)
-        print(name, r["status"], r.get("reason", ""), flush=True)
+        print(
+            name,
+            SPECIAL.get(name, "direct"),
+            r["status"],
+            r.get("reason", ""),
+            flush=True,
+        )
         require(r["status"] == PASS, name)
         folder = out / name
         bundle(folder, r)

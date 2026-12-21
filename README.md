@@ -4,7 +4,7 @@
 
 Read the [architecture](docs/research/architecture.md), [supported semantics](docs/research/semantics.md), [prior work](docs/research/related-work-matrix.md), [evaluation](reports/research-evaluation.md) and [preliminary manuscript](paper/main.tex). This is an engineering integration of existing methods. No genuine compiler defect or priority claim was established.
 
-The [multi-writer and RMW extension](reports/compiler-validation.md) brings bounded CUDA-to-PTX checks to 46 of 51 catalog cases. Run `PYTHONPATH=. python scripts/validate_versions.py --gpu` with the research environment, NVCC, Herd7 and a compatible GPU. Omit `--gpu` for compiler and model comparison only. The original paper and study data describe the earlier 40-case cohort.
+The [catalog validation](reports/compiler-validation.md) covers **49 direct CUDA-to-PTX checks and two CUDA counterpart checks** for PTX-only operations. Run `PYTHONPATH=. python scripts/validate_versions.py` with the research environment, NVCC and Herd7. Add `--gpu` for the six multi-writer and RMW measurements. Then run `PYTHONPATH=. python scripts/validate_remaining.py` for the final five GPU cases. The original paper and study data describe the earlier 40-case cohort.
 
 ## Research quick start
 

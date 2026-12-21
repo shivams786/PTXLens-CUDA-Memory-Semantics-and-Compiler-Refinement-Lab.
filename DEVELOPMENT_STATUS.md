@@ -244,3 +244,13 @@ A clean Git export passed 316 pytest tests with no skips, compiled both GPU smok
 Repeated the live comparison with PYTHONPATH=. python scripts/validate_versions.py --out build/live-final. All 46 cases reproduced the archived state sets, schema, spec, PTX and litmus hashes with 243 case/tuple combinations. The synthetic release weakening admitted 1,1,0 and 1,2,0. Append --gpu to rerun the concurrent measurement campaign. The six new positive bundles, negative control, Herd output and portable trial histograms are under research/versions. The original study remains separate.
 
 The current bound is ten source operations, six returned values and twenty target events. CO_thread, LB_dependency, MP_shared, RMW_red and SB_membar remain unsupported by refinement. Failed CAS version identity is an assumption and the local Herd CAT only checks reviewed projections. Inspection found a predicated aggregate add sequence in probe SASS. No PTX-to-SASS equivalence or hardware proof is claimed. No push or publication.
+
+## Remaining five configurations under investigation
+
+Diagnostic NVCC 13.3 probes emitted CTA-scoped relaxed operations for the isolated thread, a direct register copy for LB and generic addresses converted from dynamic shared memory for MP. The two PTX-only catalog operations require explicit CUDA counterparts. Discarded fetch-add emitted atom.add and a CUDA SC device fence emitted fence.sc.gpu. Preserve the exact PTX catalog and the earlier 46-case snapshot. No new validation claimed yet.
+
+### Five-case implementation and measurements
+
+Implemented three direct CUDA checks and two explicitly labeled CUDA counterparts, all restricted to the reviewed specification digests. NVCC, PTX extraction, replay, local CAT/Herd7 and separate finite histories agreed on all 255 projected case/tuple combinations across 51 inputs. The 53 focused tests passed. Negative controls weakened shared publication and removed SC fences.
+
+Measured 24 runs on the RTX 2050, with 4,800,000 valid instances and 192 exact GPU/host batch comparisons. Twelve new case/tuple combinations were modeled and eleven observed. LB_dependency (1,1) remained unobserved. Original inline red and membar.gl instructions were present in the measured PTX build. The CUDA reduction harness additionally recorded the old value and checked it was zero before projection. Raw Herd outputs and trial counts are retained under research/remaining. Full verification in progress.

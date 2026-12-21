@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 
 from .probes import MappingError, compile_probe, digest, parse_ptx, render, save
-from .semantics import Unsupported, dot, solve, source
+from .semantics import Unsupported, dot, solve, source, special
 from .spec import Spec
 from .versions import VERSION, needs_versions, replay_versions
 
@@ -37,6 +37,11 @@ def verify(s: Spec, ptx=None, *, timeout=5000, synthetic=None, **config):
                 "per-location serialized int32 modifications and indivisible RMWs"
             )
             result["schema"] = 2
+        if note := special(s):
+            result["schema"] = 3
+            result["assumptions"].append(note)
+            if s.shared:
+                result["assumptions"][1] = "one 32-bit writer per shared location"
         result["source_code"] = render(s)
         if ptx is None:
             build = compile_probe(s, **config)

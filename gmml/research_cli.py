@@ -110,6 +110,7 @@ def register(app):
             {
                 "status": r["status"],
                 "reason": r.get("reason"),
+                "mapping": r["assumptions"][-1] if r["schema"] == 3 else "direct",
                 "extra": r.get("extra"),
                 "folder": str(folder),
             }

@@ -1,0 +1,726 @@
+{
+  "cases": {
+    "CO_thread": {
+      "spec_sha256": "46fc3b0ebfcf2c8d8d113b74b18b88cb8c5c3979cd4c3630397badba80c8f506",
+      "litmus_sha256": "2e81e47a7fa04f83cc937cd6147a59386e8f08aee1a997f00590b3c44e2662bd",
+      "raw": "Test CO_thread Allowed\nStates 1\n0:r0=1;\nNo\nWitnesses\nPositive: 0 Negative: 1\nCondition exists (0:r0=0)\nObservation CO_thread Never 0 1\nTime CO_thread 0.00\nHash=2eab5bc6e39737832ad7eaf013738147\n\n",
+      "states": [
+        "1"
+      ],
+      "ptx_sha256": "06e8593b4196160759c2ccf1ecbf027caf70f7043ca8c6af3640c7cf83146bd6",
+      "schema": 3
+    },
+    "LB_dependency": {
+      "spec_sha256": "f8a50ec4c33eb19f59ce3c886e62c1eb05a2eea8a316324a62d1b5901951f0ca",
+      "litmus_sha256": "a7873c248307e30730285ae26058ab337990479db56ffb5ca9a647c36008a315",
+      "raw": "Test LB_dependency Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation LB_dependency Sometimes 1 3\nTime LB_dependency 0.01\nHash=acf0db6f14b5abbb19c50960f74e8bb9\n\n",
+      "states": [
+        "0,0",
+        "1,0",
+        "1,1"
+      ],
+      "ptx_sha256": "8d8b56f61a6f51d9e1005fdb67897bfb0dd454e4d5650bb260d26d26d624720e",
+      "schema": 3
+    },
+    "MP_shared": {
+      "spec_sha256": "46158b9a25d94801ba8c5ec19280ac133ff19c496474b9ee997e1a2669dc7a05",
+      "litmus_sha256": "e2f4a7ca8bd67274c5512038d54166ed79893013ddcf5d9e44bd56e635beaa9e",
+      "raw": "Test MP_shared Allowed\nStates 3\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=1;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation MP_shared Never 0 3\nTime MP_shared 0.00\nHash=6c30dba5f6624f9ccc8c123ee5c69dbe\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,1"
+      ],
+      "ptx_sha256": "ea0bd277f40d4e9cc28959b96d2da9d6fbf08c43a36c36be6d6c9e54dbdd7d6e",
+      "schema": 3
+    },
+    "RMW_red": {
+      "spec_sha256": "541a8010bffcd05d6eed30822cd80d664f3802d7a62d03b0fea089f8abd84f9c",
+      "litmus_sha256": "bb6c3b5bbc7218cb37379f232651fa4061e01d6807a492c678d047faa085d968",
+      "raw": "Test RMW_red Allowed\nStates 2\n1:r0=0;\n1:r0=1;\nOk\nWitnesses\nPositive: 1 Negative: 1\nCondition exists (1:r0=1)\nObservation RMW_red Sometimes 1 1\nTime RMW_red 0.00\nHash=80c8cca0a13db8e007391d4e0d8a0d0b\n\n",
+      "states": [
+        "0",
+        "1"
+      ],
+      "ptx_sha256": "d68cb9eb480c2ff60f04473a6efec770cf899907f36e52e87a9c93ada3224920",
+      "schema": 3
+    },
+    "SB_membar": {
+      "spec_sha256": "a1c9d8259a50313936eb85a1036256099b9d77c8d7a08af1c5878a5dec127e6b",
+      "litmus_sha256": "c74d3dc31995586da5eb28f0dbccf62c543783b3e8e421c523c2f69c8b5b0701",
+      "raw": "Test SB_membar Allowed\nStates 3\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nNo\nWitnesses\nPositive: 0 Negative: 4\nCondition exists (0:r0=0 /\\ 1:r1=0)\nObservation SB_membar Never 0 4\nTime SB_membar 0.00\nHash=035a7951fee175d7a8cae6b39082f4ec\n\n",
+      "states": [
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "ptx_sha256": "c72d452c985b100bdd1e005787968445bf0868921b0f6cb13443ad24ffec4a35",
+      "schema": 3
+    },
+    "CO_ww": {
+      "spec_sha256": "28b5d42d8ba0e97755cfa19063b908c12f59a06ea3f3f4857d7f02a2b378d264",
+      "litmus_sha256": "422fe85f1004b573899d173d1846049367f50cd4e7a01e1f1cd601176635da3e",
+      "raw": "Test CO_ww Allowed\nStates 6\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=0; 1:r1=2;\n1:r0=1; 1:r1=1;\n1:r0=1; 1:r1=2;\n1:r0=2; 1:r1=2;\nNo\nWitnesses\nPositive: 0 Negative: 6\nCondition exists (1:r0=2 /\\ 1:r1=1)\nObservation CO_ww Never 0 6\nTime CO_ww 0.01\nHash=212223579569e2a514aed96c55c7afad\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "0,2",
+        "1,1",
+        "1,2",
+        "2,2"
+      ],
+      "ptx_sha256": "b94fcf0bcde2ad1f245d46927c59437680ae778266bc587e8c25f8b47b1d2289",
+      "schema": 2
+    },
+    "CO_rw": {
+      "spec_sha256": "0a814f2e63a3655e78210dd6fbe815def9fd72b6398b0906b38006e503a5885f",
+      "litmus_sha256": "0383e8977001884dcdfe46782e0eec1dfeb83b662b1fe8f7279dbe9545385091",
+      "raw": "Test CO_rw Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=2; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 4\nCondition exists (0:r0=2 /\\ 1:r1=1)\nObservation CO_rw Never 0 4\nTime CO_rw 0.01\nHash=9c467b7f5e12578e9319adea0234cc19\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "2,0"
+      ],
+      "ptx_sha256": "2016489f0560f0028661b88dfc55bf57b88e6c15dcd8030ecbcb73b49b3d30e1",
+      "schema": 2
+    },
+    "RMW_add": {
+      "spec_sha256": "4a5745705d6b210f8ad1793ac7ca99d010edbf5f0877830c7cf40a842f569b7e",
+      "litmus_sha256": "7529e3a13473f1087340fd932769d85e5bbec700ed63330526b6a17363d3612e",
+      "raw": "Test RMW_add Allowed\nStates 2\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 2\nCondition exists (0:r0=0 /\\ 1:r1=0)\nObservation RMW_add Never 0 2\nTime RMW_add 0.01\nHash=1b72cdf6cf67bcf4e60c46d897a39483\n\n",
+      "states": [
+        "0,1",
+        "1,0"
+      ],
+      "ptx_sha256": "8e9c1df759c27a43240cd29ff15a4da3b8fdc8124ae08c103697996901127f98",
+      "schema": 2
+    },
+    "RMW_compare": {
+      "spec_sha256": "d1a1fdcfa793ad6c1d685055f97e6fc66a490cc06a0113220927952e9a9543d4",
+      "litmus_sha256": "5a2b65922cdc99370f81d37ca1a177605e49f27e34c4fb1d3407e98c81f2d8bc",
+      "raw": "Test RMW_compare Allowed\nStates 2\n0:r0=0; 1:r1=1;\n0:r0=2; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 2\nCondition exists (0:r0=0 /\\ 1:r1=0)\nObservation RMW_compare Never 0 2\nTime RMW_compare 0.01\nHash=68a977832d256b80ec15fd51fbfc3504\n\n",
+      "states": [
+        "0,1",
+        "2,0"
+      ],
+      "ptx_sha256": "6e5140d430a30a321c88d9644462aa5d3b14ed9075c15b7defcf32f7598edda0",
+      "schema": 2
+    },
+    "RMW_exchange": {
+      "spec_sha256": "6cb929bb4dcfc3fdabbda60dae380e70d8f761e5750fd6b1b8bcce7907f076e1",
+      "litmus_sha256": "f7f253a812c972c4892f59077d0d1d6683f96d9fc99d43167f26d8bca18209c1",
+      "raw": "Test RMW_exchange Allowed\nStates 2\n0:r0=0; 1:r1=1;\n0:r0=2; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 2\nCondition exists (0:r0=0 /\\ 1:r1=0)\nObservation RMW_exchange Never 0 2\nTime RMW_exchange 0.00\nHash=c8719ce20b6794bba98bb56dc75972c7\n\n",
+      "states": [
+        "0,1",
+        "2,0"
+      ],
+      "ptx_sha256": "65fca008b2059ca42b73c0aaee03c79ac3a4b7bcc4c4537911a09aeec1b6d8fb",
+      "schema": 2
+    },
+    "RMW_release_sequence": {
+      "spec_sha256": "d7b3484bbf481808dd60f1eee3c7f871fa54854ab47096f561a1ccb199e526e1",
+      "litmus_sha256": "b0b9afaef3126d32e7a35d3926c07e8219d274deb5f96208bf69e143f5745d1d",
+      "raw": "Test RMW_release_sequence Allowed\nStates 8\n1:r0=0; 2:r1=0; 2:r2=0;\n1:r0=0; 2:r1=0; 2:r2=1;\n1:r0=0; 2:r1=1; 2:r2=0;\n1:r0=0; 2:r1=1; 2:r2=1;\n1:r0=1; 2:r1=0; 2:r2=0;\n1:r0=1; 2:r1=0; 2:r2=1;\n1:r0=1; 2:r1=1; 2:r2=1;\n1:r0=1; 2:r1=2; 2:r2=1;\nNo\nWitnesses\nPositive: 0 Negative: 9\nCondition exists (1:r0=1 /\\ 2:r1=2 /\\ 2:r2=0)\nObservation RMW_release_sequence Never 0 9\nTime RMW_release_sequence 0.02\nHash=78333678221cf72e26c4b53b1a0dd941\n\n",
+      "states": [
+        "0,0,0",
+        "0,0,1",
+        "0,1,0",
+        "0,1,1",
+        "1,0,0",
+        "1,0,1",
+        "1,1,1",
+        "1,2,1"
+      ],
+      "ptx_sha256": "9112ce498ff5f66277576c8e42b076c82b107223973e9022a3bd32abc9d63ceb",
+      "schema": 2,
+      "weakened_extra": [
+        "1,1,0",
+        "1,2,0"
+      ],
+      "weakened_raw": "Test RMW_release_sequence Allowed\nStates 10\n1:r0=0; 2:r1=0; 2:r2=0;\n1:r0=0; 2:r1=0; 2:r2=1;\n1:r0=0; 2:r1=1; 2:r2=0;\n1:r0=0; 2:r1=1; 2:r2=1;\n1:r0=1; 2:r1=0; 2:r2=0;\n1:r0=1; 2:r1=0; 2:r2=1;\n1:r0=1; 2:r1=1; 2:r2=0;\n1:r0=1; 2:r1=1; 2:r2=1;\n1:r0=1; 2:r1=2; 2:r2=0;\n1:r0=1; 2:r1=2; 2:r2=1;\nOk\nWitnesses\nPositive: 1 Negative: 11\nCondition exists (1:r0=1 /\\ 2:r1=2 /\\ 2:r2=0)\nObservation RMW_release_sequence Sometimes 1 11\nTime RMW_release_sequence 0.01\nHash=2dde6bac6ebb4a9eca6a46e2b3744173\n\n"
+    },
+    "CO_rr": {
+      "spec_sha256": "47b9ab599919e397ae0ffc579e38ec4b558722fefda51f859291f937a25dceec",
+      "litmus_sha256": "981095894d5ba5a15ac84c289b359cb7bafce708c5f7e39425bde6d294d3dec8",
+      "raw": "Test CO_rr Allowed\nStates 3\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=1;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation CO_rr Never 0 3\nTime CO_rr 0.00\nHash=b20bc67549c8c51a31fe5dc0aabf2a69\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,1"
+      ],
+      "ptx_sha256": "84cb72f28ec6d6edc57c6b1c7bf323d839951eec3af1ec7b843b0d2d1e3e314e",
+      "schema": 1
+    },
+    "IRIW_ar": {
+      "spec_sha256": "92277034e28e66db93d24339c77916d2245615ba050c196de3aad3dbc6a8f2e7",
+      "litmus_sha256": "b05e9a8734b1890f1732af96a46399f5335d21e384d0f192fdab8d7131900886",
+      "raw": "Test IRIW_ar Allowed\nStates 16\n2:r0=0; 2:r1=0; 3:r2=0; 3:r3=0;\n2:r0=0; 2:r1=0; 3:r2=0; 3:r3=1;\n2:r0=0; 2:r1=0; 3:r2=1; 3:r3=0;\n2:r0=0; 2:r1=0; 3:r2=1; 3:r3=1;\n2:r0=0; 2:r1=1; 3:r2=0; 3:r3=0;\n2:r0=0; 2:r1=1; 3:r2=0; 3:r3=1;\n2:r0=0; 2:r1=1; 3:r2=1; 3:r3=0;\n2:r0=0; 2:r1=1; 3:r2=1; 3:r3=1;\n2:r0=1; 2:r1=0; 3:r2=0; 3:r3=0;\n2:r0=1; 2:r1=0; 3:r2=0; 3:r3=1;\n2:r0=1; 2:r1=0; 3:r2=1; 3:r3=0;\n2:r0=1; 2:r1=0; 3:r2=1; 3:r3=1;\n2:r0=1; 2:r1=1; 3:r2=0; 3:r3=0;\n2:r0=1; 2:r1=1; 3:r2=0; 3:r3=1;\n2:r0=1; 2:r1=1; 3:r2=1; 3:r3=0;\n2:r0=1; 2:r1=1; 3:r2=1; 3:r3=1;\nOk\nWitnesses\nPositive: 1 Negative: 15\nCondition exists (2:r0=1 /\\ 2:r1=0 /\\ 3:r2=1 /\\ 3:r3=0)\nObservation IRIW_ar Sometimes 1 15\nTime IRIW_ar 0.01\nHash=3dfa66e6c4786bb3c5f649842d2ce31c\n\n",
+      "states": [
+        "0,0,0,0",
+        "0,0,0,1",
+        "0,0,1,0",
+        "0,0,1,1",
+        "0,1,0,0",
+        "0,1,0,1",
+        "0,1,1,0",
+        "0,1,1,1",
+        "1,0,0,0",
+        "1,0,0,1",
+        "1,0,1,0",
+        "1,0,1,1",
+        "1,1,0,0",
+        "1,1,0,1",
+        "1,1,1,0",
+        "1,1,1,1"
+      ],
+      "ptx_sha256": "36cff76bcbfe4dca0fa41f10cc644e3c0a717c9d2575abf3f181c4e444463d39",
+      "schema": 1
+    },
+    "IRIW_fences": {
+      "spec_sha256": "22726620986028a43ea1eb730b3cd2ea7f37029f7dfdc7e01e988e5db508c3e0",
+      "litmus_sha256": "3144d3bdc92917699ae3f54715a55aebf770749f5047a8939ed8fb62a4cc5f65",
+      "raw": "Test IRIW_fences Allowed\nStates 15\n2:r0=0; 2:r1=0; 3:r2=0; 3:r3=0;\n2:r0=0; 2:r1=0; 3:r2=0; 3:r3=1;\n2:r0=0; 2:r1=0; 3:r2=1; 3:r3=0;\n2:r0=0; 2:r1=0; 3:r2=1; 3:r3=1;\n2:r0=0; 2:r1=1; 3:r2=0; 3:r3=0;\n2:r0=0; 2:r1=1; 3:r2=0; 3:r3=1;\n2:r0=0; 2:r1=1; 3:r2=1; 3:r3=0;\n2:r0=0; 2:r1=1; 3:r2=1; 3:r3=1;\n2:r0=1; 2:r1=0; 3:r2=0; 3:r3=0;\n2:r0=1; 2:r1=0; 3:r2=0; 3:r3=1;\n2:r0=1; 2:r1=0; 3:r2=1; 3:r3=1;\n2:r0=1; 2:r1=1; 3:r2=0; 3:r3=0;\n2:r0=1; 2:r1=1; 3:r2=0; 3:r3=1;\n2:r0=1; 2:r1=1; 3:r2=1; 3:r3=0;\n2:r0=1; 2:r1=1; 3:r2=1; 3:r3=1;\nNo\nWitnesses\nPositive: 0 Negative: 24\nCondition exists (2:r0=1 /\\ 2:r1=0 /\\ 3:r2=1 /\\ 3:r3=0)\nObservation IRIW_fences Never 0 24\nTime IRIW_fences 0.01\nHash=61621df4e1fa4474f0b5794fb9b4e3f4\n\n",
+      "states": [
+        "0,0,0,0",
+        "0,0,0,1",
+        "0,0,1,0",
+        "0,0,1,1",
+        "0,1,0,0",
+        "0,1,0,1",
+        "0,1,1,0",
+        "0,1,1,1",
+        "1,0,0,0",
+        "1,0,0,1",
+        "1,0,1,1",
+        "1,1,0,0",
+        "1,1,0,1",
+        "1,1,1,0",
+        "1,1,1,1"
+      ],
+      "ptx_sha256": "d96679b433c28c5304933601f749688768833bb0b2deaee89feb0612de32526d",
+      "schema": 1
+    },
+    "IRIW_relaxed": {
+      "spec_sha256": "3894e7da888170a304d2d2701b1f8ca766fb81f628f735968df4e5dc05420a62",
+      "litmus_sha256": "2d0cc4b8d43a8a0b64bd911205b323643fca95f58c9899bacc1edaf49f33be1b",
+      "raw": "Test IRIW_relaxed Allowed\nStates 16\n2:r0=0; 2:r1=0; 3:r2=0; 3:r3=0;\n2:r0=0; 2:r1=0; 3:r2=0; 3:r3=1;\n2:r0=0; 2:r1=0; 3:r2=1; 3:r3=0;\n2:r0=0; 2:r1=0; 3:r2=1; 3:r3=1;\n2:r0=0; 2:r1=1; 3:r2=0; 3:r3=0;\n2:r0=0; 2:r1=1; 3:r2=0; 3:r3=1;\n2:r0=0; 2:r1=1; 3:r2=1; 3:r3=0;\n2:r0=0; 2:r1=1; 3:r2=1; 3:r3=1;\n2:r0=1; 2:r1=0; 3:r2=0; 3:r3=0;\n2:r0=1; 2:r1=0; 3:r2=0; 3:r3=1;\n2:r0=1; 2:r1=0; 3:r2=1; 3:r3=0;\n2:r0=1; 2:r1=0; 3:r2=1; 3:r3=1;\n2:r0=1; 2:r1=1; 3:r2=0; 3:r3=0;\n2:r0=1; 2:r1=1; 3:r2=0; 3:r3=1;\n2:r0=1; 2:r1=1; 3:r2=1; 3:r3=0;\n2:r0=1; 2:r1=1; 3:r2=1; 3:r3=1;\nOk\nWitnesses\nPositive: 1 Negative: 15\nCondition exists (2:r0=1 /\\ 2:r1=0 /\\ 3:r2=1 /\\ 3:r3=0)\nObservation IRIW_relaxed Sometimes 1 15\nTime IRIW_relaxed 0.01\nHash=2c0ed199d3a6b55369fbd1cf01f1250d\n\n",
+      "states": [
+        "0,0,0,0",
+        "0,0,0,1",
+        "0,0,1,0",
+        "0,0,1,1",
+        "0,1,0,0",
+        "0,1,0,1",
+        "0,1,1,0",
+        "0,1,1,1",
+        "1,0,0,0",
+        "1,0,0,1",
+        "1,0,1,0",
+        "1,0,1,1",
+        "1,1,0,0",
+        "1,1,0,1",
+        "1,1,1,0",
+        "1,1,1,1"
+      ],
+      "ptx_sha256": "4df0038ed2dfebc22c6aa02091f3d820b30b159a3b2e24c9cac9635682384a2d",
+      "schema": 1
+    },
+    "IRIW_seq_cst": {
+      "spec_sha256": "f94e1d66d5e0ed897a4ecd4b9b685e570ae0286a69cf54cac61f1ebd13361611",
+      "litmus_sha256": "6b6986c9cbe99052e23ff002c6b37cce723d576448d74f6a51c55c76124dc275",
+      "raw": "Test IRIW_seq_cst Allowed\nStates 15\n2:r0=0; 2:r1=0; 3:r2=0; 3:r3=0;\n2:r0=0; 2:r1=0; 3:r2=0; 3:r3=1;\n2:r0=0; 2:r1=0; 3:r2=1; 3:r3=0;\n2:r0=0; 2:r1=0; 3:r2=1; 3:r3=1;\n2:r0=0; 2:r1=1; 3:r2=0; 3:r3=0;\n2:r0=0; 2:r1=1; 3:r2=0; 3:r3=1;\n2:r0=0; 2:r1=1; 3:r2=1; 3:r3=0;\n2:r0=0; 2:r1=1; 3:r2=1; 3:r3=1;\n2:r0=1; 2:r1=0; 3:r2=0; 3:r3=0;\n2:r0=1; 2:r1=0; 3:r2=0; 3:r3=1;\n2:r0=1; 2:r1=0; 3:r2=1; 3:r3=1;\n2:r0=1; 2:r1=1; 3:r2=0; 3:r3=0;\n2:r0=1; 2:r1=1; 3:r2=0; 3:r3=1;\n2:r0=1; 2:r1=1; 3:r2=1; 3:r3=0;\n2:r0=1; 2:r1=1; 3:r2=1; 3:r3=1;\nNo\nWitnesses\nPositive: 0 Negative: 1648\nCondition exists (2:r0=1 /\\ 2:r1=0 /\\ 3:r2=1 /\\ 3:r3=0)\nObservation IRIW_seq_cst Never 0 1648\nTime IRIW_seq_cst 0.07\nHash=b885d767e10c0154665ba6cf68d6210b\n\n",
+      "states": [
+        "0,0,0,0",
+        "0,0,0,1",
+        "0,0,1,0",
+        "0,0,1,1",
+        "0,1,0,0",
+        "0,1,0,1",
+        "0,1,1,0",
+        "0,1,1,1",
+        "1,0,0,0",
+        "1,0,0,1",
+        "1,0,1,1",
+        "1,1,0,0",
+        "1,1,0,1",
+        "1,1,1,0",
+        "1,1,1,1"
+      ],
+      "ptx_sha256": "4749897209f159e50cfd4be83e3b028476d0944f9edfdc018a3b8fbe72e9da3f",
+      "schema": 1
+    },
+    "LB_ar": {
+      "spec_sha256": "0976b3ff62bbef2e872e6a8a771d770b1d4e836510aa84c19db93f488ca21b1b",
+      "litmus_sha256": "6be9bf030427881473a73f380f2e6bcd924312963149f03537baf4eeb9ec0bb4",
+      "raw": "Test LB_ar Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation LB_ar Never 0 3\nTime LB_ar 0.00\nHash=a3f3a08699b686176cf9d3aa6f4ccf11\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,0"
+      ],
+      "ptx_sha256": "fb564c3c2e5461e94c3422c1fb0848a24678c20581220897994e40c9e7bf79b8",
+      "schema": 1
+    },
+    "LB_fences": {
+      "spec_sha256": "aa17a69109991ba44704f84817f741792c5a1cc225b677b33f0f56c47ed0743e",
+      "litmus_sha256": "c348b2b7afccef5c524b4ac09e467ef596a52b3ada20d071b556d62c7846f521",
+      "raw": "Test LB_fences Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 4\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation LB_fences Never 0 4\nTime LB_fences 0.01\nHash=d624087f75f6e39226a423841e80b995\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,0"
+      ],
+      "ptx_sha256": "7444d2417c63218cead6206ef0ed89490594f5bf10ab97c6d29e83c3fbae4505",
+      "schema": 1
+    },
+    "LB_relaxed": {
+      "spec_sha256": "258d5397d2def939b616fea9f87ca5a597db3cdf2c2ab1a3ecec95ef58f1804b",
+      "litmus_sha256": "a1a9e433e805bd077c741cfd30bd308683bfdef3c73d58463b7db659d6942b49",
+      "raw": "Test LB_relaxed Allowed\nStates 4\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation LB_relaxed Sometimes 1 3\nTime LB_relaxed 0.00\nHash=b88d9756f288a2903e550f1d1efd98f2\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "ptx_sha256": "74063537dddc8d4211de08e9250aacf1c4a29ab807dcbb36b6bc1290411b24f2",
+      "schema": 1
+    },
+    "LB_seq_cst": {
+      "spec_sha256": "2b3c7c6c65475d1da9c76a0c59a0f7fb28be14424746a3aaa796d6d3af288cf8",
+      "litmus_sha256": "56ecd0029459d980dfac097b7f91a3b22edbc11c077a67d4c9833adbf045db65",
+      "raw": "Test LB_seq_cst Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 12\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation LB_seq_cst Never 0 12\nTime LB_seq_cst 0.00\nHash=4001f9d91ec319a976778b1ebd7963b5\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,0"
+      ],
+      "ptx_sha256": "46f33c41f173019a45b2c4e131a6f6181aa04d7af69182ec7ad98f08ac80b046",
+      "schema": 1
+    },
+    "MP_acquire_fence": {
+      "spec_sha256": "02176a5ad4dff17e1a9b015c9376ed1270c4cc86a68c954447ffa65e31f6af90",
+      "litmus_sha256": "71035e8df32eb8d5fddd52263911387ce0ff0983d07aa4a2099913996f0964f2",
+      "raw": "Test MP_acquire_fence Allowed\nStates 3\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=1;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation MP_acquire_fence Never 0 3\nTime MP_acquire_fence 0.00\nHash=973e30e3ec569abc55ae430adefae38a\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,1"
+      ],
+      "ptx_sha256": "a1b5e4b05355767d2903e14972e6f545cf554e12b64a169640b8e629166e6b7b",
+      "schema": 1
+    },
+    "MP_ar": {
+      "spec_sha256": "b8a7e6eba575483c6994594ec073256fb7c5d7629960c0ee40a19739e09a9058",
+      "litmus_sha256": "c598f2aebf521bfd4616645e3a311f20e4ac5306390acabdc8c0c27cd66018bb",
+      "raw": "Test MP_ar Allowed\nStates 3\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=1;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation MP_ar Never 0 3\nTime MP_ar 0.01\nHash=6c30dba5f6624f9ccc8c123ee5c69dbe\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,1"
+      ],
+      "ptx_sha256": "b796cc67bfb054397f9466cfc0a6c90c722d3a3b3969198c5a4e888bc177c22e",
+      "schema": 1
+    },
+    "MP_block": {
+      "spec_sha256": "6d331465f3ac3ff06254a28f26dcc28aae16a403c2db08b0cf85074988de0c5a",
+      "litmus_sha256": "c60940ff5f1cc5df3ae209ca965c36728b6898b845da82dc2aaba7a617d646f7",
+      "raw": "Test MP_block Allowed\nStates 3\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=1;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation MP_block Never 0 3\nTime MP_block 0.00\nHash=6c30dba5f6624f9ccc8c123ee5c69dbe\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,1"
+      ],
+      "ptx_sha256": "e34818614daad5141046c2ae7e53d9a356f15509b27cd61ed16c2df528c9b5c5",
+      "schema": 1
+    },
+    "MP_cross_release": {
+      "spec_sha256": "b42fae3df23ebe2e85e1251e4617e63e0779339a55fdb3dee26fb5f16dc1a39d",
+      "litmus_sha256": "c2e380f8157d97e1241534b1d0d0febd9728bd9204812ccd5c7288780a7aadbe",
+      "raw": "Test MP_cross_release Allowed\nStates 3\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=1;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation MP_cross_release Never 0 3\nTime MP_cross_release 0.00\nHash=6c30dba5f6624f9ccc8c123ee5c69dbe\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,1"
+      ],
+      "ptx_sha256": "b796cc67bfb054397f9466cfc0a6c90c722d3a3b3969198c5a4e888bc177c22e",
+      "schema": 1
+    },
+    "MP_different_blocks": {
+      "spec_sha256": "05788419d549815f33212b9c0a434718b67112fdd0072688b5fb011c427f4060",
+      "litmus_sha256": "778548ab74bcc329593998a2838ab19d2bbff4aeb56d935b56305c9b21792960",
+      "raw": "Test MP_different_blocks Allowed\nStates 4\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=0;\n1:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation MP_different_blocks Sometimes 1 3\nTime MP_different_blocks 0.00\nHash=88177a543a387c1890cfbfb14e037a72\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "ptx_sha256": "8077516e060fcac4bf9b8819ad580ab32b68391fb8d57e57e73ca01729a0379e",
+      "schema": 1
+    },
+    "MP_different_warps": {
+      "spec_sha256": "f222c0756916eafcdc6afad1bbb47ba17e80656a0f7a1b80708c6e82e25db17a",
+      "litmus_sha256": "80befaeebf7f02f48335d02f256c55f54663dd69dbe1068a5a7320aa652ac6c6",
+      "raw": "Test MP_different_warps Allowed\nStates 4\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=0;\n1:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation MP_different_warps Sometimes 1 3\nTime MP_different_warps 0.00\nHash=88177a543a387c1890cfbfb14e037a72\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "ptx_sha256": "8077516e060fcac4bf9b8819ad580ab32b68391fb8d57e57e73ca01729a0379e",
+      "schema": 1
+    },
+    "MP_fences": {
+      "spec_sha256": "605c8e562ef6190b91dcefcbe44fe444c19b71e51dc43b8c313e85ac4505fe58",
+      "litmus_sha256": "de5c910c5a609a8349c5833a47ab1be69d3e13ace993ebd0a5637f720171fc55",
+      "raw": "Test MP_fences Allowed\nStates 3\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=1;\nNo\nWitnesses\nPositive: 0 Negative: 4\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation MP_fences Never 0 4\nTime MP_fences 0.01\nHash=53685aa1d09fef3aa0c11041e236db4e\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,1"
+      ],
+      "ptx_sha256": "2b651ab2c61107dbb723f6177a4080053ee4aae492d0efa9df3348f3646dd3aa",
+      "schema": 1
+    },
+    "MP_mixed": {
+      "spec_sha256": "0fbe640eacff84527e2d989ab570899ff5e246e878b699c0990c11177dfe89ec",
+      "litmus_sha256": "7717d49157925a30049b9f9f34a5c2e09bfc13049504cd376a13b79e7838ce43",
+      "raw": "Test MP_mixed Allowed\nStates 3\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=1;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation MP_mixed Never 0 3\nTime MP_mixed 0.00\nHash=44bd3ce55d77c00baf3ca1a465d76986\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,1"
+      ],
+      "ptx_sha256": "71bcc94b9317d48e0df3047b1611b67b5eead4dcb9f813673cb73f5c92027df8",
+      "schema": 1
+    },
+    "MP_paired": {
+      "spec_sha256": "e942766b084cb7be9831b3fd5658b0d9c1ce7835ecbc5e509d57c68df84aaeb5",
+      "litmus_sha256": "a39c65ff3e21877a8084c07db0c0f2e4b93158684ac0f4a139e420207c210da3",
+      "raw": "Test MP_paired Allowed\nStates 3\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=1;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation MP_paired Never 0 3\nTime MP_paired 0.00\nHash=32d8fe5603e143b6de9c025e3faffbd6\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,1"
+      ],
+      "ptx_sha256": "186dab64391167bf1743db189b286f9492b2c97df1081fed79c30243b8094008",
+      "schema": 1
+    },
+    "MP_relaxed": {
+      "spec_sha256": "e10b5d7c56b7cb585a376b064c5d6f5f78cf36bc45c126c8f6fedd1b7f93cd28",
+      "litmus_sha256": "86e0a10931d8fa44a91ca103a19f3cc87c604d51b8a4c05d3c32e53f18ed2aec",
+      "raw": "Test MP_relaxed Allowed\nStates 4\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=0;\n1:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation MP_relaxed Sometimes 1 3\nTime MP_relaxed 0.00\nHash=88177a543a387c1890cfbfb14e037a72\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "ptx_sha256": "8077516e060fcac4bf9b8819ad580ab32b68391fb8d57e57e73ca01729a0379e",
+      "schema": 1
+    },
+    "MP_release_fence": {
+      "spec_sha256": "85084a2fe7cef550828f82a70a377c34f7fd9056fe8181f761290b016e7ec865",
+      "litmus_sha256": "67dc55153ac5378e95d871c5d35949993e7cdf3ed91dfd7bda3044b849e61c90",
+      "raw": "Test MP_release_fence Allowed\nStates 3\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=1;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation MP_release_fence Never 0 3\nTime MP_release_fence 0.00\nHash=69e0b42302ab7ef64176897f9427ae38\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,1"
+      ],
+      "ptx_sha256": "70b46548fec17388351ec91bab55ccb15811b08f838c968f3d5bc1b2c692134f",
+      "schema": 1
+    },
+    "MP_same_warp": {
+      "spec_sha256": "cad15a97a48e800cd62869ea9915d6983a455348adc0f9f13c1ed707dd5a22fb",
+      "litmus_sha256": "5e14096922c87bfff8cbc2f32b29cf7b69b17d72f62fe9c4a1f4ca319476fe63",
+      "raw": "Test MP_same_warp Allowed\nStates 4\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=0;\n1:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation MP_same_warp Sometimes 1 3\nTime MP_same_warp 0.01\nHash=88177a543a387c1890cfbfb14e037a72\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "ptx_sha256": "8077516e060fcac4bf9b8819ad580ab32b68391fb8d57e57e73ca01729a0379e",
+      "schema": 1
+    },
+    "MP_seq_cst": {
+      "spec_sha256": "66b0c53f14b28b7b13e5786b0f46e257c6ff7fbf483b85fc9d93a495fcdb22af",
+      "litmus_sha256": "215147ab6b7ca93c8668c91013347a70ac96ea34fcda71c18cf26d57eb77fc63",
+      "raw": "Test MP_seq_cst Allowed\nStates 3\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=1;\nNo\nWitnesses\nPositive: 0 Negative: 12\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation MP_seq_cst Never 0 12\nTime MP_seq_cst 0.00\nHash=e8dd6aeeb46187602650db6033697c3c\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,1"
+      ],
+      "ptx_sha256": "d6aa7c047148b19a566c239a15cb367228dc79746a5c5cb5fa8e9ea506532abc",
+      "schema": 1
+    },
+    "MP_system": {
+      "spec_sha256": "ba7b94e47276a4473d26c48ca59dea9f26af078191f4f4026550172bf84b163f",
+      "litmus_sha256": "76d8d6ea7d3ebf0cbdd4e5fa2cece79966534823000e2c9eb64fb4746c627eec",
+      "raw": "Test MP_system Allowed\nStates 3\n1:r0=0; 1:r1=0;\n1:r0=0; 1:r1=1;\n1:r0=1; 1:r1=1;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (1:r0=1 /\\ 1:r1=0)\nObservation MP_system Never 0 3\nTime MP_system 0.00\nHash=6c30dba5f6624f9ccc8c123ee5c69dbe\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,1"
+      ],
+      "ptx_sha256": "39324c05b6fb2d5be4773370180fe9a269178f0d4f1d30801bb3f0355c7abc16",
+      "schema": 1
+    },
+    "RWC_ar": {
+      "spec_sha256": "18b3ef45a51ac937c840d98653e5548126ca2def12e79156c9e1d3a88ebb56d8",
+      "litmus_sha256": "0b284bb69de161be3e74699f01215a88d2ce90f0ea7719305afd57b90bc26251",
+      "raw": "Test RWC_ar Allowed\nStates 8\n1:r0=0; 1:r1=0; 2:r2=0;\n1:r0=0; 1:r1=0; 2:r2=1;\n1:r0=0; 1:r1=1; 2:r2=0;\n1:r0=0; 1:r1=1; 2:r2=1;\n1:r0=1; 1:r1=0; 2:r2=0;\n1:r0=1; 1:r1=0; 2:r2=1;\n1:r0=1; 1:r1=1; 2:r2=0;\n1:r0=1; 1:r1=1; 2:r2=1;\nOk\nWitnesses\nPositive: 1 Negative: 7\nCondition exists (1:r0=1 /\\ 1:r1=0 /\\ 2:r2=0)\nObservation RWC_ar Sometimes 1 7\nTime RWC_ar 0.00\nHash=179ef195bdcdf16b2d451ab68889dbf5\n\n",
+      "states": [
+        "0,0,0",
+        "0,0,1",
+        "0,1,0",
+        "0,1,1",
+        "1,0,0",
+        "1,0,1",
+        "1,1,0",
+        "1,1,1"
+      ],
+      "ptx_sha256": "c0293ffc51f748dd9f89a3f80e490f297f95843cd0cba500634781f8e540ad91",
+      "schema": 1
+    },
+    "RWC_fences": {
+      "spec_sha256": "0ae90d6164e28f829dafbe78e723e99648fb351c240726f07b4bda6d73289eb8",
+      "litmus_sha256": "7746a4eaca19033581d5c7c301106eae702f69467f0c4f7dc11fd20e62f1b399",
+      "raw": "Test RWC_fences Allowed\nStates 7\n1:r0=0; 1:r1=0; 2:r2=0;\n1:r0=0; 1:r1=0; 2:r2=1;\n1:r0=0; 1:r1=1; 2:r2=0;\n1:r0=0; 1:r1=1; 2:r2=1;\n1:r0=1; 1:r1=0; 2:r2=1;\n1:r0=1; 1:r1=1; 2:r2=0;\n1:r0=1; 1:r1=1; 2:r2=1;\nNo\nWitnesses\nPositive: 0 Negative: 10\nCondition exists (1:r0=1 /\\ 1:r1=0 /\\ 2:r2=0)\nObservation RWC_fences Never 0 10\nTime RWC_fences 0.01\nHash=c84ee083ca46037ffaae987683f44870\n\n",
+      "states": [
+        "0,0,0",
+        "0,0,1",
+        "0,1,0",
+        "0,1,1",
+        "1,0,1",
+        "1,1,0",
+        "1,1,1"
+      ],
+      "ptx_sha256": "bd6dc4dfc8202f88f58ab4ca64c13e6157378c806ab0e44754e1966b483238b8",
+      "schema": 1
+    },
+    "RWC_relaxed": {
+      "spec_sha256": "bdb524ab5799b807972fa6a811891d243af400d9cd332670a4d89c952a80ad1c",
+      "litmus_sha256": "43b671bc9a32d3547c44cbc695f99c6e394d3968604e7160c90da3f10dfb5722",
+      "raw": "Test RWC_relaxed Allowed\nStates 8\n1:r0=0; 1:r1=0; 2:r2=0;\n1:r0=0; 1:r1=0; 2:r2=1;\n1:r0=0; 1:r1=1; 2:r2=0;\n1:r0=0; 1:r1=1; 2:r2=1;\n1:r0=1; 1:r1=0; 2:r2=0;\n1:r0=1; 1:r1=0; 2:r2=1;\n1:r0=1; 1:r1=1; 2:r2=0;\n1:r0=1; 1:r1=1; 2:r2=1;\nOk\nWitnesses\nPositive: 1 Negative: 7\nCondition exists (1:r0=1 /\\ 1:r1=0 /\\ 2:r2=0)\nObservation RWC_relaxed Sometimes 1 7\nTime RWC_relaxed 0.01\nHash=07b9bffec7d31558d28c91b6e6619404\n\n",
+      "states": [
+        "0,0,0",
+        "0,0,1",
+        "0,1,0",
+        "0,1,1",
+        "1,0,0",
+        "1,0,1",
+        "1,1,0",
+        "1,1,1"
+      ],
+      "ptx_sha256": "ffe3cf84fe9028a5e177b204c941fd09c284e3bd709132bd42ce3fa2f734f6b1",
+      "schema": 1
+    },
+    "RWC_seq_cst": {
+      "spec_sha256": "44c31945d337d7edb747140ffaef4af52dc3c017d8e369b6f0a77976fdf5465a",
+      "litmus_sha256": "a8dd957c9280f35b17abb47d38a5498b00ad33906235649fc8e58ee8c7197abc",
+      "raw": "Test RWC_seq_cst Allowed\nStates 7\n1:r0=0; 1:r1=0; 2:r2=0;\n1:r0=0; 1:r1=0; 2:r2=1;\n1:r0=0; 1:r1=1; 2:r2=0;\n1:r0=0; 1:r1=1; 2:r2=1;\n1:r0=1; 1:r1=0; 2:r2=1;\n1:r0=1; 1:r1=1; 2:r2=0;\n1:r0=1; 1:r1=1; 2:r2=1;\nNo\nWitnesses\nPositive: 0 Negative: 130\nCondition exists (1:r0=1 /\\ 1:r1=0 /\\ 2:r2=0)\nObservation RWC_seq_cst Never 0 130\nTime RWC_seq_cst 0.01\nHash=4ebb857a8b0c49c79e9339ae5bc5a3ca\n\n",
+      "states": [
+        "0,0,0",
+        "0,0,1",
+        "0,1,0",
+        "0,1,1",
+        "1,0,1",
+        "1,1,0",
+        "1,1,1"
+      ],
+      "ptx_sha256": "b1f3ae7637b38868664aa33d131ed3eff11328bf36b58a54d8a36457841cb800",
+      "schema": 1
+    },
+    "SB_ar": {
+      "spec_sha256": "1235474381e8ea3e8f030d8169716d7c6e953881cc4d4621e1d638ecd6717bac",
+      "litmus_sha256": "747916d966d99c907823470f0b06704d35c53f4963b6b38d6c996c7af5de140d",
+      "raw": "Test SB_ar Allowed\nStates 4\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=0 /\\ 1:r1=0)\nObservation SB_ar Sometimes 1 3\nTime SB_ar 0.00\nHash=e4a4c6b4643399060c9337173074d2a9\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "ptx_sha256": "a4de2957babcac8eb33729a3db93d42d8fcd54210d951b15b06f7e4c6048c60b",
+      "schema": 1
+    },
+    "SB_different_blocks": {
+      "spec_sha256": "a6d389ea57e80ffeb4f8948d1ac09f8343cadfd60fe5f0dba631262ed0609fc6",
+      "litmus_sha256": "4d816d978ff45b573c367df509be7dbd3095018368a3b70d923db9f9cd3fb6da",
+      "raw": "Test SB_different_blocks Allowed\nStates 4\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=0 /\\ 1:r1=0)\nObservation SB_different_blocks Sometimes 1 3\nTime SB_different_blocks 0.00\nHash=1863ca30de0debacdcfc0a507b99ff47\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "ptx_sha256": "cd33ca5abc242215ebf68eb3225c04fbc9b45521058a6e232dc59ffec71885cc",
+      "schema": 1
+    },
+    "SB_different_warps": {
+      "spec_sha256": "4aa818470c44380791021466f65c7286d146723c6e86ef242b86401b90c74b32",
+      "litmus_sha256": "0e3a930ddd7a8ff58f1a082337519d77501abb529bb73ac3909ca27211772d97",
+      "raw": "Test SB_different_warps Allowed\nStates 4\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=0 /\\ 1:r1=0)\nObservation SB_different_warps Sometimes 1 3\nTime SB_different_warps 0.00\nHash=1863ca30de0debacdcfc0a507b99ff47\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "ptx_sha256": "cd33ca5abc242215ebf68eb3225c04fbc9b45521058a6e232dc59ffec71885cc",
+      "schema": 1
+    },
+    "SB_fences": {
+      "spec_sha256": "9d53deb102887165abfd5ccdf066538a7db574fa8d54d232288b6e7d082a9b90",
+      "litmus_sha256": "43697f21490d664055db785f2ca4f2664bdcde0fe485451602f30dfec4104a9c",
+      "raw": "Test SB_fences Allowed\nStates 3\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nNo\nWitnesses\nPositive: 0 Negative: 4\nCondition exists (0:r0=0 /\\ 1:r1=0)\nObservation SB_fences Never 0 4\nTime SB_fences 0.01\nHash=035a7951fee175d7a8cae6b39082f4ec\n\n",
+      "states": [
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "ptx_sha256": "c72d452c985b100bdd1e005787968445bf0868921b0f6cb13443ad24ffec4a35",
+      "schema": 1
+    },
+    "SB_one_fence": {
+      "spec_sha256": "9ce413920eba1aa39494989a7e2c747c4618673c15ddbd65c6462e00a2c2a00b",
+      "litmus_sha256": "5cdee7475511b7b439fdaf80d32456ede4a62c27a0672bd550ad71f2922184bf",
+      "raw": "Test SB_one_fence Allowed\nStates 4\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=0 /\\ 1:r1=0)\nObservation SB_one_fence Sometimes 1 3\nTime SB_one_fence 0.00\nHash=fd1b636daffdd9c1d8d53d25d3451e6d\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "ptx_sha256": "5d7a5e9341379b065e244d6f883e0c05a97f3f70b2de487201ddcae399b28aeb",
+      "schema": 1
+    },
+    "SB_relaxed": {
+      "spec_sha256": "0178030faf6341259a8b85feab12305ef990d05d40c87e0aa869e70be03567fa",
+      "litmus_sha256": "8d1c1a355551c75fbd4df676cf95e7d649f3aca4c76855c4f62a3bc9cb185113",
+      "raw": "Test SB_relaxed Allowed\nStates 4\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=0 /\\ 1:r1=0)\nObservation SB_relaxed Sometimes 1 3\nTime SB_relaxed 0.00\nHash=1863ca30de0debacdcfc0a507b99ff47\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "ptx_sha256": "cd33ca5abc242215ebf68eb3225c04fbc9b45521058a6e232dc59ffec71885cc",
+      "schema": 1
+    },
+    "SB_same_warp": {
+      "spec_sha256": "9fbf1a2fd38876c2cedb1d27caf4c8cb90efe3799c7974421ce97d47f641950e",
+      "litmus_sha256": "d1f1609bb1b67ff6c35bf8e0a350b4f1dd732a22204622176c3e80471cbe662b",
+      "raw": "Test SB_same_warp Allowed\nStates 4\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=0 /\\ 1:r1=0)\nObservation SB_same_warp Sometimes 1 3\nTime SB_same_warp 0.00\nHash=1863ca30de0debacdcfc0a507b99ff47\n\n",
+      "states": [
+        "0,0",
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "ptx_sha256": "cd33ca5abc242215ebf68eb3225c04fbc9b45521058a6e232dc59ffec71885cc",
+      "schema": 1
+    },
+    "SB_seq_cst": {
+      "spec_sha256": "0fd26fd6ccc77637ca3ef18712dbff883d7c12dcb59ec564a85683a4b398757f",
+      "litmus_sha256": "5e8cfecf279e2d6f558d977521b6a54a3c9fe7003c93d60fdb637341e573080a",
+      "raw": "Test SB_seq_cst Allowed\nStates 3\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nNo\nWitnesses\nPositive: 0 Negative: 12\nCondition exists (0:r0=0 /\\ 1:r1=0)\nObservation SB_seq_cst Never 0 12\nTime SB_seq_cst 0.01\nHash=d9adb972114b8c08e5d654b5c9739bf1\n\n",
+      "states": [
+        "0,1",
+        "1,0",
+        "1,1"
+      ],
+      "ptx_sha256": "d50f2be9fc72dd16002aeecc97531f0b037383995785c29bcc8c49c7fc6c2bdb",
+      "schema": 1
+    },
+    "WRC_ar": {
+      "spec_sha256": "43f6dc6bd49460b1a8ca4fae1f27bd35bc39e7c087e87378562665831e8751a8",
+      "litmus_sha256": "ee084bf7eba86d0e46900c16873348383c5b086c00e71d9044c8fb0f97c7019c",
+      "raw": "Test WRC_ar Allowed\nStates 7\n1:r0=0; 2:r1=0; 2:r2=0;\n1:r0=0; 2:r1=0; 2:r2=1;\n1:r0=0; 2:r1=1; 2:r2=0;\n1:r0=0; 2:r1=1; 2:r2=1;\n1:r0=1; 2:r1=0; 2:r2=0;\n1:r0=1; 2:r1=0; 2:r2=1;\n1:r0=1; 2:r1=1; 2:r2=1;\nNo\nWitnesses\nPositive: 0 Negative: 7\nCondition exists (1:r0=1 /\\ 2:r1=1 /\\ 2:r2=0)\nObservation WRC_ar Never 0 7\nTime WRC_ar 0.01\nHash=b62b0958a80b1052e7d19c059a02470e\n\n",
+      "states": [
+        "0,0,0",
+        "0,0,1",
+        "0,1,0",
+        "0,1,1",
+        "1,0,0",
+        "1,0,1",
+        "1,1,1"
+      ],
+      "ptx_sha256": "a4e3bc2fc607082d4b783ac9c17822fb40e9bb1fb2ec7be0979c4dfe00727079",
+      "schema": 1
+    },
+    "WRC_fences": {
+      "spec_sha256": "de7133d994141ba79b844cd83155823f36bc722a2c667341d051fdf0d6ba6a0f",
+      "litmus_sha256": "ae952427a4533b1b33d70a509ee5d37a8f1449c26917d9e93682df07c5aa41ae",
+      "raw": "Test WRC_fences Allowed\nStates 7\n1:r0=0; 2:r1=0; 2:r2=0;\n1:r0=0; 2:r1=0; 2:r2=1;\n1:r0=0; 2:r1=1; 2:r2=0;\n1:r0=0; 2:r1=1; 2:r2=1;\n1:r0=1; 2:r1=0; 2:r2=0;\n1:r0=1; 2:r1=0; 2:r2=1;\n1:r0=1; 2:r1=1; 2:r2=1;\nNo\nWitnesses\nPositive: 0 Negative: 10\nCondition exists (1:r0=1 /\\ 2:r1=1 /\\ 2:r2=0)\nObservation WRC_fences Never 0 10\nTime WRC_fences 0.00\nHash=4ad6c02d70626a34d0b0d18506a24921\n\n",
+      "states": [
+        "0,0,0",
+        "0,0,1",
+        "0,1,0",
+        "0,1,1",
+        "1,0,0",
+        "1,0,1",
+        "1,1,1"
+      ],
+      "ptx_sha256": "6e76c9139d1181d75930fe4abb57517155ab707038eeadf9b56fe8ea29a6ded4",
+      "schema": 1
+    },
+    "WRC_relaxed": {
+      "spec_sha256": "fc949804a2aec53e0daebe08adb94f5ef147cf363002cde4e507d36d30becb3b",
+      "litmus_sha256": "ab3588a1eeadc1bc8958bd83265b99778aa1a6d8a95b9732325f74c584f8ed8f",
+      "raw": "Test WRC_relaxed Allowed\nStates 8\n1:r0=0; 2:r1=0; 2:r2=0;\n1:r0=0; 2:r1=0; 2:r2=1;\n1:r0=0; 2:r1=1; 2:r2=0;\n1:r0=0; 2:r1=1; 2:r2=1;\n1:r0=1; 2:r1=0; 2:r2=0;\n1:r0=1; 2:r1=0; 2:r2=1;\n1:r0=1; 2:r1=1; 2:r2=0;\n1:r0=1; 2:r1=1; 2:r2=1;\nOk\nWitnesses\nPositive: 1 Negative: 7\nCondition exists (1:r0=1 /\\ 2:r1=1 /\\ 2:r2=0)\nObservation WRC_relaxed Sometimes 1 7\nTime WRC_relaxed 0.00\nHash=831c786ef48725cfba1a5fd9d757d2af\n\n",
+      "states": [
+        "0,0,0",
+        "0,0,1",
+        "0,1,0",
+        "0,1,1",
+        "1,0,0",
+        "1,0,1",
+        "1,1,0",
+        "1,1,1"
+      ],
+      "ptx_sha256": "0775f039ad6ba7cdc00d6fe8425169f246b2324ce66eb010cceb0734c3bae6da",
+      "schema": 1
+    },
+    "WRC_seq_cst": {
+      "spec_sha256": "87267b6bf5054ca6750cfd20f365f90de829c6239149a8ae692a3b975e2bcad6",
+      "litmus_sha256": "814a509849b90064905b8b17eebb3eeec4ec15ae82cde58aff18c4757ddcfc1e",
+      "raw": "Test WRC_seq_cst Allowed\nStates 7\n1:r0=0; 2:r1=0; 2:r2=0;\n1:r0=0; 2:r1=0; 2:r2=1;\n1:r0=0; 2:r1=1; 2:r2=0;\n1:r0=0; 2:r1=1; 2:r2=1;\n1:r0=1; 2:r1=0; 2:r2=0;\n1:r0=1; 2:r1=0; 2:r2=1;\n1:r0=1; 2:r1=1; 2:r2=1;\nNo\nWitnesses\nPositive: 0 Negative: 130\nCondition exists (1:r0=1 /\\ 2:r1=1 /\\ 2:r2=0)\nObservation WRC_seq_cst Never 0 130\nTime WRC_seq_cst 0.02\nHash=06ec3b00211ed18b87d1623d414f3e8d\n\n",
+      "states": [
+        "0,0,0",
+        "0,0,1",
+        "0,1,0",
+        "0,1,1",
+        "1,0,0",
+        "1,0,1",
+        "1,1,1"
+      ],
+      "ptx_sha256": "8b1f3ab424210427cf6559fb7a171ab9a0698f40e25ac4bb4b53065ea6a33f2a",
+      "schema": 1
+    },
+    "WRC_transitive": {
+      "spec_sha256": "3462221fad0d9994b575b7d4ee3c354767a82d6079d7921ad3983eb473eb784c",
+      "litmus_sha256": "a6711e294235f0045c9e7cffd3e887db57c7b463749e18c8b33415b8d7dcfac0",
+      "raw": "Test WRC_transitive Allowed\nStates 7\n1:r0=0; 2:r1=0; 2:r2=0;\n1:r0=0; 2:r1=0; 2:r2=1;\n1:r0=0; 2:r1=1; 2:r2=0;\n1:r0=0; 2:r1=1; 2:r2=1;\n1:r0=1; 2:r1=0; 2:r2=0;\n1:r0=1; 2:r1=0; 2:r2=1;\n1:r0=1; 2:r1=1; 2:r2=1;\nNo\nWitnesses\nPositive: 0 Negative: 7\nCondition exists (1:r0=1 /\\ 2:r1=1 /\\ 2:r2=0)\nObservation WRC_transitive Never 0 7\nTime WRC_transitive 0.01\nHash=0a6fe8ee5242763d708953074f0a31f0\n\n",
+      "states": [
+        "0,0,0",
+        "0,0,1",
+        "0,1,0",
+        "0,1,1",
+        "1,0,0",
+        "1,0,1",
+        "1,1,1"
+      ],
+      "ptx_sha256": "1c109f2f41c8f443e9f3eacd34a537797e3bb9af3e3a352da04f45e32e3cdd34",
+      "schema": 1
+    }
+  },
+  "herd": "7.59, Rev: exported",
+  "cat": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+  "solver": "4.13.4"
+}

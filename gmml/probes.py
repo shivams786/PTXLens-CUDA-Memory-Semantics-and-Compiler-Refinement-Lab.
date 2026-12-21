@@ -12,7 +12,14 @@ from functools import lru_cache
 from pathlib import Path
 
 from .compiler import emit
-from .semantics import CompareEvent, Event, Unsupported, compatible, source
+from .semantics import (
+    CompareEvent,
+    Event,
+    Unsupported,
+    compatible,
+    cuda_operation,
+    source,
+)
 from .spec import Spec
 
 
@@ -35,9 +42,14 @@ def render(s: Spec) -> str:
     source(s)
     args = ", ".join([f"int*x{i}" for i in range(len(s.memory))] + ["int*out"])
     lines = ["#include <cuda/atomic>"]
+    if s.shared:
+        args = "int*out"
+        lines.append("extern __shared__ int words[];")
     for t in s.threads:
         lines.append(f'extern "C" __global__ void role{t.id}({args})' + "{")
-        lines.extend(emit(s, o, "cuda") for o in t.operations)
+        if s.shared:
+            lines.extend(["int*x0=words;", "int*x1=words+4;"])
+        lines.extend(emit(s, cuda_operation(o), "cuda") for o in t.operations)
         for o in t.operations:
             if o.dest:
                 j = s.regs.index(o.dest)
@@ -175,11 +187,24 @@ def parse_ptx(s: Spec, text: str) -> list[Event]:
     source(s)
     text = re.sub(r"//[^\n]*", "", text).strip()
     header = re.match(
-        r"\.version\s+9\.3\s+\.target\s+sm_\d+\s+\.address_size\s+64\s+", text
+        r"\.version\s+9\.3\s+\.target\s+sm_([0-9]+)\s+\.address_size\s+64\s+", text
     )
-    if not header:
-        raise Unsupported("requires PTX ISA 9.3, SM target, 64-bit addresses")
+    if not header or int(header[1]) < 70:
+        raise Unsupported("requires PTX ISA 9.3, SM 70 or later, 64-bit addresses")
     text = text[header.end() :].strip()
+    if s.shared:
+        decl = re.match(r"\.extern\s+\.shared\s+\.align\s+16\s+\.b8\s+words\[\];", text)
+        if not decl:
+            raise MappingError("missing shared declaration")
+        text = text[decl.end() :].strip()
+        if re.search(r"cvta\.shared\.u64\s+%rd\d+,\s*%r\d+", text):
+            raise MappingError("missing shared address widening")
+        # Flatten only NVCC's exact lexical temporary used in the shared conversion.
+        text = re.sub(
+            r"\{\s*\.reg\s+\.b64\s+%tmp;\s*cvt\.u64\.u32\s+%tmp,\s*(%r\d+);\s*cvta\.shared\.u64\s+(%rd\d+),\s*%tmp;\s*\}",
+            r"cvta.shared.u64 \2,\1;",
+            text,
+        )
     result = []
     for role, t in enumerate(s.threads):
         match = re.match(
@@ -189,13 +214,16 @@ def parse_ptx(s: Spec, text: str) -> list[Event]:
             raise MappingError("missing or complex role entry")
         args, body = match.groups()
         text = text[match.end() :].strip()
-        params = [f"role{role}_param_{i}" for i in range(len(s.memory) + 1)]
+        params = [
+            f"role{role}_param_{i}" for i in range(1 if s.shared else len(s.memory) + 1)
+        ]
         if re.sub(r"\s", "", args) != ",".join(".param.u64" + p for p in params):
             raise MappingError("parameter layout")
         statements = [x.strip() for x in body.split(";")]
         if statements[-2:] != ["ret", ""]:
             raise Unsupported("unexpected control flow or missing return")
         pointers = {}
+        shared_base = set()
         constants = {}
         loads = {}
         outputs = set()
@@ -208,14 +236,32 @@ def parse_ptx(s: Spec, text: str) -> list[Event]:
             operands = re.sub(r"\s", "", parts[1]) if len(parts) > 1 else ""
             ptr = re.fullmatch(r"(%rd\d+),\[(\w+)\]", operands)
             if op == "ld.param.u64" and ptr and ptr[2] in params:
-                pointers[ptr[1]] = params.index(ptr[2])
+                pointers[ptr[1]] = len(s.memory) if s.shared else params.index(ptr[2])
                 continue
             cvt = re.fullmatch(r"(%rd\d+),(%rd\d+)", operands)
             if op == "cvta.to.global.u64" and cvt and cvt[2] in pointers:
+                if s.shared and pointers[cvt[2]] != len(s.memory):
+                    raise MappingError("shared converted to global")
                 pointers[cvt[1]] = pointers[cvt[2]]
                 continue
+            if s.shared:
+                sym = re.fullmatch(r"(%r\d+),words", operands)
+                if op == "mov.u32" and sym:
+                    shared_base.add(sym[1])
+                    constants.pop(sym[1], None)
+                    loads.pop(sym[1], None)
+                    continue
+                base = re.fullmatch(r"(%rd\d+),(%r\d+)", operands)
+                if op == "cvta.shared.u64" and base and base[2] in shared_base:
+                    pointers[base[1]] = 0
+                    continue
+                offset = re.fullmatch(r"(%rd\d+),(%rd\d+),16", operands)
+                if op == "add.s64" and offset and pointers.get(offset[2]) == 0:
+                    pointers[offset[1]] = 1
+                    continue
             literal = re.fullmatch(r"(%r\d+),(-?\d+)", operands)
             if op == "mov.u32" and literal:
+                shared_base.discard(literal[1])
                 constants[literal[1]] = (int(literal[2]) + 2**31) % 2**32 - 2**31
                 loads.pop(literal[1], None)
                 continue
@@ -278,7 +324,7 @@ def parse_ptx(s: Spec, text: str) -> list[Event]:
                 expected = [o for o in t.operations if o.address]
                 if mapped >= len(expected):
                     raise MappingError("extra atomic operation")
-                o = expected[mapped]
+                o = cuda_operation(expected[mapped])
                 if (o.op, o.address, o.value, o.expected) != (
                     kind,
                     addr,
@@ -287,7 +333,9 @@ def parse_ptx(s: Spec, text: str) -> list[Event]:
                 ):
                     raise MappingError("atomic operand mismatch")
                 constants.pop(arguments[1], None)
-                loads[arguments[1]] = o.dest
+                loads.pop(arguments[1], None)
+                if o.dest:
+                    loads[arguments[1]] = o.dest
                 fields = (role, kind, addr, atom[2], scopes[atom[3]], o.dest, val)
                 role_events.append(
                     CompareEvent(*fields, expected_value)
@@ -302,6 +350,8 @@ def parse_ptx(s: Spec, text: str) -> list[Event]:
             load = re.fullmatch(r"(%r\d+),\[(%rd\d+)\]", operands)
             if not mem:
                 raise Unsupported("unsupported instruction: " + instruction)
+            if s.shared and (".global." in op or mem[3] != "cta"):
+                raise MappingError("shared scope or space")
             kind = "load" if mem[1] == "ld" else "store"
             if kind == "load" and load and mem[2] != "release":
                 p = load[2]
@@ -310,11 +360,11 @@ def parse_ptx(s: Spec, text: str) -> list[Event]:
                 kind == "store"
                 and store
                 and not store[2]
-                and store[3] in constants
+                and (store[3] in constants or store[3] in loads)
                 and mem[2] != "acquire"
             ):
                 p = store[1]
-                v = constants[store[3]]
+                v = constants.get(store[3], loads.get(store[3]))
             else:
                 raise MappingError("unknown operand or illegal order")
             idx = pointers.get(p, len(s.memory))
@@ -329,6 +379,7 @@ def parse_ptx(s: Spec, text: str) -> list[Event]:
             if (o.op, o.address, o.value) != (kind, address, v):
                 raise MappingError("operation or address mismatch")
             if load:
+                shared_base.discard(load[1])
                 constants.pop(load[1], None)
                 loads[load[1]] = o.dest
             role_events.append(

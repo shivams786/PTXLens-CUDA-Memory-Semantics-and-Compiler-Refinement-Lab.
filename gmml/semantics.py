@@ -1,10 +1,11 @@
 """Finite bounded event models. See docs/research/semantics.md."""
 
+import json
 import time
 from dataclasses import asdict, dataclass
 from itertools import combinations
 
-from .spec import Spec
+from .spec import ROOT, Spec
 
 
 @dataclass(frozen=True)
@@ -15,7 +16,7 @@ class Event:
     order: str
     scope: str
     register: str | None = None
-    value: int | None = None
+    value: int | str | None = None
 
 
 @dataclass(frozen=True)
@@ -27,18 +28,46 @@ class Unsupported(ValueError):
     pass
 
 
+SPECIAL = {
+    "CO_thread": "isolated thread, relaxed operations only",
+    "LB_dependency": "direct load-to-store copy, acyclic data and reads-from",
+    "MP_shared": "same CTA, initialized dynamic shared words at byte offsets 0 and 16",
+    "RMW_red": "CUDA counterpart only: fetch_add with old value discarded",
+    "SB_membar": "CUDA counterpart only: device SC fence on sm_70 or later",
+}
+
+
+def special(s):
+    if (
+        s.name in SPECIAL
+        and json.loads((ROOT / "rules.json").read_text())[s.name] == s.digest
+    ):
+        return SPECIAL[s.name]
+    return None
+
+
+def cuda_operation(o):
+    # Only called after source() has checked the two pinned PTX-only cases.
+    if o.op in ("membar", "red"):
+        return o.model_copy(update={"op": "fence" if o.op == "membar" else "fetch_add"})
+    return o
+
+
 def source(s: Spec) -> list[Event]:
     s = Spec.model_validate(s.model_dump(by_alias=True))
-    s.supports("cuda")
-    if s.shared or len(s.ops) > 10 or len(s.regs) > 6:
+    reviewed = special(s)
+    if not reviewed:
+        s.supports("cuda")
+    if (s.shared and not reviewed) or len(s.ops) > 10 or len(s.regs) > 6:
         raise Unsupported("requires global, <=10 operations and <=6 reads")
     events = []
     orders = {o.order for o in s.ops if o.address}
     if "seq_cst" in orders and any(o.order != "seq_cst" for o in s.ops):
         raise Unsupported("mixed SC accesses")
     for t in s.threads:
-        for o in t.operations:
-            if (
+        for original in t.operations:
+            o = cuda_operation(original)
+            if not reviewed and (
                 o.op not in ("store", "load", "fence", "fetch_add", "exchange", "cas")
                 or isinstance(o.value, str)
                 or o.scope == "thread"
@@ -54,6 +83,8 @@ def source(s: Spec) -> list[Event]:
 
 
 def compatible(s: Spec, e: Event) -> bool:
+    if e.scope == "thread":
+        return len(s.threads) == 1
     return e.scope in ("device", "system") or (
         e.scope == "block" and s.experiment.placement != "different_blocks"
     )
@@ -231,7 +262,7 @@ def solve(s: Spec, events: list[Event], model: str, timeout: int = 5000) -> dict
 
 def dot(graph: dict) -> str:
     lines = ["digraph execution {"]
-    for name in ("po", "rf", "fr", "mo", "sw"):
+    for name in ("po", "rf", "fr", "mo", "sw", "dependencies"):
         for a, b in graph[name]:
             lines.append(f'  "{a}" -> "{b}" [label="{name}"];')
     return "\n".join([*lines, "}"])

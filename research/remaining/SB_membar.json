@@ -1,0 +1,866 @@
+{
+  "schema": 3,
+  "spec": {
+    "version": 1,
+    "name": "SB_membar",
+    "description": "SB membar",
+    "memory": {
+      "x": {
+        "type": "int32",
+        "initial": 0,
+        "address_space": "global"
+      },
+      "y": {
+        "type": "int32",
+        "initial": 0,
+        "address_space": "global"
+      }
+    },
+    "threads": [
+      {
+        "id": 0,
+        "operations": [
+          {
+            "op": "store",
+            "address": "x",
+            "register": null,
+            "value": 1,
+            "expected": null,
+            "order": "relaxed",
+            "scope": "device"
+          },
+          {
+            "op": "membar",
+            "address": null,
+            "register": null,
+            "value": null,
+            "expected": null,
+            "order": "seq_cst",
+            "scope": "device"
+          },
+          {
+            "op": "load",
+            "address": "y",
+            "register": "r0",
+            "value": null,
+            "expected": null,
+            "order": "relaxed",
+            "scope": "device"
+          }
+        ]
+      },
+      {
+        "id": 1,
+        "operations": [
+          {
+            "op": "store",
+            "address": "y",
+            "register": null,
+            "value": 1,
+            "expected": null,
+            "order": "relaxed",
+            "scope": "device"
+          },
+          {
+            "op": "membar",
+            "address": null,
+            "register": null,
+            "value": null,
+            "expected": null,
+            "order": "seq_cst",
+            "scope": "device"
+          },
+          {
+            "op": "load",
+            "address": "x",
+            "register": "r1",
+            "value": null,
+            "expected": null,
+            "order": "relaxed",
+            "scope": "device"
+          }
+        ]
+      }
+    ],
+    "outcome_of_interest": {
+      "r0": 0,
+      "r1": 0
+    },
+    "experiment": {
+      "iterations": 100000,
+      "placement": "same_block",
+      "backend": "ptx",
+      "seed": 42
+    }
+  },
+  "projection": [
+    "r0",
+    "r1"
+  ],
+  "synthetic": null,
+  "assumptions": [
+    "independent composable roles",
+    "one 32-bit writer per global location",
+    "disjoint aligned words",
+    "one device and inclusive scopes",
+    "no external writers",
+    "straight-line execution",
+    "CUDA counterpart only: device SC fence on sm_70 or later"
+  ],
+  "replay": "gmml reproduce <bundle.json>",
+  "source_code": "#include <cuda/atomic>\nextern \"C\" __global__ void role0(int*x0, int*x1, int*out){\ncuda::atomic_ref<int,cuda::thread_scope_device>(*x0).store(1,cuda::memory_order_relaxed);\ncuda::atomic_thread_fence(cuda::memory_order_seq_cst,cuda::thread_scope_device);\nint v0=cuda::atomic_ref<int,cuda::thread_scope_device>(*x1).load(cuda::memory_order_relaxed);\nout[0]=v0;\n}\nextern \"C\" __global__ void role1(int*x0, int*x1, int*out){\ncuda::atomic_ref<int,cuda::thread_scope_device>(*x1).store(1,cuda::memory_order_relaxed);\ncuda::atomic_thread_fence(cuda::memory_order_seq_cst,cuda::thread_scope_device);\nint v1=cuda::atomic_ref<int,cuda::thread_scope_device>(*x0).load(cuda::memory_order_relaxed);\nout[1]=v1;\n}\n",
+  "build": {
+    "arch": "86",
+    "commands": [
+      [
+        "nvcc",
+        "-std=c++20",
+        "-O3",
+        "-arch=sm_86",
+        "-Xptxas=-O3",
+        "-ptx",
+        "roles.cu",
+        "-o",
+        "roles.ptx"
+      ],
+      [
+        "ptxas",
+        "-arch=sm_86",
+        "-O3",
+        "roles.ptx",
+        "-o",
+        "roles.cubin"
+      ],
+      [
+        "cuobjdump",
+        "--dump-sass",
+        "roles.cubin"
+      ]
+    ],
+    "compiler": "nvcc",
+    "hashes": {
+      "roles.cu": "e8849908669747bac0fc98f16be63a2580024e6f2a097e05c3b74f6e112bf418",
+      "roles.cubin": "1221e5b33f0f3ffe2beab6ffc4fb5c1275305b1727c0eaab24b19af8ce8d868e",
+      "roles.ptx": "c72d452c985b100bdd1e005787968445bf0868921b0f6cb13443ad24ffec4a35",
+      "roles.sass": "25cd446fe11b84f4175eeae9c391be2325a61e574fe470e1a69e9d29f6758182"
+    },
+    "key": "756c8ddfbbfa64d441152e995149ca83e8c84c826b0e29549fd7a1ebb8c1a147",
+    "logs": [
+      {
+        "exit": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      {
+        "exit": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      {
+        "exit": 0,
+        "stderr": "",
+        "stdout": ""
+      }
+    ],
+    "opt": 3,
+    "seconds": 2.903262362000021,
+    "status": "compiled",
+    "tools": {
+      "cuobjdump": "2498659e83ab63ffd63b560caf3078e2c8d2839aa331780d2861cdf485070485",
+      "nvcc": "0d3511aa5fe86ae6565618aeebbdd2a7e4fe8affa1980787071199e1cdae07dc",
+      "ptxas": "afd8d1e1fa6e310f7faee44f6621e4c1315fb7fd6da7d4d87414358e12a651dc"
+    },
+    "version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2026 NVIDIA Corporation\nBuilt on Tue_Jun_09_02:43:40_PM_PDT_2026\nCuda compilation tools, release 13.3, V13.3.73\nBuild cuda_13.3.r13.3/compiler.38244171_0",
+    "cached": true
+  },
+  "ptx": "//\n// Generated by NVIDIA NVVM Compiler\n//\n// Compiler Build ID: CL-38244171\n// Cuda compilation tools, release 13.3, V13.3.73\n// Based on NVVM 7.0.1\n//\n\n.version 9.3\n.target sm_86\n.address_size 64\n\n\t// .globl\trole0\n\n.visible .entry role0(\n\t.param .u64 role0_param_0,\n\t.param .u64 role0_param_1,\n\t.param .u64 role0_param_2\n)\n{\n\t.reg .b32 \t%r<3>;\n\t.reg .b64 \t%rd<5>;\n\n\n\tld.param.u64 \t%rd1, [role0_param_0];\n\tld.param.u64 \t%rd2, [role0_param_1];\n\tld.param.u64 \t%rd3, [role0_param_2];\n\tcvta.to.global.u64 \t%rd4, %rd3;\n\tmov.u32 \t%r1, 1;\n\t// begin inline asm\n\tst.relaxed.gpu.b32 [%rd1],%r1;\n\t// end inline asm\n\t// begin inline asm\n\tfence.sc.gpu;\n\t// end inline asm\n\t// begin inline asm\n\tld.relaxed.gpu.b32 %r2,[%rd2];\n\t// end inline asm\n\tst.global.u32 \t[%rd4], %r2;\n\tret;\n\n}\n\t// .globl\trole1\n.visible .entry role1(\n\t.param .u64 role1_param_0,\n\t.param .u64 role1_param_1,\n\t.param .u64 role1_param_2\n)\n{\n\t.reg .b32 \t%r<3>;\n\t.reg .b64 \t%rd<5>;\n\n\n\tld.param.u64 \t%rd2, [role1_param_0];\n\tld.param.u64 \t%rd1, [role1_param_1];\n\tld.param.u64 \t%rd3, [role1_param_2];\n\tcvta.to.global.u64 \t%rd4, %rd3;\n\tmov.u32 \t%r1, 1;\n\t// begin inline asm\n\tst.relaxed.gpu.b32 [%rd1],%r1;\n\t// end inline asm\n\t// begin inline asm\n\tfence.sc.gpu;\n\t// end inline asm\n\t// begin inline asm\n\tld.relaxed.gpu.b32 %r2,[%rd2];\n\t// end inline asm\n\tst.global.u32 \t[%rd4+4], %r2;\n\tret;\n\n}\n\n",
+  "ptx_sha256": "c72d452c985b100bdd1e005787968445bf0868921b0f6cb13443ad24ffec4a35",
+  "source": {
+    "model": "cuda",
+    "version": "single-writer-1",
+    "events": [
+      {
+        "role": 0,
+        "kind": "store",
+        "address": "x",
+        "order": "relaxed",
+        "scope": "device",
+        "register": null,
+        "value": 1
+      },
+      {
+        "role": 0,
+        "kind": "fence",
+        "address": null,
+        "order": "seq_cst",
+        "scope": "device",
+        "register": null,
+        "value": null
+      },
+      {
+        "role": 0,
+        "kind": "load",
+        "address": "y",
+        "order": "relaxed",
+        "scope": "device",
+        "register": "r0",
+        "value": null
+      },
+      {
+        "role": 1,
+        "kind": "store",
+        "address": "y",
+        "order": "relaxed",
+        "scope": "device",
+        "register": null,
+        "value": 1
+      },
+      {
+        "role": 1,
+        "kind": "fence",
+        "address": null,
+        "order": "seq_cst",
+        "scope": "device",
+        "register": null,
+        "value": null
+      },
+      {
+        "role": 1,
+        "kind": "load",
+        "address": "x",
+        "order": "relaxed",
+        "scope": "device",
+        "register": "r1",
+        "value": null
+      }
+    ],
+    "solver": "4.13.4",
+    "smt2": "(declare-fun rank_4 () Int)\n(declare-fun rank_1 () Int)\n(declare-fun written_2 () Bool)\n(declare-fun written_5 () Bool)\n(assert (distinct rank_1 rank_4))\n(assert (>= rank_1 0))\n(assert (< rank_1 2))\n(assert (>= rank_4 0))\n(assert (< rank_4 2))\n(assert (not (and written_2 false)))\n(assert (not (and (not written_2) false)))\n(assert (=> (not written_2) (< rank_1 rank_4)))\n(assert (not (and written_5 false)))\n(assert (not (and (not written_5) false)))\n(assert (=> (not written_5) (< rank_4 rank_1)))\n\n(check-sat)\n",
+    "states": {
+      "1,0": {
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "rf": [
+          [
+            "init:x",
+            5
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "fr": [
+          [
+            5,
+            0
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            3
+          ]
+        ],
+        "sw": [],
+        "hb": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "sc": [
+          4,
+          1
+        ],
+        "dependencies": []
+      },
+      "1,1": {
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "rf": [
+          [
+            3,
+            2
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "fr": [],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            3
+          ]
+        ],
+        "sw": [],
+        "hb": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "sc": [
+          4,
+          1
+        ],
+        "dependencies": []
+      },
+      "0,1": {
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "rf": [
+          [
+            "init:y",
+            2
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "fr": [
+          [
+            2,
+            3
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            3
+          ]
+        ],
+        "sw": [],
+        "hb": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            5
+          ]
+        ],
+        "sc": [
+          1,
+          4
+        ],
+        "dependencies": []
+      }
+    },
+    "terminal": "unsat after blocking each reads-from assignment",
+    "seconds": 0.014686081000000684
+  },
+  "target": {
+    "model": "ptx",
+    "version": "single-writer-1",
+    "events": [
+      {
+        "role": 0,
+        "kind": "store",
+        "address": "x",
+        "order": "relaxed",
+        "scope": "device",
+        "register": null,
+        "value": 1
+      },
+      {
+        "role": 0,
+        "kind": "fence",
+        "address": null,
+        "order": "seq_cst",
+        "scope": "device",
+        "register": null,
+        "value": null
+      },
+      {
+        "role": 0,
+        "kind": "load",
+        "address": "y",
+        "order": "relaxed",
+        "scope": "device",
+        "register": "r0",
+        "value": null
+      },
+      {
+        "role": 1,
+        "kind": "store",
+        "address": "y",
+        "order": "relaxed",
+        "scope": "device",
+        "register": null,
+        "value": 1
+      },
+      {
+        "role": 1,
+        "kind": "fence",
+        "address": null,
+        "order": "seq_cst",
+        "scope": "device",
+        "register": null,
+        "value": null
+      },
+      {
+        "role": 1,
+        "kind": "load",
+        "address": "x",
+        "order": "relaxed",
+        "scope": "device",
+        "register": "r1",
+        "value": null
+      }
+    ],
+    "solver": "4.13.4",
+    "smt2": "(declare-fun rank_4 () Int)\n(declare-fun rank_1 () Int)\n(declare-fun written_2 () Bool)\n(declare-fun written_5 () Bool)\n(assert (distinct rank_1 rank_4))\n(assert (>= rank_1 0))\n(assert (< rank_1 2))\n(assert (>= rank_4 0))\n(assert (< rank_4 2))\n(assert (let ((a!1 (or (and (< rank_4 rank_1) (< rank_1 rank_4))\n               (and (and (< rank_4 rank_1) (< rank_1 rank_4))\n                    (and (< rank_4 rank_1) (< rank_1 rank_4))))))\n  (not a!1)))\n(assert (not (and (< rank_1 rank_4) (< rank_4 rank_1))))\n(assert (not (and written_2 false)))\n(assert (not (and (not written_2) true (< rank_4 rank_1) true)))\n(assert (not (and written_5 false)))\n(assert (not (and (not written_5) true (< rank_1 rank_4) true)))\n(assert (not (and written_2 (not written_2) false)))\n(assert (not (and written_5 (not written_5) false)))\n\n(check-sat)\n",
+    "states": {
+      "0,1": {
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "rf": [
+          [
+            "init:y",
+            2
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "fr": [
+          [
+            2,
+            3
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            3
+          ]
+        ],
+        "sw": [],
+        "base": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "sc": [
+          1,
+          4
+        ],
+        "dependencies": []
+      },
+      "1,0": {
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "rf": [
+          [
+            "init:x",
+            5
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "fr": [
+          [
+            5,
+            0
+          ]
+        ],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            3
+          ]
+        ],
+        "sw": [],
+        "base": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "sc": [
+          4,
+          1
+        ],
+        "dependencies": []
+      },
+      "1,1": {
+        "po": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "rf": [
+          [
+            3,
+            2
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "fr": [],
+        "mo": [
+          [
+            "init:x",
+            0
+          ],
+          [
+            "init:y",
+            3
+          ]
+        ],
+        "sw": [],
+        "base": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            3,
+            2
+          ]
+        ],
+        "sc": [
+          4,
+          1
+        ],
+        "dependencies": []
+      }
+    },
+    "terminal": "unsat after blocking each reads-from assignment",
+    "seconds": 0.014121777999999807
+  },
+  "status": "refinement established within the supported bounded model",
+  "extra": []
+}

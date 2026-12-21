@@ -13,7 +13,7 @@ RMW = {"fetch_add", "exchange", "cas"}
 def needs_versions(s):
     seen = set()
     for o in s.ops:
-        if o.op in RMW:
+        if o.op in RMW or o.op == "red" or isinstance(o.value, str):
             return True
         if o.op == "store":
             if o.address in seen or o.value == s.memory[o.address].initial:
@@ -52,13 +52,23 @@ def encode(s, events, model):
         raise Unsupported("incomplete projection")
     pos = {i: z.Int(f"position_{i}") for i in memory}
     values = {i: z.BitVec(f"value_{i}", 32) for i in reads.values()}
+    dependencies = []
     active = {}
     stored = {}
     for i in memory:
         e = events[i]
         if e.kind == "load":
             continue
-        v = z.BitVecVal(e.value, 32)
+        if e.kind == "fetch_add" and e.register is None:
+            values[i] = z.BitVec(f"value_{i}", 32)
+        if isinstance(e.value, str):
+            origin = reads[e.value]
+            if (origin, i) not in po or e.kind != "store":
+                raise Unsupported("invalid data dependency")
+            dependencies.append([origin, i])
+            v = values[origin]
+        else:
+            v = z.BitVecVal(e.value, 32)
         active[i] = z.BoolVal(True)
         if e.kind == "fetch_add":
             v = values[i] + v
@@ -121,6 +131,14 @@ def encode(s, events, model):
 
     # Only a successful source RMW can extend a release sequence.
     # Each intermediate vertex of an rf path must both read and write.
+    if dependencies:
+        # No self-justifying copies. Do not include independent po edges here.
+        data_rf = closure(
+            {**rf, **{(i, j): z.BoolVal(True) for i, j in dependencies}}, n, z
+        )
+        for i in ids:
+            if (i, i) in data_rf:
+                solver.add(z.Not(data_rf[i, i]))
     obs = closure(rf, n, z)
     sync = {}
     fences = [i for i, e in enumerate(events) if e.kind == "fence"]
@@ -208,7 +226,7 @@ def encode(s, events, model):
             "writes": {
                 str(i): signed(m.eval(stored[i])) for i, c in active.items() if yes(c)
             },
-            "dependencies": [],
+            "dependencies": dependencies,
         }
 
     return solver, [values[reads[k]] for k in s.regs], graph
