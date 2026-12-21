@@ -14,6 +14,10 @@
 |F. Artifact|Source and study data, reproduction scripts, reviewed documentation, references, figures and a compiled preliminary manuscript accompany this report. The archive is produced from Git.|
 |G. Verification|Internal adversarial review and regression fixes completed. There are no known open critical or high-severity findings within the claimed subset. Independent external review and hosted CI are outstanding.|
 
+## Full catalog at 2b247d5
+
+A clean export passed 344 tests and 5/5 CTest checks. The unpacked source distribution passed 332 host tests with 12 GPU tests deselected. An independent cold build reproduced all 51 PTX digests and all 255 case/tuple combinations. There are 49 direct CUDA refinements plus two CUDA counterparts for PTX-only operations. See [compiler validation](compiler-validation.md) for the five added probes, 4.8 million separate GPU observations, negative controls and restrictions. No general equivalence of red with atom is claimed. Optional Clang CUDA checks remain unavailable.
+
 ## Multi-writer and RMW extension
 
 A clean export of c7350fc passed 316 tests and 5/5 CTest checks. The unpacked source passed 309 host tests with seven GPU tests deselected. The [extension results](compiler-validation.md) cover 46 bounded catalog checks, a weakened release control and 7.2 million measured observations across the six newly supported cases. These measurements are separate from the original study.

@@ -27,6 +27,18 @@ bash scripts/research.sh cpu
 
 The snapshot is fixed. Its checker requires 61 completed semantic records and compares three paired campaign summaries. Inspect research/results.json for raw per-strategy growth curves, solver timings, the reduction trace, mutation results and generated examples. research/executions.json adds the actual compiler probes and paired trial rows. Replay reconstructs SMT assignments and cross-checks the 40 catalog outcomes against the finite history model. These checks cannot authenticate the recording machine or prove device execution independently. Host tests requiring Herd skip if it is absent.
 
+## Extended catalog reproduction
+
+Use the research environment above. The first command checks archived states, graphs, negative controls, trial accounting and any available live Herd tests without requiring a GPU. The compiler comparison requires NVCC and Herd7. The last command requires the GPU and consumes the preceding comparison file.
+
+```bash
+python -m pytest -q -m 'not gpu' tests/test_versions.py tests/test_remaining.py
+PYTHONPATH=. python scripts/validate_versions.py
+PYTHONPATH=. python scripts/validate_remaining.py
+```
+
+The compiler comparison produces build/versions/summary.json. Expect 49 direct checks plus two counterpart checks, with 255 case/tuple combinations. The measurements produce build/versions/remaining-gpu.json. Expect 24 runs of 200,000 measured instances each. Histograms may vary. Add --gpu to validate_versions.py for the six earlier GPU cases. See [compiler validation](compiler-validation.md) for interpretation.
+
 ## Compile and run separately
 
 ```bash
