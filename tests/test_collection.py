@@ -30,6 +30,26 @@ def test_protocol():
             parse(bad, spec, 2)
 
 
+@pytest.mark.parametrize(
+    ("option", "value"),
+    [
+        ("batch", 1.5),
+        ("block", True),
+        ("delay", 0.0),
+        ("memory", 2.5),
+        ("trials", 1.5),
+        ("warmup", False),
+        ("seed", True),
+        ("iterations", 1.5),
+        ("timeout", float("inf")),
+        ("timeout", float("nan")),
+    ],
+)
+def test_execute_rejects_invalid_numeric_parameters(option, value):
+    with pytest.raises((TypeError, ValueError)):
+        list(execute([read("MP_ar")], "cuda", **{option: value}))
+
+
 @pytest.mark.gpu
 @pytest.mark.parametrize("backend", ["cuda", "ptx"])
 def test_collectors(tmp_path, backend):
