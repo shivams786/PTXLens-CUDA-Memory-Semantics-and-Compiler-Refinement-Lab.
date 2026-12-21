@@ -1,4 +1,21 @@
-# Independent technical audit of GPU Memory Model Lab
+# Adversarial review of the semantic verification engine
+
+Applied to research/semantic-verification after implementation. This is an internal adversarial pass, not an external certification. The earlier release audit is preserved below. Its line numbers and historical measurements refer to 50f4b82. The additional review covers code through 75aa501 and evidence through 20047ee.
+
+|ID and severity|Affected area and reproduction|Corrective action and verification|
+|---|---|---|
+|S1 Medium|gmml/semantics.py, solve. Serialize the same MP constraints before and after another Z3 query. Early benchmark output used unstable internal symbol numbering and valid replay failed.|Use the solver expression form and explicit check command. Independent processes replayed all 61 completed bundles.|
+|S2 High|gmml/refinement.py 93 onward. Alter reachability, SC ranks or the exclusion evidence while keeping a stored state set. A prior replay implementation checked only selected graph edges.|Recompute reachability, check the SC permutation and the exclusion core, and check matching sidecars. tests/test_semantics.py test_evidence_integrity rejects all four corruptions.|
+|S3 High|gmml/investigate.py 167 onward. Return a different extra tuple after deleting a role. The original predicate accepted any extra tuple under the same edit.|Require intersection with the original violation projected onto remaining registers. test_formal_reducer rejects the substituted discrepancy. The live reducer again returned four operations with 10.|
+|S4 High|gmml/research_cli.py 26 onward. Insert an unexpected generated hardware tuple or a metamorphic candidate into an evaluation. The initial exit gate considered only catalog violations and mutation mismatches.|Gate generated observations, invalid rows, mapped comparisons and native candidate violations. test_study_gate exercises both added failure types.|
+|S5 Medium|gmml/generation.py 83–112. Generate long roles until late primary loads compete with extra result producers. Counting previously defined registers did not necessarily reserve the required load.|Track mandatory load identity and reserve remaining slots. tests/test_generation.py tests 130 seeded cases up to eight operations per role. Regenerated the 10,000 candidates and reran the selected GPU subset.|
+|S6 Low|gmml/dashboard.py, campaign table. Run scripts/dashboard_check.py with nested compiler command metadata. Arrow reported incompatible types.|Encode nested fields as JSON for the table. The dashboard rerun loaded 147 existing records and the research ledger without an Arrow conversion error.|
+|S7 Medium|gmml/probes.py 54 onward and gmml/semantics.py 61 onward. Compare independent entries to a full harness kernel or change CUDA headers with the same compiler executables. Isolation can change optimization, and the cache key does not fingerprint every header.|Keep the separate-kernel assumption explicit. Use a fresh export after changing header sets. The isolated export passed, but full-harness correspondence is unverified.|
+|S8 Medium|gmml/generation.py features and gmml/adaptive.py 45–110. Compare the recorded three-seed endpoints.|A sampled feature count is not detection power. Report the negative results. No efficacy claims. See research-evaluation.md for proposed independent follow-up controls.|
+
+The source model is a documented bounded interpretation. The hardware sample, archived PTX mapping, and Z3 constraints answer different questions. The review identified no confirmed external compiler defect. See [formal audit](formal-model-audit.md) and [limitations](limitations.md). Private artifacts remain outside the public snapshot.
+
+## Earlier independent technical audit of GPU Memory Model Lab
 
 Baseline bc150dd was the only local commit, with 133 tracked files, clean main and no remote. Scope included the YAML catalog, both generators, runtime, record and analysis paths, models, diagnostics, tests, packaging, workflow, documentation and repository metadata. This is a source and experimental review. It cannot establish absence of all bugs. Line references below use the corrected tree unless marked baseline. The [GPU evidence](gpu-validation.md), [research comparison](research-gap-analysis.md) and [release assessment](publication-readiness.md) are companion reports.
 

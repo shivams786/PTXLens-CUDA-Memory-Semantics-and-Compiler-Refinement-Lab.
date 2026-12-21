@@ -1,4 +1,18 @@
-# GPU validation
+# GPU validation for the semantic engine
+
+The new campaign used the same RTX 2050, Ubuntu WSL2, driver 610.78 and NVCC 13.3.73. Three disjoint measured sets contribute **5,600,000 valid CUDA observations**, excluding pilots, diagnostics, warmups, earlier audit data and reduction trials. The selected generated cohort changed after fixing a load reservation in generation. Only the final eight cases are counted.
+
+|Set|Instances|Finding|
+|---|---:|---|
+|Generated probes executed using the native harness|800,000|Eight programs, two trials each. All observed tuples had a source witness in the bounded model.|
+|Paired scheduler comparison|3,600,000|Six trials per policy and seed, 100,000 each. Both policies found three tuples and no SB 00.|
+|MP property-filtered alternatives|1,200,000|Four alternatives, three trials each. All observed 00. None exercised a successful flag read.|
+
+The GPU scheduler records complete trial summaries and compiler identities in research/executions.json. See [research evaluation](research-evaluation.md) for rates, times and censoring. The separate RMW_red positive control continued to produce its allowed value after reducing to a 33-thread block, 512 batch and 4096 instances per trial. That reduction is a sensitivity screen only.
+
+The new verification reran make gpu and scripts/check-tools.sh. All five CTest entries, CUDA and PTX memcheck, both collector sanitizer matrices and both Nsight Compute smoke profiles succeeded. The original shared-memory diagnostic was not rerun as part of this stage. Its prior detailed investigation follows. No fresh Nsight Systems trace was collected.
+
+## Earlier audit measurements at 50f4b82
 
 ## Environment and provenance
 

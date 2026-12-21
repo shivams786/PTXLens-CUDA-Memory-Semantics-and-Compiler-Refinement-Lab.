@@ -60,9 +60,11 @@ jobs:
       - name: Verify the standalone wheel with core dependencies only
         run: |
           python -m venv "$RUNNER_TEMP/wheel"
-          "$RUNNER_TEMP/wheel/bin/python" -m pip install dist/*.whl
+          "$RUNNER_TEMP/wheel/bin/python" -m pip install --force-reinstall dist/*.whl
           "$RUNNER_TEMP/wheel/bin/python" -m pip check
           "$RUNNER_TEMP/wheel/bin/python" -I scripts/check_distribution.py
+          "$RUNNER_TEMP/wheel/bin/python" -m pip install z3-solver==4.13.4.0
+          "$RUNNER_TEMP/wheel/bin/python" -I scripts/check_study.py
       - name: Test from the unpacked source distribution
         run: |
           mkdir "$RUNNER_TEMP/source"

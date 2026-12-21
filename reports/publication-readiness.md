@@ -1,4 +1,21 @@
-# Publication readiness
+# Publication readiness for 2.0 research branch
+
+**Conditional release as an experimental artifact.** The new branch preserves the initial audited corrections. The 2.0 name describes the research platform. Python distribution metadata retains the baseline 0.1.0 version pending a release decision. Do not publish a wheel over an existing version.
+
+|Audience|Assessment|
+|---|---|
+|GitHub source release|Ready for maintainer review with the attached limitations. Keep raw build caches private. No remote or publication was configured.|
+|Engineering portfolio|Suitable with measured scope and negative results. Use the interview guide.|
+|Reproducible artifact|Local reproduction and offline replay verified. Independent end-to-end reproduction outside the development host remains outstanding.|
+|Workshop|Preliminary methodology draft for feedback. More evidence is needed for an efficacy claim.|
+|Conference|Hold. No priority result, held-out detection advantage, multi-device validation or independent compiler defect demonstrated.|
+|Independent technical review|Ready. Review the PTX composition assumption, source abstraction and cross-checking boundaries first.|
+
+Core license inventory from the earlier audit remains applicable. Z3 is added as the optional pinned research dependency under the [upstream MIT license](https://github.com/Z3Prover/z3/blob/master/LICENSE.txt). Tectonic and the TeX distribution are external build tools. No compiler or solver executables are packaged in the source archive. The new evidence contains emitted role source, PTX and hashes, sanitized metadata and measured rows. Do not assume arbitrary user-generated evidence is scrubbed. The package scan is a heuristic, not certification of licensing or origin.
+
+See [artifact evaluation](artifact-evaluation.md), [formal audit](formal-model-audit.md), [research findings](research-evaluation.md) and [limitations](limitations.md). The earlier assessment below is historical and its test counts and release instructions applied to the prior tree.
+
+## Earlier publication readiness at 50f4b82
 
 **Conditional go for a scoped, experimental research and teaching artifact after the reviewed changes are included. Hold claims of conformance, novelty, statistically independent trials or fully clean sanitizer results.** The original bc150dd alone has reproducible false-success paths. Five high-severity issues and a runtime input defect were corrected locally. The [finding register](final-technical-audit.md) gives locations, reproductions, fixes and residual risks. No critical defect was confirmed. There has been no publication, push or remote setup.
 
