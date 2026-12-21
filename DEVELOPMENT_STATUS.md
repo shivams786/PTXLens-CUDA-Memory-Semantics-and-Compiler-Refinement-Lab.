@@ -236,3 +236,11 @@ Inspected NVCC probe output for add, CAS and exchange. Added a separate symbolic
 ### GPU and integration checks
 
 The RTX 2050 completed 36 runs covering six cases, two backends and three placements. All 7,200,000 measured observations were valid and within the compared register sets. Of 288 batches, 96 had verified GPU reductions and 192 required exact host recounts. The full suite passed 315 tests before the archive consistency test was added. All 27 focused tests including that test passed. CTest passed 5/5. CUDA and PTX smoke checks passed under Compute Sanitizer and both Nsight Compute runs collected metrics. The original 61 completed bundles replayed. See reports/compiler-validation.md for exact commands and qualifications. Clean archive verification pending.
+
+### Extension verification complete at c7350fc
+
+A clean Git export passed 316 pytest tests with no skips, compiled both GPU smoke executables and passed 5/5 CTest checks. Strict MkDocs, wheel and source builds, Twine and installed wheel checks passed. The unpacked source distribution passed 309 host tests with seven GPU tests deselected. The installed distribution replayed all 61 completed original records after solver installation. Ruff lint and format, clang-format, pip check, research replay and the standalone versioned negative replay passed.
+
+Repeated the live comparison with PYTHONPATH=. python scripts/validate_versions.py --out build/live-final. All 46 cases reproduced the archived state sets, schema, spec, PTX and litmus hashes with 243 case/tuple combinations. The synthetic release weakening admitted 1,1,0 and 1,2,0. Append --gpu to rerun the concurrent measurement campaign. The six new positive bundles, negative control, Herd output and portable trial histograms are under research/versions. The original study remains separate.
+
+The current bound is ten source operations, six returned values and twenty target events. CO_thread, LB_dependency, MP_shared, RMW_red and SB_membar remain unsupported by refinement. Failed CAS version identity is an assumption and the local Herd CAT only checks reviewed projections. Inspection found a predicated aggregate add sequence in probe SASS. No PTX-to-SASS equivalence or hardware proof is claimed. No push or publication.
