@@ -318,3 +318,9 @@ Completed 51 O3 probes per compiler and toolkit on sm_86, including assembly, di
 ### Regression and reproduction
 
 At 2b2c147 a clean Git archive passed 390 tests. All 22 new tests passed, including offline replay of ten bundles, rejection of malformed LLVM forms and fresh compilation of the original three pairs. A second fresh CUDA 13.2 installation using the six packages listed in reports/compiler-validation.md also passed the three live pairs. Both gmml differential MP_ar and the three-case Herd7 comparison succeeded with 13.2. The workspace GPU build passed 5/5 CTest, the CUDA and PTX smoke sanitizer checks and Nsight metric collection succeeded, and the six LB diagnostic comparisons replayed. No Clang role was launched on hardware. The earlier shared-memory Racecheck limitation is unchanged.
+
+### Clang CUDA verification complete
+
+All three original blockers are resolved in the configured WSL research environment. The 13.2 comparison completed without diagnostics. Clang 23.1.8 warns on all 51 system CUDA 13.3 builds, so use CUDA 13.2 for the primary result. The 51 pairs include two explicit CUDA counterparts. No extra register tuples were found in the bounded comparison. Research summaries and ten replayable bundles are in research/clang. See reports/compiler-validation.md for setup, commands, disassembly differences and interpretation limits.
+
+Clean export 2b2c147 also passed 5/5 CTest, strict MkDocs, wheel and sdist builds, strict Twine, isolated wheel checks and 61 historical bundle replays from both the export and installed wheel. Unpacked sdist passed 373 host tests with 17 GPU-marked tests deselected. Ruff lint and format, clang-format, pip check, the updated strict docs build, Git integrity and source archive screening passed. Later commits only document the results. No remote, push or publication.
