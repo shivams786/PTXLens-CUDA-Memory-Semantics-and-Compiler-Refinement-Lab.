@@ -177,10 +177,14 @@ def binary_hash(path):
 def compile_specs(
     specs, b, arch=None, opt=3, inspect=None, layout="compact", uniform=False
 ):
+    return compile_source(generate(specs, b, layout, uniform), arch, opt, inspect)
+
+
+def compile_source(source, arch=None, opt=3, inspect=None):
+    """Build a generated lab harness with the standard cache and inspection tools."""
     arch = arch or arch_default()
     if not re.fullmatch(r"\d{2,3}", arch) or int(arch) < 70 or opt not in range(4):
         raise ValueError("invalid architecture or optimization")
-    source = generate(specs, b, layout, uniform)
     version = capture("nvcc", "--version")
     args = [
         "nvcc",

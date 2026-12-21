@@ -262,3 +262,17 @@ A clean Git export passed 344 pytest tests with no skips and 5/5 CTest checks. S
 A second clean export without the compiler cache reproduced all 51 specification, litmus and PTX hashes and register sets. The compiler study passed nine NVCC configurations and 15 metamorphic checks. All 16 mutation classifications matched expectations, with ten violations, three equivalent cases, two unsupported edits and one incomplete mapping. The reducer retained the violation with four of six operations. All three optional Clang attempts reported compiler unavailable.
 
 Current coverage is 49 direct CUDA checks plus two explicit counterparts, not a claim that NVCC emitted red or membar.gl. See reports/compiler-validation.md and docs/research/semantics.md for interpretation. Reproduce from the research environment with PYTHONPATH=. python scripts/validate_versions.py followed by PYTHONPATH=. python scripts/validate_remaining.py. Run python -m pytest -q -ra, make gpu and bash scripts/check-tools.sh for regression gates. No remote was configured or used.
+
+## LB_dependency exposure study in progress
+
+The target requires the constant x store to feed the other role's x load, then its dependent y store to feed the first role's y load. Ordinary interleaving order closes a cycle. The data-dependency graph does not. Planned tests compare separate warps and CTAs, word spacing, timing skew, a delayed y address, two copies, independent stores and explicit writer-first controls. Control events are never counted as target hits.
+
+### LB_dependency measurements and model sensitivity
+
+The first CUDA disassembly showed ptxas folding the constant multiply chain. Retained that treatment and added a zero-preserving nonlinear chain. The final 56 trials across seven variants measured 14,680,064 instances including controls. The four target-preserving treatments had zero (1,1) in 8,388,608. The explicitly reordered control had 9,046 (1,1) in 2,097,152, with hits in all eight control trials. The independent-store and two-copy controls each ran 2,097,152 instances.
+
+Herd7 7.59 ran four separately written tests under four models. The catalog CAT and c11_orig allowed the target. SC and RC11 excluded it. c11_orig returned a symbolic S8=S8 row on the two-copy control. The initial integer parser rejected this row. Preserve its raw output and leave that model/control combination unresolved. Verification and evidence audit in progress.
+
+### LB integration checks
+
+All 13 focused tests passed including fresh CUDA and PTX builds and non-warp-sized tails. The nonlinear address kernel retained 32 dependent IMAD operations in SASS for both placements and backends. Each of the four combinations passed memcheck and initcheck on 4,099 instances with three verified batches. CTest passed 5/5. Standard sanitizer and Nsight Compute smoke checks passed. All 448 measured batches matched host recounts with no fallback. Full clean export and catalog checks pending.
