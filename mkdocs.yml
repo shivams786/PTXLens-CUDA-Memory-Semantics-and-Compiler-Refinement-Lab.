@@ -1,6 +1,7 @@
 site_name: GPU Memory Model Lab
 nav:
   - Reproduction: reproduction.md
+  - Technical ownership: ownership.md
   - Method: index.md
   - Verification audit: acceptance.md
   - Oracle: models.md

@@ -144,6 +144,24 @@ def execute(
     uniform=False,
     aggregation="host",
 ):
+    integer_parameters = {
+        "batch": batch,
+        "block": block,
+        "delay": delay,
+        "memory": memory,
+        "trials": trials,
+        "warmup": warmup,
+    }
+    if any(type(value) is not int for value in integer_parameters.values()):
+        raise TypeError(
+            "batch, block, delay, memory, trials and warmup must be integers"
+        )
+    if seed is not None and type(seed) is not int:
+        raise TypeError("seed must be an integer")
+    if iterations is not None and type(iterations) is not int:
+        raise TypeError("iterations must be an integer")
+    if isinstance(timeout, bool) or not isinstance(timeout, (int, float)):
+        raise TypeError("timeout must be a finite positive number")
     if not (
         aggregation in ("host", "gpu", "verify")
         and 1 <= batch <= 1000000
@@ -152,6 +170,7 @@ def execute(
         and 1 <= memory <= 4096
         and trials >= 1
         and warmup >= 0
+        and math.isfinite(timeout)
         and timeout > 0
         and (seed is None or 0 <= seed < 2**32)
         and (iterations is None or 1 <= iterations <= 10**12)
