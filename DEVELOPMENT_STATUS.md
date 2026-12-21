@@ -282,3 +282,15 @@ All 13 focused tests passed including fresh CUDA and PTX builds and non-warp-siz
 Clean export results were 357 pytest passes, 5/5 CTest passes, strict MkDocs and Twine checks, installed wheel checks, 61 original evidence replays and 343 unpacked host passes with 14 GPU tests deselected. Live validation reproduced 51 PTX hashes and all 255 catalog case/tuple combinations. Nine NVCC matrix checks, 15 metamorphic comparisons and all 16 expected mutation classifications passed. Three optional Clang CUDA attempts reported compiler unavailable. Ruff, clang-format, pip check and offline LB replay succeeded.
 
 See docs/research/load-buffering.md for trial and model tables. Run PYTHONPATH=. python scripts/lb_study.py --replay research/lb for offline replay or PYTHONPATH=. python scripts/lb_study.py --gpu for fresh Herd and GPU trials. The RTX 2050 disassembly retained B's load before its store. Delaying the load address also reduced the observed frequency of (1,0), consistent with holding up B's store. Issue and visibility order were not directly measured. No hardware impossibility or general PTX proof follows. Historical studies, warmups and the pilot are excluded from these measured counts. No push or publication.
+
+## LB_dependency model disagreement investigation
+
+Reviewed NVIDIA CUDA 13.3 scope and atomic ABI documentation, PTX ISA 9.3 §§8.9–8.10, C++20 draft N4861 and the installed Herd7 model files. The installed RC11 checks acyclicity of sequenced-before plus reads-from. A diagnostic run skipping only its no-thin-air check admitted (1,1). This diagnostic is not a baseline model result. Reciprocal control, independent candidate checks and full verification pending.
+
+### Reciprocal rule test and language derivations
+
+Six fresh diagnostic comparisons matched. RC11 with its named no-thin-air check skipped admitted 11 for the one-copy and two-constant inputs. A temporary local CAT using all program-order edges instead of data edges removed 11 from both. Neither intervention changed the writer-first control. The baseline CAT and installed models were left intact. Independent CUDA read selection and PTX local orders each gave four histories with three projected tuples (00, 10, 11). Six SC schedules gave only 00 and 10. An empty-cache NVCC sm_86 build matched the archived source and PTX hashes. Added a digest-bound oracle decision for the reviewed case, with regression checks and broader verification pending.
+
+### LB regression checks
+
+The first SC multiplicity assertion incorrectly expected a 3/3 split. Explicitly listed all six schedules and corrected the test. Only CDAB puts D before A, so five produce 00 and one produces 10. The allowed sets were unchanged. All 11 focused tests passed on rerun, including live perturbations and evidence tampering. Across 323 PTX candidate tuples the current default oracle returned 239 allowed, 53 forbidden and 31 unknown. Every definite decision agreed with the finite PTX enumerator. This run includes earlier oracle improvements beyond the original catalog report.

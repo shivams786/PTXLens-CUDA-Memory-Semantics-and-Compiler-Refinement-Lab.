@@ -1,0 +1,323 @@
+{
+  "baseline": {
+    "herd": "7.59, Rev: exported",
+    "catalog": [
+      "0,0",
+      "1,0",
+      "1,1"
+    ],
+    "cases": {
+      "separated": {
+        "litmus": "C Study_separated\n{x=0; y=0;}\nP0 (atomic_int *x, atomic_int *y) {\n  int r0 = atomic_load_explicit(x, memory_order_relaxed);\n  atomic_store_explicit(y, r0, memory_order_relaxed);\n}\nP1 (atomic_int *x, atomic_int *y) {\n  int r1 = atomic_load_explicit(y, memory_order_relaxed);\n  atomic_store_explicit(x, 1, memory_order_relaxed);\n}\nexists (0:r0=1 /\\ 1:r1=1)\n",
+        "models": {
+          "ptx-pairs.cat": {
+            "sha256": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+            "raw": "Test Study_separated Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_separated Sometimes 1 3\nTime Study_separated 0.00\nHash=acf0db6f14b5abbb19c50960f74e8bb9\n\n",
+            "states": [
+              "0,0",
+              "1,0",
+              "1,1"
+            ]
+          },
+          "sc.cat": {
+            "sha256": "fdca7a72f4c015a9763b339ddfda789a44c2f569cb64cb84e44143406eab3dd1",
+            "raw": "Test Study_separated Allowed\nStates 2\n0:r0=0; 1:r1=0;\n0:r0=1; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_separated Never 0 3\nTime Study_separated 0.01\nHash=acf0db6f14b5abbb19c50960f74e8bb9\n\n",
+            "states": [
+              "0,0",
+              "1,0"
+            ]
+          },
+          "c11_orig.cat": {
+            "sha256": "be797f791381f63fe3451f0e29018636a970b05fb2e638ca1db250e087abb19c",
+            "raw": "Test Study_separated Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_separated Sometimes 1 3\nTime Study_separated 0.00\nHash=acf0db6f14b5abbb19c50960f74e8bb9\n\n",
+            "states": [
+              "0,0",
+              "1,0",
+              "1,1"
+            ]
+          },
+          "rc11.cat": {
+            "sha256": "62a095a30700722d4cf08a5ca4ee5bf6e76466a4c056bea1047c4ea8cd4d6128",
+            "raw": "Test Study_separated Allowed\nStates 2\n0:r0=0; 1:r1=0;\n0:r0=1; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_separated Never 0 3\nTime Study_separated 0.00\nHash=acf0db6f14b5abbb19c50960f74e8bb9\n\n",
+            "states": [
+              "0,0",
+              "1,0"
+            ]
+          }
+        }
+      },
+      "independent": {
+        "litmus": "C Study_independent\n{x=0; y=0;}\nP0 (atomic_int *x, atomic_int *y) {\n  int r0 = atomic_load_explicit(x, memory_order_relaxed);\n  atomic_store_explicit(y, 1, memory_order_relaxed);\n}\nP1 (atomic_int *x, atomic_int *y) {\n  int r1 = atomic_load_explicit(y, memory_order_relaxed);\n  atomic_store_explicit(x, 1, memory_order_relaxed);\n}\nexists (0:r0=1 /\\ 1:r1=1)\n",
+        "models": {
+          "ptx-pairs.cat": {
+            "sha256": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+            "raw": "Test Study_independent Allowed\nStates 4\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_independent Sometimes 1 3\nTime Study_independent 0.00\nHash=b88d9756f288a2903e550f1d1efd98f2\n\n",
+            "states": [
+              "0,0",
+              "0,1",
+              "1,0",
+              "1,1"
+            ]
+          },
+          "sc.cat": {
+            "sha256": "fdca7a72f4c015a9763b339ddfda789a44c2f569cb64cb84e44143406eab3dd1",
+            "raw": "Test Study_independent Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_independent Never 0 3\nTime Study_independent 0.00\nHash=b88d9756f288a2903e550f1d1efd98f2\n\n",
+            "states": [
+              "0,0",
+              "0,1",
+              "1,0"
+            ]
+          },
+          "c11_orig.cat": {
+            "sha256": "be797f791381f63fe3451f0e29018636a970b05fb2e638ca1db250e087abb19c",
+            "raw": "Test Study_independent Allowed\nStates 4\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_independent Sometimes 1 3\nTime Study_independent 0.01\nHash=b88d9756f288a2903e550f1d1efd98f2\n\n",
+            "states": [
+              "0,0",
+              "0,1",
+              "1,0",
+              "1,1"
+            ]
+          },
+          "rc11.cat": {
+            "sha256": "62a095a30700722d4cf08a5ca4ee5bf6e76466a4c056bea1047c4ea8cd4d6128",
+            "raw": "Test Study_independent Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_independent Never 0 3\nTime Study_independent 0.00\nHash=b88d9756f288a2903e550f1d1efd98f2\n\n",
+            "states": [
+              "0,0",
+              "0,1",
+              "1,0"
+            ]
+          }
+        }
+      },
+      "two_copies": {
+        "litmus": "C Study_two_copies\n{x=0; y=0;}\nP0 (atomic_int *x, atomic_int *y) {\n  int r0 = atomic_load_explicit(x, memory_order_relaxed);\n  atomic_store_explicit(y, r0, memory_order_relaxed);\n}\nP1 (atomic_int *x, atomic_int *y) {\n  int r1 = atomic_load_explicit(y, memory_order_relaxed);\n  atomic_store_explicit(x, r1, memory_order_relaxed);\n}\nexists (0:r0=1 /\\ 1:r1=1)\n",
+        "models": {
+          "ptx-pairs.cat": {
+            "sha256": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+            "raw": "Test Study_two_copies Allowed\nStates 1\n0:r0=0; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_two_copies Never 0 3\nTime Study_two_copies 0.00\nHash=d34af609698efd24c506c11c131d3f3f\n\n",
+            "states": [
+              "0,0"
+            ]
+          },
+          "sc.cat": {
+            "sha256": "fdca7a72f4c015a9763b339ddfda789a44c2f569cb64cb84e44143406eab3dd1",
+            "raw": "Test Study_two_copies Allowed\nStates 1\n0:r0=0; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_two_copies Never 0 3\nTime Study_two_copies 0.00\nHash=d34af609698efd24c506c11c131d3f3f\n\n",
+            "states": [
+              "0,0"
+            ]
+          },
+          "c11_orig.cat": {
+            "sha256": "be797f791381f63fe3451f0e29018636a970b05fb2e638ca1db250e087abb19c",
+            "raw": "Test Study_two_copies Allowed\nStates 2\n0:r0=S8; 1:r1=S8;\n0:r0=0; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 4\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_two_copies Never 0 4\nTime Study_two_copies 0.00\nHash=d34af609698efd24c506c11c131d3f3f\n\n",
+            "states": null
+          },
+          "rc11.cat": {
+            "sha256": "62a095a30700722d4cf08a5ca4ee5bf6e76466a4c056bea1047c4ea8cd4d6128",
+            "raw": "Test Study_two_copies Allowed\nStates 1\n0:r0=0; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_two_copies Never 0 3\nTime Study_two_copies 0.00\nHash=d34af609698efd24c506c11c131d3f3f\n\n",
+            "states": [
+              "0,0"
+            ]
+          }
+        }
+      },
+      "writer_first": {
+        "litmus": "C Study_writer_first\n{x=0; y=0;}\nP0 (atomic_int *x, atomic_int *y) {\n  int r0 = atomic_load_explicit(x, memory_order_relaxed);\n  atomic_store_explicit(y, r0, memory_order_relaxed);\n}\nP1 (atomic_int *x, atomic_int *y) {\n  atomic_store_explicit(x, 1, memory_order_relaxed);\n  int r1 = atomic_load_explicit(y, memory_order_relaxed);\n}\nexists (0:r0=1 /\\ 1:r1=1)\n",
+        "models": {
+          "ptx-pairs.cat": {
+            "sha256": "1f392d5ad0ae84eb3796291e93b7226dfa9c828955f6f89ba44086c34a1d58eb",
+            "raw": "Test Study_writer_first Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_writer_first Sometimes 1 3\nTime Study_writer_first 0.01\nHash=23f7d70f6bce6b1a2f510bcefd26eb40\n\n",
+            "states": [
+              "0,0",
+              "1,0",
+              "1,1"
+            ]
+          },
+          "sc.cat": {
+            "sha256": "fdca7a72f4c015a9763b339ddfda789a44c2f569cb64cb84e44143406eab3dd1",
+            "raw": "Test Study_writer_first Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_writer_first Sometimes 1 3\nTime Study_writer_first 0.00\nHash=23f7d70f6bce6b1a2f510bcefd26eb40\n\n",
+            "states": [
+              "0,0",
+              "1,0",
+              "1,1"
+            ]
+          },
+          "c11_orig.cat": {
+            "sha256": "be797f791381f63fe3451f0e29018636a970b05fb2e638ca1db250e087abb19c",
+            "raw": "Test Study_writer_first Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_writer_first Sometimes 1 3\nTime Study_writer_first 0.00\nHash=23f7d70f6bce6b1a2f510bcefd26eb40\n\n",
+            "states": [
+              "0,0",
+              "1,0",
+              "1,1"
+            ]
+          },
+          "rc11.cat": {
+            "sha256": "62a095a30700722d4cf08a5ca4ee5bf6e76466a4c056bea1047c4ea8cd4d6128",
+            "raw": "Test Study_writer_first Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_writer_first Sometimes 1 3\nTime Study_writer_first 0.00\nHash=23f7d70f6bce6b1a2f510bcefd26eb40\n\n",
+            "states": [
+              "0,0",
+              "1,0",
+              "1,1"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "derivation": {
+    "cuda": [
+      {
+        "tuple": "0,0",
+        "rf": [
+          [
+            "Ix",
+            "A"
+          ],
+          [
+            "Iy",
+            "C"
+          ]
+        ]
+      },
+      {
+        "tuple": "0,0",
+        "rf": [
+          [
+            "Ix",
+            "A"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ]
+      },
+      {
+        "tuple": "1,0",
+        "rf": [
+          [
+            "D",
+            "A"
+          ],
+          [
+            "Iy",
+            "C"
+          ]
+        ]
+      },
+      {
+        "tuple": "1,1",
+        "rf": [
+          [
+            "D",
+            "A"
+          ],
+          [
+            "B",
+            "C"
+          ]
+        ]
+      }
+    ],
+    "ptx": [
+      {
+        "tuple": "0,0",
+        "x": "AD",
+        "y": "CB",
+        "causal": [
+          "AB",
+          "CD"
+        ],
+        "support": [
+          "AB"
+        ]
+      },
+      {
+        "tuple": "0,0",
+        "x": "AD",
+        "y": "BC",
+        "causal": [
+          "AB",
+          "BD",
+          "CD"
+        ],
+        "support": [
+          "AB",
+          "BC"
+        ]
+      },
+      {
+        "tuple": "1,0",
+        "x": "DA",
+        "y": "CB",
+        "causal": [
+          "AB",
+          "CD",
+          "DB"
+        ],
+        "support": [
+          "AB",
+          "DA"
+        ]
+      },
+      {
+        "tuple": "1,1",
+        "x": "DA",
+        "y": "BC",
+        "causal": [
+          "AB",
+          "BD",
+          "CD",
+          "DB"
+        ],
+        "support": [
+          "AB",
+          "BC",
+          "DA"
+        ]
+      }
+    ],
+    "sc": [
+      {
+        "order": "ABCD",
+        "tuple": "0,0"
+      },
+      {
+        "order": "ACBD",
+        "tuple": "0,0"
+      },
+      {
+        "order": "ACDB",
+        "tuple": "0,0"
+      },
+      {
+        "order": "CABD",
+        "tuple": "0,0"
+      },
+      {
+        "order": "CADB",
+        "tuple": "0,0"
+      },
+      {
+        "order": "CDAB",
+        "tuple": "1,0"
+      }
+    ]
+  },
+  "diagnostics": {
+    "separated": {
+      "rc11_skip": "Test Study_separated Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_separated Sometimes 1 3\nTime Study_separated 0.00\nHash=acf0db6f14b5abbb19c50960f74e8bb9\n\n",
+      "local_strict": "Test Study_separated Allowed\nStates 2\n0:r0=0; 1:r1=0;\n0:r0=1; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_separated Never 0 3\nTime Study_separated 0.00\nHash=acf0db6f14b5abbb19c50960f74e8bb9\n\n"
+    },
+    "independent": {
+      "rc11_skip": "Test Study_independent Allowed\nStates 4\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_independent Sometimes 1 3\nTime Study_independent 0.00\nHash=b88d9756f288a2903e550f1d1efd98f2\n\n",
+      "local_strict": "Test Study_independent Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=0; 1:r1=1;\n0:r0=1; 1:r1=0;\nNo\nWitnesses\nPositive: 0 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_independent Never 0 3\nTime Study_independent 0.00\nHash=b88d9756f288a2903e550f1d1efd98f2\n\n"
+    },
+    "writer_first": {
+      "rc11_skip": "Test Study_writer_first Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_writer_first Sometimes 1 3\nTime Study_writer_first 0.00\nHash=23f7d70f6bce6b1a2f510bcefd26eb40\n\n",
+      "local_strict": "Test Study_writer_first Allowed\nStates 3\n0:r0=0; 1:r1=0;\n0:r0=1; 1:r1=0;\n0:r0=1; 1:r1=1;\nOk\nWitnesses\nPositive: 1 Negative: 3\nCondition exists (0:r0=1 /\\ 1:r1=1)\nObservation Study_writer_first Sometimes 1 3\nTime Study_writer_first 0.00\nHash=23f7d70f6bce6b1a2f510bcefd26eb40\n\n"
+    }
+  },
+  "diagnostic_sha256": "0dc83ca5cb3f88d46ec3109285f4ab2120567ac39ffe1104d33d20def6d2771c",
+  "ptx_sha256": "8d8b56f61a6f51d9e1005fdb67897bfb0dd454e4d5650bb260d26d26d624720e",
+  "cuda_sha256": "fd257ab0e57ee73777e5ec4cbf378b96aa2867a07e9be378732fbad6851e9d9b"
+}

@@ -21,7 +21,7 @@ def test_impossible_reads(backend):
         assert classify(read(name), backend, values)["classification"] == "forbidden"
     # Reading a register-derived value or an increment must still work.
     assert (
-        classify(read("LB_dependency"), backend, (1, 1))["classification"] == "unknown"
+        classify(read("LB_dependency"), backend, (1, 1))["classification"] == "allowed"
     )
     assert classify(read("RMW_add"), backend, (1, 0))["classification"] == "allowed"
 

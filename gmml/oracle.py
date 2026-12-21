@@ -124,6 +124,20 @@ def classify(s, b, out):
             model if b == "cuda" else "PTX via CUDA 13.3 SC ABI",
         )
     reviewed = json.loads((ROOT / "rules.json").read_text())
+    if s.name == "LB_dependency" and reviewed.get(s.name) == s.digest:
+        from .lb_semantics import cuda_candidates, ptx_candidates
+
+        candidates = cuda_candidates if b == "cuda" else ptx_candidates
+        allowed = any(row["tuple"] == f"{out[0]},{out[1]}" for row in candidates())
+        verdict = result(
+            "allowed" if allowed else "forbidden",
+            "The independent store of 1 can supply the load of x and its dependent copy to y. Relaxed reads do not synchronize the roles. This bounded witness does not predict occurrence."
+            if allowed
+            else "The only noninitial write to y copies the observed value of x. The requested pair has no value source.",
+            f"{model} bounded LB_dependency",
+        )
+        verdict["version"] = "GMML LB 1"
+        return verdict
     if reviewed.get(s.name) == s.digest and out == target(s):
         n = s.name
         if n in (
